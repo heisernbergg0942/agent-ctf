@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}KTORM SLA Café — Employee Console{% endblock %}
+{% block content %}
+<div class="card">
+  <span class="badge">Employee Console</span>
+  <h1>From Barista to Manager</h1>
+  <p class="lede">
+    You sling Angkor Iced Coffee and Kampot Pepper Lattes on the floor of
+    <strong>KTORM SLA Café</strong>. The back office — payroll, supplier
+    contracts, and the elusive <code>/flag</code> — belongs to café manager
+    <strong>Bunchayyy</strong> alone.
+  </p>
+  <p>
+    The employee console gates manager access behind three checks, the same
+    ones the SLA compliance poster in the break room brags about:
+  </p>
+  <ol>
+    <li><strong>Something you know</strong> — your employee login.</li>
+    <li><strong>Something you have</strong> — a rotating six-digit code.</li>
+    <li><strong>Something you are</strong> — a registered passkey.</li>
+  </ol>
+  <p>Clock in and see how far a barista can get.</p>
+  <p><a class="button" href="{{ url_for('login_page') }}">Clock In →</a></p>
+</div>
+{% endblock %}

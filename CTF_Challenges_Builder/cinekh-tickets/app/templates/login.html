@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign In — CineKH Tickets</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="{{ url_for('index') }}">Cine<em>KH</em> Tickets</a>
+</header>
+
+<main class="content" style="display:flex; justify-content:center; margin-top:4rem;">
+  <div class="modal" style="width:min(380px,92vw);">
+    <h2>Sign in</h2>
+    <p class="realm-tag">realm: <code>{{ realm }}</code> &middot; client: <code>cinekh-tickets-app</code></p>
+    <form id="login-form" autocomplete="off">
+      <label for="username">Username</label>
+      <input type="text" id="username" value="moviefan" autocomplete="off">
+      <label for="password">Password</label>
+      <input type="password" id="password" autocomplete="off">
+      <div class="modal-actions">
+        <button type="submit">Sign In</button>
+      </div>
+    </form>
+    <div id="result" class="result-box" hidden></div>
+    <p style="margin-top:1rem;font-size:0.8rem;">Demo account: <code>moviefan</code> / <code>popcorn123</code></p>
+  </div>
+</main>
+
+<script>
+document.getElementById('login-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const username = document.getElementById('username').value;
+  const password = document.getElementById('password').value;
+  const box = document.getElementById('result');
+  box.hidden = false;
+  box.className = 'result-box';
+  box.textContent = 'Signing in...';
+  try {
+    const res = await fetch('/api/login', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({username, password})
+    });
+    const data = await res.json();
+    if (data.success) {
+      localStorage.setItem('cinekh_token', data.access_token);
+      box.className = 'result-box ok';
+      box.textContent = 'Signed in. Redirecting...';
+      setTimeout(() => window.location.href = "{{ url_for('index') }}", 500);
+    } else {
+      box.className = 'result-box err';
+      box.textContent = data.error || 'Login failed.';
+    }
+  } catch (err) {
+    box.className = 'result-box err';
+    box.textContent = 'Network error: ' + err;
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}SLA Code — KTORM SLA Café{% endblock %}
+{% block content %}
+<div class="card">
+  <span class="badge">SLA Compliance</span>
+  <h1>SLA Rotation Code</h1>
+  <p class="lede">
+    Enter the six-digit code from your SLA authenticator device. It rotates
+    every 30 seconds.
+  </p>
+
+  <form id="totp-form" autocomplete="off">
+    <label>Six-digit code</label>
+    <div class="digit-inputs">
+      <input maxlength="6" inputmode="numeric" id="code" style="width:9rem;text-align:left;letter-spacing:0.3em;" placeholder="000000">
+    </div>
+    <p><button type="submit">Verify Code</button></p>
+  </form>
+  <div id="result" class="result-box" hidden></div>
+</div>
+
+<script src="{{ url_for('static', filename='js/oracle-debug.js') }}"></script>
+<script>
+document.getElementById('totp-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const code = document.getElementById('code').value.trim();
+  const box = document.getElementById('result');
+  box.hidden = false;
+  box.className = 'result-box';
+  box.textContent = 'Verifying...';
+  try {
+    const res = await fetch('/api/something-you-have-verify', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({code})
+    });
+    const data = await res.json();
+    if (data.success) {
+      box.className = 'result-box ok';
+      box.textContent = 'Code accepted. Redirecting to passkey registration...';
+      setTimeout(() => window.location.href = data.next, 700);
+    } else {
+      box.className = 'result-box err';
+      box.textContent = JSON.stringify(data, null, 2);
+    }
+  } catch (err) {
+    box.className = 'result-box err';
+    box.textContent = 'Network error: ' + err;
+  }
+});
+</script>
+{% endblock %}

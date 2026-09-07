@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KTORM Group — Staff Portal</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<div class="card">
+  <span class="badge">Staff Directory</span>
+  <h1>KTORM Group Staff Portal</h1>
+  <p class="lede">Sign in with your staff account to view your schedule.</p>
+
+  <form id="login-form" autocomplete="off">
+    <label for="username">Username</label>
+    <input type="text" id="username" value="barista" autocomplete="off">
+    <label for="password">Password</label>
+    <input type="password" id="password" autocomplete="off">
+    <button type="submit">Sign In</button>
+  </form>
+  <div id="result" class="result-box" hidden></div>
+</div>
+
+<script>
+document.getElementById('login-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const username = document.getElementById('username').value;
+  const password = document.getElementById('password').value;
+  const box = document.getElementById('result');
+  box.hidden = false;
+  box.className = 'result-box';
+  box.textContent = 'Signing in...';
+  try {
+    const res = await fetch('/api/login', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({username, password})
+    });
+    const data = await res.json();
+    box.className = 'result-box ' + (res.ok ? 'ok' : 'err');
+    box.textContent = JSON.stringify(data, null, 2);
+  } catch (err) {
+    box.className = 'result-box err';
+    box.textContent = 'Network error: ' + err;
+  }
+});
+</script>
+</body>
+</html>

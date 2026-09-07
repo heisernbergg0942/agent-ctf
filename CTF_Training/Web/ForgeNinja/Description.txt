@@ -1,0 +1,15 @@
+Target:
+172.17.2.217
+Copy
+Backstory
+Multi-stage web challenges: SSRF, SSTI, deserialization, JWT abuse, OAuth bypass. Node.js + Python Flask apps with chained vulnerabilities.
+Instructions
+Multiple web services are running on this target across ports 80, 3001, and 3002.
+SSH access is available on port 22 for server-side investigation.
+Guidance
+Learning Objectives
+Identify and exploit Server-Side Request Forgery (SSRF) to access internal services and bypass network segmentation
+Exploit Jinja2 Server-Side Template Injection (SSTI) in Flask applications to achieve remote code execution
+Chain multiple web vulnerabilities (SSRF + SSTI) to escalate from external access to full system compromise
+Understand the security implications of render_template_string and unsafe template rendering patterns
+Enumerate and interact with multi-service web architectures running Node.js and Python applications

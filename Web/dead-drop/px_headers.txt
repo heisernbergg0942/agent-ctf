@@ -1,0 +1,8 @@
+HTTP/1.1 200 OK
+Date: Sat, 05 Sep 2026 09:19:55 GMT
+Content-Type: image/png
+Content-Length: 66
+Connection: keep-alive
+Cache-Control: no-store
+Referrer-Policy: no-referrer
+

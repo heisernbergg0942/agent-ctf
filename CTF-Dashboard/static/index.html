@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CTF-Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div id="layout">
+  <aside id="sidebar">
+    <div id="brand">⚔️ CTF-Dashboard</div>
+    <nav id="mainnav">
+      <a href="#/" data-nav="dashboard">🏠 Dashboard</a>
+      <a href="#/challenges" data-nav="challenges">🎯 Challenges</a>
+      <a href="#/verify" data-nav="verify">✅ Baseline</a>
+    </nav>
+    <div id="filters">
+      <input id="search" type="search" placeholder="🔍 search challenges…">
+      <select id="f-comp"><option value="">All competitions</option></select>
+      <select id="f-cat"><option value="">All categories</option></select>
+      <select id="f-status">
+        <option value="">All statuses</option>
+        <option value="solved">✅ solved</option>
+        <option value="in-progress">🟡 in progress</option>
+        <option value="not-solved">⬜ not solved</option>
+        <option value="decoy">🚩 decoy</option>
+      </select>
+    </div>
+    <div id="tree"></div>
+  </aside>
+  <main id="main"><div id="view"></div></main>
+</div>
+
+<div id="modal-overlay" class="hidden">
+  <div id="modal" role="dialog"></div>
+</div>
+<div id="toasts"></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

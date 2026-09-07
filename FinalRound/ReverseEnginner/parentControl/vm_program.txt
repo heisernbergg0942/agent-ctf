@@ -1,0 +1,512 @@
+   0: 0x10000104  op= 1 LDI   A=0 B=0 C=0 imm=0x0104
+   1: 0x91000000  op= 9 LOAD  A=1 B=0 C=0 imm=0x0000
+   2: 0x10000100  op= 1 LDI   A=0 B=0 C=0 imm=0x0100
+   3: 0x92000000  op= 9 LOAD  A=2 B=0 C=0 imm=0x0000
+   4: 0x51200000  op= 5 XOR   A=1 B=2 C=0 imm=0x0000
+   5: 0x13000005  op= 1 LDI   A=3 B=0 C=0 imm=0x0005
+   6: 0x81300000  op= 8 ROL   A=1 B=3 C=0 imm=0x0000
+   7: 0x13000105  op= 1 LDI   A=3 B=0 C=0 imm=0x0105
+   8: 0x92300000  op= 9 LOAD  A=2 B=3 C=0 imm=0x0000
+   9: 0x51200000  op= 5 XOR   A=1 B=2 C=0 imm=0x0000
+  10: 0x13000001  op= 1 LDI   A=3 B=0 C=0 imm=0x0001
+  11: 0x30300000  op= 3 ADD   A=0 B=3 C=0 imm=0x0000
+  12: 0x13000104  op= 1 LDI   A=3 B=0 C=0 imm=0x0104
+  13: 0xc003000f  op=12 JEQ   A=0 B=0 C=3 imm=0x000f
+  14: 0xb0000003  op=11 JMP   A=0 B=0 C=0 imm=0x0003
+  15: 0x1000014a  op= 1 LDI   A=0 B=0 C=0 imm=0x014a
+  16: 0x92000000  op= 9 LOAD  A=2 B=0 C=0 imm=0x0000
+  17: 0x51200000  op= 5 XOR   A=1 B=2 C=0 imm=0x0000
+  18: 0x13000005  op= 1 LDI   A=3 B=0 C=0 imm=0x0005
+  19: 0x81300000  op= 8 ROL   A=1 B=3 C=0 imm=0x0000
+  20: 0x13000105  op= 1 LDI   A=3 B=0 C=0 imm=0x0105
+  21: 0x92300000  op= 9 LOAD  A=2 B=3 C=0 imm=0x0000
+  22: 0x51200000  op= 5 XOR   A=1 B=2 C=0 imm=0x0000
+  23: 0x13000001  op= 1 LDI   A=3 B=0 C=0 imm=0x0001
+  24: 0x30300000  op= 3 ADD   A=0 B=3 C=0 imm=0x0000
+  25: 0x13000154  op= 1 LDI   A=3 B=0 C=0 imm=0x0154
+  26: 0xc003001c  op=12 JEQ   A=0 B=0 C=3 imm=0x001c
+  27: 0xb0000010  op=11 JMP   A=0 B=0 C=0 imm=0x0010
+  28: 0x10000106  op= 1 LDI   A=0 B=0 C=0 imm=0x0106
+  29: 0x92000000  op= 9 LOAD  A=2 B=0 C=0 imm=0x0000
+  30: 0xc0120020  op=12 JEQ   A=0 B=1 C=2 imm=0x0020
+  31: 0xb0000022  op=11 JMP   A=0 B=0 C=0 imm=0x0022
+  32: 0x10000001  op= 1 LDI   A=0 B=0 C=0 imm=0x0001
+  33: 0xe0000000  op=14 RET   A=0 B=0 C=0 imm=0x0000
+  34: 0x10000107  op= 1 LDI   A=0 B=0 C=0 imm=0x0107
+  35: 0x92000000  op= 9 LOAD  A=2 B=0 C=0 imm=0x0000
+  36: 0xc0120026  op=12 JEQ   A=0 B=1 C=2 imm=0x0026
+  37: 0xb0000028  op=11 JMP   A=0 B=0 C=0 imm=0x0028
+  38: 0x10000002  op= 1 LDI   A=0 B=0 C=0 imm=0x0002
+  39: 0xe0000000  op=14 RET   A=0 B=0 C=0 imm=0x0000
+  40: 0x10000108  op= 1 LDI   A=0 B=0 C=0 imm=0x0108
+  41: 0x92000000  op= 9 LOAD  A=2 B=0 C=0 imm=0x0000
+  42: 0xc012002c  op=12 JEQ   A=0 B=1 C=2 imm=0x002c
+  43: 0xb000002e  op=11 JMP   A=0 B=0 C=0 imm=0x002e
+  44: 0x10000003  op= 1 LDI   A=0 B=0 C=0 imm=0x0003
+  45: 0xe0000000  op=14 RET   A=0 B=0 C=0 imm=0x0000
+  46: 0x10000109  op= 1 LDI   A=0 B=0 C=0 imm=0x0109
+  47: 0x92000000  op= 9 LOAD  A=2 B=0 C=0 imm=0x0000
+  48: 0xc0120032  op=12 JEQ   A=0 B=1 C=2 imm=0x0032
+  49: 0xb0000034  op=11 JMP   A=0 B=0 C=0 imm=0x0034
+  50: 0x10000004  op= 1 LDI   A=0 B=0 C=0 imm=0x0004
+  51: 0xe0000000  op=14 RET   A=0 B=0 C=0 imm=0x0000
+  52: 0x1000010a  op= 1 LDI   A=0 B=0 C=0 imm=0x010a
+  53: 0x92000000  op= 9 LOAD  A=2 B=0 C=0 imm=0x0000
+  54: 0xc0120038  op=12 JEQ   A=0 B=1 C=2 imm=0x0038
+  55: 0xb000003a  op=11 JMP   A=0 B=0 C=0 imm=0x003a
+  56: 0x10000005  op= 1 LDI   A=0 B=0 C=0 imm=0x0005
+  57: 0xe0000000  op=14 RET   A=0 B=0 C=0 imm=0x0000
+  58: 0x10000000  op= 1 LDI   A=0 B=0 C=0 imm=0x0000
+  59: 0xe0000000  op=14 RET   A=0 B=0 C=0 imm=0x0000
+  60: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+  61: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+  62: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+  63: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+  64: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+  65: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+  66: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+  67: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+  68: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+  69: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+  70: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+  71: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+  72: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+  73: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+  74: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+  75: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+  76: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+  77: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+  78: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+  79: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+  80: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+  81: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+  82: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+  83: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+  84: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+  85: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+  86: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+  87: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+  88: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+  89: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+  90: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+  91: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+  92: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+  93: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+  94: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+  95: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+  96: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+  97: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+  98: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+  99: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 100: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 101: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 102: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 103: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 104: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 105: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 106: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 107: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 108: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 109: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 110: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 111: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 112: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 113: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 114: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 115: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 116: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 117: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 118: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 119: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 120: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 121: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 122: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 123: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 124: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 125: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 126: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 127: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 128: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 129: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 130: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 131: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 132: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 133: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 134: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 135: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 136: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 137: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 138: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 139: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 140: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 141: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 142: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 143: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 144: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 145: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 146: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 147: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 148: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 149: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 150: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 151: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 152: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 153: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 154: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 155: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 156: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 157: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 158: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 159: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 160: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 161: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 162: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 163: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 164: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 165: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 166: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 167: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 168: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 169: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 170: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 171: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 172: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 173: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 174: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 175: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 176: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 177: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 178: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 179: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 180: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 181: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 182: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 183: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 184: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 185: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 186: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 187: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 188: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 189: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 190: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 191: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 192: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 193: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 194: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 195: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 196: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 197: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 198: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 199: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 200: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 201: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 202: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 203: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 204: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 205: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 206: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 207: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 208: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 209: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 210: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 211: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 212: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 213: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 214: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 215: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 216: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 217: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 218: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 219: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 220: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 221: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 222: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 223: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 224: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 225: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 226: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 227: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 228: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 229: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 230: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 231: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 232: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 233: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 234: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 235: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 236: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 237: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 238: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 239: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 240: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 241: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 242: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 243: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 244: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 245: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 246: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 247: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 248: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 249: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 250: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 251: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 252: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 253: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 254: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 255: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 256: 0xd9c7b1a3  op=13 CALL  A=9 B=12 C=7 imm=0xb1a3
+ 257: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 258: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 259: 0x00000000  op= 0 NOP   A=0 B=0 C=0 imm=0x0000
+ 260: 0x6c078965  op= 6 AND   A=12 B=0 C=7 imm=0x8965
+ 261: 0x5c5c5c5c  op= 5 XOR   A=12 B=5 C=12 imm=0x5c5c
+ 262: 0x17f2315f  op= 1 LDI   A=7 B=15 C=2 imm=0x315f
+ 263: 0x622ee16f  op= 6 AND   A=2 B=2 C=14 imm=0xe16f
+ 264: 0xb422e459  op=11 JMP   A=4 B=2 C=2 imm=0xe459
+ 265: 0xdaefb10f  op=13 CALL  A=10 B=14 C=15 imm=0xb10f
+ 266: 0xd99b9ddb  op=13 CALL  A=9 B=9 C=11 imm=0x9ddb
+ 267: 0x1290ecff  op= 1 LDI   A=2 B=9 C=0 imm=0xecff
+ 268: 0x231a3965  op= 2 MOV   A=3 B=1 C=10 imm=0x3965
+ 269: 0xb6fa129b  op=11 JMP   A=6 B=15 C=10 imm=0x129b
+ 270: 0x0ed2b8ed  op= 0 NOP   A=14 B=13 C=2 imm=0xb8ed
+ 271: 0xec184edb  op=14 RET   A=12 B=1 C=8 imm=0x4edb
+ 272: 0x60b6427c  op= 6 AND   A=0 B=11 C=6 imm=0x427c
+ 273: 0x335408ea  op= 3 ADD   A=3 B=5 C=4 imm=0x08ea
+ 274: 0x638fb730  op= 6 AND   A=3 B=8 C=15 imm=0xb730
+ 275: 0x025bd429  op= 0 NOP   A=2 B=5 C=11 imm=0xd429
+ 276: 0x395cc2e0  op= 3 ADD   A=9 B=5 C=12 imm=0xc2e0
+ 277: 0xc7c52f08  op=12 JEQ   A=7 B=12 C=5 imm=0x2f08
+ 278: 0x72aaffe3  op= 7 OR    A=2 B=10 C=10 imm=0xffe3
+ 279: 0x53f20144  op= 5 XOR   A=3 B=15 C=2 imm=0x0144
+ 280: 0x3f8685be  op= 3 ADD   A=15 B=8 C=6 imm=0x85be
+ 281: 0x46adbfd0  op= 4 SUB   A=6 B=10 C=13 imm=0xbfd0
+ 282: 0x0e13baf7  op= 0 NOP   A=14 B=1 C=3 imm=0xbaf7
+ 283: 0xddc38dab  op=13 CALL  A=13 B=12 C=3 imm=0x8dab
+ 284: 0x20a3d558  op= 2 MOV   A=0 B=10 C=3 imm=0xd558
+ 285: 0xd13005a6  op=13 CALL  A=1 B=3 C=0 imm=0x05a6
+ 286: 0x126e1a08  op= 1 LDI   A=2 B=6 C=14 imm=0x1a08
+ 287: 0xc856e08a  op=12 JEQ   A=8 B=5 C=6 imm=0xe08a
+ 288: 0xe6ab15e9  op=14 RET   A=6 B=10 C=11 imm=0x15e9
+ 289: 0x9cf2b024  op= 9 LOAD  A=12 B=15 C=2 imm=0xb024
+ 290: 0x6bd55aca  op= 6 AND   A=11 B=13 C=5 imm=0x5aca
+ 291: 0xa5e5db76  op=10 STORE A=5 B=14 C=5 imm=0xdb76
+ 292: 0x5cb4fe06  op= 5 XOR   A=12 B=11 C=4 imm=0xfe06
+ 293: 0x11e6cfdc  op= 1 LDI   A=1 B=14 C=6 imm=0xcfdc
+ 294: 0x482fb9c9  op= 4 SUB   A=8 B=2 C=15 imm=0xb9c9
+ 295: 0x20c07514  op= 2 MOV   A=0 B=12 C=0 imm=0x7514
+ 296: 0x1816a0e9  op= 1 LDI   A=8 B=1 C=6 imm=0xa0e9
+ 297: 0x12d7720e  op= 1 LDI   A=2 B=13 C=7 imm=0x720e
+ 298: 0xfc2b8c48  op=15 ??    A=12 B=2 C=11 imm=0x8c48
+ 299: 0x0532e056  op= 0 NOP   A=5 B=3 C=2 imm=0xe056
+ 300: 0xe03b1c7a  op=14 RET   A=0 B=3 C=11 imm=0x1c7a
+ 301: 0x0f9ab916  op= 0 NOP   A=15 B=9 C=10 imm=0xb916
+ 302: 0x944124be  op= 9 LOAD  A=4 B=4 C=1 imm=0x24be
+ 303: 0xa975d736  op=10 STORE A=9 B=7 C=5 imm=0xd736
+ 304: 0x31097d3b  op= 3 ADD   A=1 B=0 C=9 imm=0x7d3b
+ 305: 0xf03f31ec  op=15 ??    A=0 B=3 C=15 imm=0x31ec
+ 306: 0x6b07c929  op= 6 AND   A=11 B=0 C=7 imm=0xc929
+ 307: 0xd75fe401  op=13 CALL  A=7 B=5 C=15 imm=0xe401
+ 308: 0xfa32ab2d  op=15 ??    A=10 B=3 C=2 imm=0xab2d
+ 309: 0x099aa500  op= 0 NOP   A=9 B=9 C=10 imm=0xa500
+ 310: 0x4b3f837e  op= 4 SUB   A=11 B=3 C=15 imm=0x837e
+ 311: 0x68e29f10  op= 6 AND   A=8 B=14 C=2 imm=0x9f10
+ 312: 0x8d73ca60  op= 8 ROL   A=13 B=7 C=3 imm=0xca60
+ 313: 0x25c08cef  op= 2 MOV   A=5 B=12 C=0 imm=0x8cef
+ 314: 0x726b4dec  op= 7 OR    A=2 B=6 C=11 imm=0x4dec
+ 315: 0x7150fd6b  op= 7 OR    A=1 B=5 C=0 imm=0xfd6b
+ 316: 0x466f920e  op= 4 SUB   A=6 B=6 C=15 imm=0x920e
+ 317: 0x5a20a6fc  op= 5 XOR   A=10 B=2 C=0 imm=0xa6fc
+ 318: 0x44e546a6  op= 4 SUB   A=4 B=14 C=5 imm=0x46a6
+ 319: 0x1295e336  op= 1 LDI   A=2 B=9 C=5 imm=0xe336
+ 320: 0x97e21a4e  op= 9 LOAD  A=7 B=14 C=2 imm=0x1a4e
+ 321: 0xc02d415a  op=12 JEQ   A=0 B=2 C=13 imm=0x415a
+ 322: 0xe332b62b  op=14 RET   A=3 B=3 C=2 imm=0xb62b
+ 323: 0xefc51f52  op=14 RET   A=15 B=12 C=5 imm=0x1f52
+ 324: 0xfb906320  op=15 ??    A=11 B=9 C=0 imm=0x6320
+ 325: 0x0af6c287  op= 0 NOP   A=10 B=15 C=6 imm=0xc287
+ 326: 0x0a24dc93  op= 0 NOP   A=10 B=2 C=4 imm=0xdc93
+ 327: 0xf03ab36b  op=15 ??    A=0 B=3 C=10 imm=0xb36b
+ 328: 0x345f4789  op= 3 ADD   A=4 B=5 C=15 imm=0x4789
+ 329: 0xa583ca53  op=10 STORE A=5 B=8 C=3 imm=0xca53
+ 330: 0x38f5215d  op= 3 ADD   A=8 B=15 C=5 imm=0x215d
+ 331: 0x90783488  op= 9 LOAD  A=0 B=7 C=8 imm=0x3488
+ 332: 0x0a62491f  op= 0 NOP   A=10 B=6 C=2 imm=0x491f
+ 333: 0xe557fbab  op=14 RET   A=5 B=5 C=7 imm=0xfbab
+ 334: 0x4d426cd2  op= 4 SUB   A=13 B=4 C=2 imm=0x6cd2
+ 335: 0x327b121e  op= 3 ADD   A=2 B=7 C=11 imm=0x121e
+ 336: 0xc7b39985  op=12 JEQ   A=7 B=11 C=3 imm=0x9985
+ 337: 0x6553cec7  op= 6 AND   A=5 B=5 C=3 imm=0xcec7
+ 338: 0x1ae9ab13  op= 1 LDI   A=10 B=14 C=9 imm=0xab13
+ 339: 0x8e0bc55e  op= 8 ROL   A=14 B=0 C=11 imm=0xc55e
+ 340: 0xc4794ce8  op=12 JEQ   A=4 B=7 C=9 imm=0x4ce8
+ 341: 0x57b9e281  op= 5 XOR   A=7 B=11 C=9 imm=0xe281
+ 342: 0x2d294cf3  op= 2 MOV   A=13 B=2 C=9 imm=0x4cf3
+ 343: 0xb8f4fdc8  op=11 JMP   A=8 B=15 C=4 imm=0xfdc8
+ 344: 0xfe34b775  op=15 ??    A=14 B=3 C=4 imm=0xb775
+ 345: 0x8cce911c  op= 8 ROL   A=12 B=12 C=14 imm=0x911c
+ 346: 0x89c0501a  op= 8 ROL   A=9 B=12 C=0 imm=0x501a
+ 347: 0xdc66003b  op=13 CALL  A=12 B=6 C=6 imm=0x003b
+ 348: 0x31db0bd4  op= 3 ADD   A=1 B=13 C=11 imm=0x0bd4
+ 349: 0xdd2e75a9  op=13 CALL  A=13 B=2 C=14 imm=0x75a9
+ 350: 0xe813b16d  op=14 RET   A=8 B=1 C=3 imm=0xb16d
+ 351: 0x8eb6db23  op= 8 ROL   A=14 B=11 C=6 imm=0xdb23
+ 352: 0x0e24f43a  op= 0 NOP   A=14 B=2 C=4 imm=0xf43a
+ 353: 0xb6eded27  op=11 JMP   A=6 B=14 C=13 imm=0xed27
+ 354: 0xe832dc69  op=14 RET   A=8 B=3 C=2 imm=0xdc69
+ 355: 0xba10cd39  op=11 JMP   A=10 B=1 C=0 imm=0xcd39
+ 356: 0x537ebf53  op= 5 XOR   A=3 B=7 C=14 imm=0xbf53
+ 357: 0xccda7997  op=12 JEQ   A=12 B=13 C=10 imm=0x7997
+ 358: 0x874c9b24  op= 8 ROL   A=7 B=4 C=12 imm=0x9b24
+ 359: 0x0b2f6a7a  op= 0 NOP   A=11 B=2 C=15 imm=0x6a7a
+ 360: 0xe0d362b3  op=14 RET   A=0 B=13 C=3 imm=0x62b3
+ 361: 0x259edd87  op= 2 MOV   A=5 B=9 C=14 imm=0xdd87
+ 362: 0x3d1c929c  op= 3 ADD   A=13 B=1 C=12 imm=0x929c
+ 363: 0xb4fd9a40  op=11 JMP   A=4 B=15 C=13 imm=0x9a40
+ 364: 0x92b0ff08  op= 9 LOAD  A=2 B=11 C=0 imm=0xff08
+ 365: 0x776b561a  op= 7 OR    A=7 B=6 C=11 imm=0x561a
+ 366: 0x1d72223f  op= 1 LDI   A=13 B=7 C=2 imm=0x223f
+ 367: 0xc1ebfcd4  op=12 JEQ   A=1 B=14 C=11 imm=0xfcd4
+ 368: 0x2726a892  op= 2 MOV   A=7 B=2 C=6 imm=0xa892
+ 369: 0xb123a72a  op=11 JMP   A=1 B=2 C=3 imm=0xa72a
+ 370: 0x98407508  op= 9 LOAD  A=8 B=4 C=0 imm=0x7508
+ 371: 0x609db777  op= 6 AND   A=0 B=9 C=13 imm=0xb777
+ 372: 0x0db80e1d  op= 0 NOP   A=13 B=11 C=8 imm=0x0e1d
+ 373: 0x0555e83c  op= 0 NOP   A=5 B=5 C=5 imm=0xe83c
+ 374: 0xb4c96c2f  op=11 JMP   A=4 B=12 C=9 imm=0x6c2f
+ 375: 0x63607ec3  op= 6 AND   A=3 B=6 C=0 imm=0x7ec3
+ 376: 0x2bd700a2  op= 2 MOV   A=11 B=13 C=7 imm=0x00a2
+ 377: 0x427d51a4  op= 4 SUB   A=2 B=7 C=13 imm=0x51a4
+ 378: 0xaeda8f92  op=10 STORE A=14 B=13 C=10 imm=0x8f92
+ 379: 0x35d9a879  op= 3 ADD   A=5 B=13 C=9 imm=0xa879
+ 380: 0xab0307b3  op=10 STORE A=11 B=0 C=3 imm=0x07b3
+ 381: 0x5577968c  op= 5 XOR   A=5 B=7 C=7 imm=0x968c
+ 382: 0x6a895b20  op= 6 AND   A=10 B=8 C=9 imm=0x5b20
+ 383: 0x2da51dd7  op= 2 MOV   A=13 B=10 C=5 imm=0x1dd7
+ 384: 0xe55b7af9  op=14 RET   A=5 B=5 C=11 imm=0x7af9
+ 385: 0x92fd00e9  op= 9 LOAD  A=2 B=15 C=13 imm=0x00e9
+ 386: 0x787c8b69  op= 7 OR    A=8 B=7 C=12 imm=0x8b69
+ 387: 0x92743383  op= 9 LOAD  A=2 B=7 C=4 imm=0x3383
+ 388: 0xc06c93be  op=12 JEQ   A=0 B=6 C=12 imm=0x93be
+ 389: 0xc8f7435d  op=12 JEQ   A=8 B=15 C=7 imm=0x435d
+ 390: 0x9c23d458  op= 9 LOAD  A=12 B=2 C=3 imm=0xd458
+ 391: 0x4f297e1c  op= 4 SUB   A=15 B=2 C=9 imm=0x7e1c
+ 392: 0xb1c24554  op=11 JMP   A=1 B=12 C=2 imm=0x4554
+ 393: 0x607fe99f  op= 6 AND   A=0 B=7 C=15 imm=0xe99f
+ 394: 0x911f4aed  op= 9 LOAD  A=1 B=1 C=15 imm=0x4aed
+ 395: 0x80e3718b  op= 8 ROL   A=0 B=14 C=3 imm=0x718b
+ 396: 0x9cfecafd  op= 9 LOAD  A=12 B=15 C=14 imm=0xcafd
+ 397: 0xe701f5ad  op=14 RET   A=7 B=0 C=1 imm=0xf5ad
+ 398: 0xbab5fa55  op=11 JMP   A=10 B=11 C=5 imm=0xfa55
+ 399: 0xcd2cbb62  op=12 JEQ   A=13 B=2 C=12 imm=0xbb62
+ 400: 0x587b1923  op= 5 XOR   A=8 B=7 C=11 imm=0x1923
+ 401: 0x0a3d8709  op= 0 NOP   A=10 B=3 C=13 imm=0x8709
+ 402: 0xf6a25552  op=15 ??    A=6 B=10 C=2 imm=0x5552
+ 403: 0x92e78ae4  op= 9 LOAD  A=2 B=14 C=7 imm=0x8ae4
+ 404: 0x238d8eee  op= 2 MOV   A=3 B=8 C=13 imm=0x8eee
+ 405: 0x5923f135  op= 5 XOR   A=9 B=2 C=3 imm=0xf135
+ 406: 0xfb4f43af  op=15 ??    A=11 B=4 C=15 imm=0x43af
+ 407: 0x481f0a95  op= 4 SUB   A=8 B=1 C=15 imm=0x0a95
+ 408: 0x27f283cb  op= 2 MOV   A=7 B=15 C=2 imm=0x83cb
+ 409: 0xe207ada7  op=14 RET   A=2 B=0 C=7 imm=0xada7
+ 410: 0x2da12a5a  op= 2 MOV   A=13 B=10 C=1 imm=0x2a5a
+ 411: 0x97c88860  op= 9 LOAD  A=7 B=12 C=8 imm=0x8860
+ 412: 0xfebdb113  op=15 ??    A=14 B=11 C=13 imm=0xb113
+ 413: 0x02f73a5e  op= 0 NOP   A=2 B=15 C=7 imm=0x3a5e
+ 414: 0x45140d4e  op= 4 SUB   A=5 B=1 C=4 imm=0x0d4e
+ 415: 0x7af39438  op= 7 OR    A=10 B=15 C=3 imm=0x9438
+ 416: 0x76376792  op= 7 OR    A=6 B=3 C=7 imm=0x6792
+ 417: 0x8697d34b  op= 8 ROL   A=6 B=9 C=7 imm=0xd34b
+ 418: 0xf02a5247  op=15 ??    A=0 B=2 C=10 imm=0x5247
+ 419: 0xdb5adb92  op=13 CALL  A=11 B=5 C=10 imm=0xdb92
+ 420: 0x0911ffc9  op= 0 NOP   A=9 B=1 C=1 imm=0xffc9
+ 421: 0x6e3f3e13  op= 6 AND   A=14 B=3 C=15 imm=0x3e13
+ 422: 0xac993599  op=10 STORE A=12 B=9 C=9 imm=0x3599
+ 423: 0xffe2d85b  op=15 ??    A=15 B=14 C=2 imm=0xd85b
+ 424: 0x869e1593  op= 8 ROL   A=6 B=9 C=14 imm=0x1593
+ 425: 0x0fb94c29  op= 0 NOP   A=15 B=11 C=9 imm=0x4c29
+ 426: 0xa94875ea  op=10 STORE A=9 B=4 C=8 imm=0x75ea
+ 427: 0xcb1489d9  op=12 JEQ   A=11 B=1 C=4 imm=0x89d9
+ 428: 0xa8611fca  op=10 STORE A=8 B=6 C=1 imm=0x1fca
+ 429: 0x163f8671  op= 1 LDI   A=6 B=3 C=15 imm=0x8671
+ 430: 0x630ccacc  op= 6 AND   A=3 B=0 C=12 imm=0xcacc
+ 431: 0x15116ba7  op= 1 LDI   A=5 B=1 C=1 imm=0x6ba7
+ 432: 0x9d1ff452  op= 9 LOAD  A=13 B=1 C=15 imm=0xf452
+ 433: 0x07a4d65b  op= 0 NOP   A=7 B=10 C=4 imm=0xd65b
+ 434: 0xaef03379  op=10 STORE A=14 B=15 C=0 imm=0x3379
+ 435: 0x7bf18fee  op= 7 OR    A=11 B=15 C=1 imm=0x8fee
+ 436: 0xcbd0d5ec  op=12 JEQ   A=11 B=13 C=0 imm=0xd5ec
+ 437: 0x7615736a  op= 7 OR    A=6 B=1 C=5 imm=0x736a
+ 438: 0x7170039f  op= 7 OR    A=1 B=7 C=0 imm=0x039f
+ 439: 0x54764e3e  op= 5 XOR   A=4 B=7 C=6 imm=0x4e3e
+ 440: 0x72daa9ab  op= 7 OR    A=2 B=13 C=10 imm=0xa9ab
+ 441: 0x5e073799  op= 5 XOR   A=14 B=0 C=7 imm=0x3799
+ 442: 0xa65800c5  op=10 STORE A=6 B=5 C=8 imm=0x00c5
+ 443: 0xc9357b74  op=12 JEQ   A=9 B=3 C=5 imm=0x7b74
+ 444: 0x983c69df  op= 9 LOAD  A=8 B=3 C=12 imm=0x69df
+ 445: 0x7677066d  op= 7 OR    A=6 B=7 C=7 imm=0x066d
+ 446: 0xf4122ce6  op=15 ??    A=4 B=1 C=2 imm=0x2ce6
+ 447: 0x6787f0f2  op= 6 AND   A=7 B=8 C=7 imm=0xf0f2
+ 448: 0xb45bb3d0  op=11 JMP   A=4 B=5 C=11 imm=0xb3d0
+ 449: 0x695329ce  op= 6 AND   A=9 B=5 C=3 imm=0x29ce
+ 450: 0xad4fa7bf  op=10 STORE A=13 B=4 C=15 imm=0xa7bf
+ 451: 0x2022ec3e  op= 2 MOV   A=0 B=2 C=2 imm=0xec3e
+ 452: 0xe2b0dc5f  op=14 RET   A=2 B=11 C=0 imm=0xdc5f
+ 453: 0x31bb7361  op= 3 ADD   A=1 B=11 C=11 imm=0x7361
+ 454: 0xb173c21b  op=11 JMP   A=1 B=7 C=3 imm=0xc21b
+ 455: 0x3d07bb7d  op= 3 ADD   A=13 B=0 C=7 imm=0xbb7d
+ 456: 0x91f3453e  op= 9 LOAD  A=1 B=15 C=3 imm=0x453e
+ 457: 0x21bf1d10  op= 2 MOV   A=1 B=11 C=15 imm=0x1d10
+ 458: 0x06ab016e  op= 0 NOP   A=6 B=10 C=11 imm=0x016e
+ 459: 0x2e63842d  op= 2 MOV   A=14 B=6 C=3 imm=0x842d
+ 460: 0x536cc1fa  op= 5 XOR   A=3 B=6 C=12 imm=0xc1fa
+ 461: 0x1c8f87d4  op= 1 LDI   A=12 B=8 C=15 imm=0x87d4
+ 462: 0xe1a69f1a  op=14 RET   A=1 B=10 C=6 imm=0x9f1a
+ 463: 0xa149c7ed  op=10 STORE A=1 B=4 C=9 imm=0xc7ed
+ 464: 0xb4f219d4  op=11 JMP   A=4 B=15 C=2 imm=0x19d4
+ 465: 0xb51887ae  op=11 JMP   A=5 B=1 C=8 imm=0x87ae
+ 466: 0xb266b6ec  op=11 JMP   A=2 B=6 C=6 imm=0xb6ec
+ 467: 0x5060d091  op= 5 XOR   A=0 B=6 C=0 imm=0xd091
+ 468: 0x4edb657e  op= 4 SUB   A=14 B=13 C=11 imm=0x657e
+ 469: 0xe96777f7  op=14 RET   A=9 B=6 C=7 imm=0x77f7
+ 470: 0x9d75762b  op= 9 LOAD  A=13 B=7 C=5 imm=0x762b
+ 471: 0x5e7d5eb2  op= 5 XOR   A=14 B=7 C=13 imm=0x5eb2
+ 472: 0x5ae8f317  op= 5 XOR   A=10 B=14 C=8 imm=0xf317
+ 473: 0x4038c64b  op= 4 SUB   A=0 B=3 C=8 imm=0xc64b
+ 474: 0x7ab19b24  op= 7 OR    A=10 B=11 C=1 imm=0x9b24
+ 475: 0x63774fd9  op= 6 AND   A=3 B=7 C=7 imm=0x4fd9
+ 476: 0x78826fc4  op= 7 OR    A=8 B=8 C=2 imm=0x6fc4
+ 477: 0x9555d917  op= 9 LOAD  A=5 B=5 C=5 imm=0xd917
+ 478: 0x279d2e73  op= 2 MOV   A=7 B=9 C=13 imm=0x2e73
+ 479: 0xe5934a52  op=14 RET   A=5 B=9 C=3 imm=0x4a52
+ 480: 0xc8241c63  op=12 JEQ   A=8 B=2 C=4 imm=0x1c63
+ 481: 0x03a50f04  op= 0 NOP   A=3 B=10 C=5 imm=0x0f04
+ 482: 0x58b12db8  op= 5 XOR   A=8 B=11 C=1 imm=0x2db8
+ 483: 0x2435a20a  op= 2 MOV   A=4 B=3 C=5 imm=0xa20a
+ 484: 0x0e462647  op= 0 NOP   A=14 B=4 C=6 imm=0x2647
+ 485: 0x7f958eb1  op= 7 OR    A=15 B=9 C=5 imm=0x8eb1
+ 486: 0xa1fab55d  op=10 STORE A=1 B=15 C=10 imm=0xb55d
+ 487: 0x7a11b208  op= 7 OR    A=10 B=1 C=1 imm=0xb208
+ 488: 0x4b9680b1  op= 4 SUB   A=11 B=9 C=6 imm=0x80b1
+ 489: 0x49d5d68e  op= 4 SUB   A=9 B=13 C=5 imm=0xd68e
+ 490: 0xa12b6f32  op=10 STORE A=1 B=2 C=11 imm=0x6f32
+ 491: 0xfc796574  op=15 ??    A=12 B=7 C=9 imm=0x6574
+ 492: 0x408fad75  op= 4 SUB   A=0 B=8 C=15 imm=0xad75
+ 493: 0xd9d5ae64  op=13 CALL  A=9 B=13 C=5 imm=0xae64
+ 494: 0xcdaf1760  op=12 JEQ   A=13 B=10 C=15 imm=0x1760
+ 495: 0x953ae507  op= 9 LOAD  A=5 B=3 C=10 imm=0xe507
+ 496: 0xcb2ac8c7  op=12 JEQ   A=11 B=2 C=10 imm=0xc8c7
+ 497: 0xae1520e3  op=10 STORE A=14 B=1 C=5 imm=0x20e3
+ 498: 0x9269474b  op= 9 LOAD  A=2 B=6 C=9 imm=0x474b
+ 499: 0xd356d5fc  op=13 CALL  A=3 B=5 C=6 imm=0xd5fc
+ 500: 0x2bfcee7b  op= 2 MOV   A=11 B=15 C=12 imm=0xee7b
+ 501: 0x3972e320  op= 3 ADD   A=9 B=7 C=2 imm=0xe320
+ 502: 0xf1941f8d  op=15 ??    A=1 B=9 C=4 imm=0x1f8d
+ 503: 0xc5d2d9e1  op=12 JEQ   A=5 B=13 C=2 imm=0xd9e1
+ 504: 0xec5c3957  op=14 RET   A=12 B=5 C=12 imm=0x3957
+ 505: 0x4c3b9adc  op= 4 SUB   A=12 B=3 C=11 imm=0x9adc
+ 506: 0xd24707c4  op=13 CALL  A=2 B=4 C=7 imm=0x07c4
+ 507: 0x8d7cf76a  op= 8 ROL   A=13 B=7 C=12 imm=0xf76a
+ 508: 0x573537bb  op= 5 XOR   A=7 B=3 C=5 imm=0x37bb
+ 509: 0xaac088ff  op=10 STORE A=10 B=12 C=0 imm=0x88ff
+ 510: 0x9be8d966  op= 9 LOAD  A=11 B=14 C=8 imm=0xd966
+ 511: 0x774da145  op= 7 OR    A=7 B=4 C=13 imm=0xa145

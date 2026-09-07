@@ -1,0 +1,371 @@
+End-to-End System Prompt: CTF-Solver Neo4j Platform
+Copy and paste this entire prompt into any AI coding assistant. It will generate the complete platform from scratch.
+plain
+You are an expert cybersecurity architect and full-stack developer. Your task is to build a production-grade, Neo4j-powered autonomous CTF-solving agent platform. This system must be deployable via Docker Compose, include a real-time web dashboard, support multi-agent orchestration, and use advanced graph analytics.
+
+## 1. ARCHITECTURE REQUIREMENTS
+
+Build a system with these layers:
+
+LAYER 1 - Neo4j Knowledge Graph (Data Layer)
+- Neo4j 5.x Community Edition with APOC and GDS plugins
+- Graph schema: Host → Service → WebApp → Technology → Vulnerability → CVE → Exploit → Flag
+- Additional nodes: Credential, Agent, Task, Action, Domain, PrivilegeLevel, EscalationTechnique, ExploitChain, ChainStep
+- Constraints: UNIQUE on Host.ip, Domain.name, Service.id, CVE.id, Flag.value, Agent.id
+
+LAYER 2 - Python Agent Framework (Logic Layer)
+- FastAPI backend with Pydantic models
+- Core module: CTFKnowledgeGraph class with ingestion methods (add_host, add_service, add_web_app, add_credential, add_vulnerability, add_exploit, add_flag)
+- Reasoning methods: get_attack_surface, find_exploitable_services, get_next_best_actions, shortest_attack_path, find_password_reuse, correlate_technology_vulnerabilities, get_progress_stats
+- Orchestrator module: AgentOrchestrator class for multi-agent task queue, capability matching, deduplication, success tracking
+
+LAYER 3 - Advanced Analytics (Intelligence Layer)
+- GDSAnalysisEngine: PageRank, Betweenness Centrality, Louvain Community Detection, K-Shortest Paths (Yen's algorithm), Node Similarity, Anomaly Detection
+- ExploitChainingEngine: MITRE ATT&CK-style state machine with preconditions/postconditions, automatic rollback, chain types (auto-from-path, privesc, lateral-movement)
+- CVECorrelator: CPE pattern matching from banners, curated CTF CVE database (include CVE-2021-41773, CVE-2020-1938, CVE-2020-1472, CVE-2021-29447, CVE-2019-11043, CVE-2021-23017, CVE-2022-0543), exploit maturity scoring
+- PrivescPathfinder: BloodHound-style privilege escalation graph with viability checking, success rate estimation, domain admin path analysis
+- GraphEmbeddingEngine: Pure Python node2vec implementation (no PyTorch/TensorFlow), random walks with p/q parameters, Skip-gram with negative sampling, similarity search, target prediction, k-means clustering
+
+LAYER 4 - Plugin System (Integration Layer)
+- Abstract base class CTFPlugin with execute(), parse_output(), validate_target()
+- PluginRegistry for dynamic registration
+- NmapPlugin as reference implementation: executes nmap -sV -oX, parses XML into structured findings
+- Extensible architecture for SQLMap, Metasploit, custom tools
+
+LAYER 5 - Real-Time Streaming (Communication Layer)
+- WebSocket endpoint /api/v2/ws/{connection_id} with room-based broadcasting
+- Event types: graph_update, agent_status, task_progress, flag_captured, exploit_chain_update, agent_heartbeat
+- ConnectionManager with room stats, personal messages, broadcast exclusion
+
+LAYER 6 - Dashboard (Presentation Layer)
+- Single-page HTML dashboard (no external JS frameworks, pure vanilla JS)
+- 6 tabs: Intelligence, Agents, Tasks, Attack Surface, Graph Explorer, Logs
+- Real-time stats cards: Hosts, Services, Flags, Credentials, Vulnerabilities, Active Agents
+- Auto-refresh every 10 seconds
+- Cypher query explorer with JSON output formatting
+
+## 2. FILE STRUCTURE
+
+Create these exact files:
+
+ctf-neo4j-platform/
+├── docker-compose.yml
+├── requirements.txt
+├── docker/
+│   └── Dockerfile
+├── agent/
+│   ├── __init__.py
+│   ├── core.py
+│   ├── orchestrator.py
+│   ├── advanced/
+│   │   ├── __init__.py
+│   │   ├── gds_engine.py
+│   │   ├── exploit_chain.py
+│   │   ├── cve_correlator.py
+│   │   └── privesc_pathfinder.py
+│   ├── ml/
+│   │   ├── __init__.py
+│   │   └── embeddings.py
+│   └── plugins/
+│       ├── __init__.py
+│       ├── base.py
+│       └── nmap_plugin.py
+├── platform/
+│   ├── main.py
+│   ├── api.py
+│   ├── advanced_api.py
+│   ├── index.html
+│   └── websocket/
+│       └── agent_stream.py
+├── examples/
+│   ├── demo_ctf.py
+│   └── advanced_demo.py
+└── README.md
+
+## 3. DETAILED IMPLEMENTATION SPECS
+
+### 3.1 Neo4j Schema (Cypher)
+
+Execute these constraints on startup:
+CREATE CONSTRAINT host_ip IF NOT EXISTS FOR (h:Host) REQUIRE h.ip IS UNIQUE;
+CREATE CONSTRAINT domain_name IF NOT EXISTS FOR (d:Domain) REQUIRE d.name IS UNIQUE;
+CREATE CONSTRAINT service_id IF NOT EXISTS FOR (s:Service) REQUIRE s.id IS UNIQUE;
+CREATE CONSTRAINT cve_id IF NOT EXISTS FOR (v:Cve) REQUIRE v.id IS UNIQUE;
+CREATE CONSTRAINT flag_value IF NOT EXISTS FOR (f:Flag) REQUIRE f.value IS UNIQUE;
+CREATE CONSTRAINT agent_id IF NOT EXISTS FOR (a:Agent) REQUIRE a.id IS UNIQUE;
+CREATE INDEX service_port IF NOT EXISTS FOR (s:Service) ON (s.port);
+CREATE INDEX tech_name IF NOT EXISTS FOR (t:Technology) ON (t.name);
+CREATE INDEX vuln_severity IF NOT EXISTS FOR (v:Vulnerability) ON (v.severity);
+plain
+
+### 3.2 Core Models (Pydantic/dataclasses)
+
+Host: ip, hostname, os, mac, status, tags
+Service: host_ip, port, protocol, name, version, banner, state, tags
+WebApp: host_ip, port, url, title, tech_stack, endpoints, headers
+Credential: username, password, hash_value, hash_type, source, service_type
+Vulnerability: host_ip, port, name, cve_id, description, severity, exploit_available, cvss_score, references
+Exploit: name, cve_id, exploit_type, command, language, success_rate
+Flag: value, host_ip, port, category, technique, points
+Agent: agent_id, name, capabilities, status, current_task, success_rate, total_tasks, completed_tasks, metadata
+Task: task_type, target, parameters, priority, agent_id, status, result, created_at, started_at, completed_at
+
+### 3.3 Core API Endpoints (FastAPI)
+
+POST /api/hosts - Add host
+POST /api/services - Add service
+POST /api/webapps - Add web app
+POST /api/credentials - Add credential
+POST /api/credentials/{cred_id}/validate - Mark credential as working
+POST /api/vulnerabilities - Add vulnerability
+GET /api/vulnerabilities/exploitable - List exploitable vulns
+POST /api/flags - Add flag
+GET /api/flags - List flags
+POST /api/agents - Register agent
+GET /api/agents - List agents with workload
+GET /api/agents/available - Get idle agents by capability
+POST /api/tasks - Create task
+GET /api/tasks - List task queue
+POST /api/tasks/{task_id}/assign - Assign to agent
+POST /api/agents/{agent_id}/claim - Agent claims next task
+POST /api/tasks/{task_id}/complete - Mark complete with findings
+GET /api/intelligence/attack-surface - Full attack surface
+GET /api/intelligence/next-actions - Priority action queue
+GET /api/intelligence/password-reuse - Credential reuse analysis
+GET /api/intelligence/shortest-path - Shortest attack path
+GET /api/intelligence/tech-correlation - Technology→CVE mapping
+GET /api/intelligence/progress - Dashboard stats
+POST /api/cypher - Execute custom Cypher
+
+### 3.4 Advanced API Endpoints
+
+GET /api/v2/gds/pagerank
+GET /api/v2/gds/betweenness
+GET /api/v2/gds/communities
+GET /api/v2/gds/anomalies
+GET /api/v2/gds/similar-hosts/{host_ip}
+GET /api/v2/gds/k-paths
+GET /api/v2/gds/full-analysis
+
+POST /api/v2/chains/build - Body: {from_host, objective}
+POST /api/v2/chains/privesc - Query: host_ip, current_user
+GET /api/v2/chains/{chain_id}
+POST /api/v2/chains/{chain_id}/execute
+POST /api/v2/chains/{chain_id}/save
+
+POST /api/v2/cve/correlate/{host_ip}
+POST /api/v2/cve/correlate-all
+GET /api/v2/cve/maturity/{cve_id}
+
+GET /api/v2/privesc/paths/{host_ip}
+GET /api/v2/privesc/recommend/{host_ip}
+GET /api/v2/privesc/domain-admin
+GET /api/v2/privesc/report/{host_ip}
+
+POST /api/v2/ml/embeddings/train - Body: {p, q}
+GET /api/v2/ml/embeddings/similar/{node_id}
+POST /api/v2/ml/embeddings/predict-targets - Body: [compromised_nodes]
+POST /api/v2/ml/embeddings/cluster - Query: num_clusters
+
+GET /api/v2/plugins
+POST /api/v2/plugins/{plugin_name}/execute - Body: {target, parameters}
+
+WS /api/v2/ws/{connection_id}?room_id={room}
+
+### 3.5 GDS Algorithms Implementation
+
+PageRank: Project graph with Host, Service, WebApp, Vulnerability, Flag. Run gds.pageRank.stream. Return top 20.
+Betweenness: Project Host-Service graph undirected. Run gds.betweenness.stream. Return top 15.
+Louvain: Project Host-Service-WebApp undirected. Run gds.louvain.stream. Group by communityId.
+Yen K-Paths: Project with relationshipWeightProperty='weight'. Set weights: critical=1.0, high=2.0, medium=3.0, else=10.0. Run gds.shortestPath.yens.stream.
+Similarity: Project Host-Service-Technology undirected. Run gds.nodeSimilarity.stream.
+Anomaly: Run gds.degree.stream. Flag nodes > 2 standard deviations from mean.
+
+### 3.6 Exploit Chain State Machine
+
+ChainState: PENDING, READY, RUNNING, SUCCESS, FAILED, ROLLED_BACK, BLOCKED
+ExploitType: RECON, INITIAL_ACCESS, PERSISTENCE, PRIVILEGE_ESCALATION, DEFENSE_EVASION, CREDENTIAL_ACCESS, DISCOVERY, LATERAL_MOVEMENT, COLLECTION, EXFILTRATION, IMPACT
+
+build_chain_from_path: Convert shortestPath(Host→Service→Vuln→Flag) into ordered ExploitSteps with preconditions/postconditions.
+build_privesc_chain: Steps: enumerate SUID → check kernel → check sudo → attempt SUID exploit → attempt kernel exploit → attempt sudo abuse → collect root flag.
+build_lateral_movement_chain: Iterate discovered credentials, create sshpass attempts.
+
+execute_step: Check preconditions in global state_registry. Run command (or simulation). Set postconditions on success. Support custom executor callable.
+execute_chain: Sequential execution with optional stop_on_failure. Trigger rollback_command on failure.
+
+### 3.7 CVE Correlator
+
+CPE Patterns (regex):
+apache: r"apache(?: httpd)?[/\s]*(\d+\.\d+(?:\.\d+)?)"
+nginx: r"nginx[/\s]*(\d+\.\d+(?:\.\d+)?)"
+wordpress: r"wordpress[/\s]*(\d+\.\d+(?:\.\d+)?)"
+php: r"php[/\s]*(\d+\.\d+(?:\.\d+)?)"
+mysql: r"mysql[/\s]*(\d+\.\d+(?:\.\d+)?)"
+tomcat: r"apache tomcat[/\s]*(\d+\.\d+(?:\.\d+)?)"
+openssh: r"openssh[/\s]*(\d+\.\d+(?:\.\d+)?)"
+samba: r"samba[/\s]*(\d+\.\d+(?:\.\d+)?)"
+redis: r"redis[/\s]*(\d+\.\d+(?:\.\d+)?)"
+
+Curated CVE DB (must include):
+- apache 2.4.49 → CVE-2021-41773 (CVSS 9.8, exploit available)
+- apache 2.4.50 → CVE-2021-42013 (CVSS 9.8)
+- wordpress 5.7 → CVE-2021-29447 (CVSS 9.1)
+- tomcat 9.0.31 → CVE-2020-1938 (CVSS 9.8)
+- openssh 8.2 → CVE-2020-15778 (CVSS 7.8)
+- samba 4.11.6 → CVE-2020-1472 (CVSS 10.0)
+- mysql 5.7.38 → CVE-2022-21454 (CVSS 6.5)
+- php 7.4.3 → CVE-2019-11043 (CVSS 9.8)
+- nginx 1.18.0 → CVE-2021-23017 (CVSS 9.4)
+- redis 5.0.7 → CVE-2022-0543 (CVSS 10.0)
+
+Exploit maturity scoring:
+- Base: exploit_count * 0.2 (max 0.6)
+- Metasploit: +0.2
+- Python exploit: +0.1
+- GitHub PoC: +0.1
+- Cap at 1.0
+
+### 3.8 Privesc Pathfinder
+
+Initialize privilege graph:
+Nodes: anonymous, guest, user, local_admin, domain_admin, system, root
+Edges with techniques:
+user→root via suid_binary (0.7, low), sudo_abuse (0.8, low), kernel_exploit (0.6, high), path_hijacking (0.5, low), capabilities (0.4, low), container_escape (0.5, medium)
+user→local_admin via credential_theft (0.7, medium), pass_the_hash (0.8, low)
+user→domain_admin via kerberoasting (0.6, medium), delegation_abuse (0.4, low)
+domain_admin→system via dcsync (0.9, low), golden_ticket (0.95, low)
+guest→user via password_spray (0.3, high)
+anonymous→user via asreproasting (0.5, medium)
+
+find_privesc_paths: Use shortestPath(PrivilegeLevel→Can_Escalate_Via→EscalationTechnique→Achieves→PrivilegeLevel). Calculate aggregate success rate as product of step probabilities. Sort descending.
+
+_gather_host_intel: Query graph for OS, services, vulnerabilities, credentials. Return dict of technique→bool viability.
+
+get_recommended_privesc: Return top path with estimated_success_rate, estimated_time, noise_level, steps.
+
+find_domain_admin_paths: Query for services in [ldap, kerberos, smb, dns]. Return DC IP, discovered accounts, attack paths (kerberoasting, asreproasting, zerologon if applicable).
+
+### 3.9 Graph Embeddings (Pure Python)
+
+node2vec random walk:
+- Parameters: dimensions=64, walk_length=10, num_walks=20, window_size=5
+- Bias: p=return parameter, q=in-out parameter
+- If neighbor == previous: weight = 1/p
+- If neighbor connected to previous: weight = 1.0
+- Else: weight = 1/q
+- Normalize and sample
+
+Skip-gram training:
+- Negative sampling: 5 negative samples per positive
+- Negative distribution: P(node) ∝ (count/total)^0.75
+- SGD with learning_rate=0.025, decay=0.95 per epoch, 5 epochs
+- Sigmoid for gradient
+
+Methods:
+- cosine_similarity(vec1, vec2)
+- find_similar_nodes(node_id, top_k)
+- predict_next_target(compromised_nodes): centroid of compromised embeddings, find closest unexploited hosts
+- cluster_attack_patterns(num_clusters): k-means++ initialization, 20 iterations
+
+### 3.10 WebSocket Streaming
+
+ConnectionManager:
+- active_connections: Dict[str, WebSocket]
+- agent_rooms: Dict[str, Set[str]]
+- connection_rooms: Dict[str, str]
+
+Methods:
+- connect(websocket, connection_id, room_id): Accept, send welcome, broadcast join
+- disconnect(connection_id): Cleanup, broadcast leave
+- send_personal_message(message, connection_id)
+- broadcast_to_room(message, room_id, exclude)
+- stream_graph_update(update_type, data, room_id)
+- stream_agent_status(agent_id, status, task, room_id)
+- stream_task_progress(task_id, progress, message, room_id)
+- stream_flag_captured(flag_value, host_ip, technique, room_id)
+- stream_exploit_chain(chain_id, step_id, step_status, room_id)
+
+Message handling:
+- ping → pong
+- subscribe_graph → subscription_confirmed
+- agent_heartbeat → broadcast heartbeat
+- request_sync → sync_response
+
+### 3.11 Dashboard (index.html)
+
+Design: Dark theme (#0d1117 background, #c9d1d9 text, #58a6ff accent)
+Layout: Header with stats cards (6 cards), tab navigation, panels
+
+Tabs:
+1. Intelligence: Next Best Actions table (priority badges), Exploitable Services, Password Reuse, Shortest Path input+visualization
+2. Agents: Register form (id, name, capabilities multi-select), Workload table (status badges)
+3. Tasks: Create form (type select, target input, priority number), Queue table
+4. Attack Surface: Full service inventory table
+5. Graph Explorer: Cypher textarea, execute button, JSON result display
+6. Logs: Styled log container with color-coded levels
+
+Auto-refresh: setInterval 10 seconds for active panel stats.
+
+### 3.12 Docker Compose
+
+Services:
+- neo4j: neo4j:5.13-community, ports 7474/7687, NEO4J_AUTH=neo4j/ctf_platform, NEO4J_dbms_security_procedures_unrestricted=apoc.*,gds.*, volumes neo4j_data/logs/plugins, healthcheck on :7474, resource limits 2 CPU / 4GB RAM
+- platform: Build from docker/Dockerfile, ports 8000, PYTHONPATH=/app, depends_on neo4j condition=service_healthy, command uvicorn with --workers 4, resource limits 2 CPU / 2GB RAM
+
+### 3.13 Demo Scripts
+
+demo_ctf.py: Basic workflow - add 2 hosts, 6 services, 2 web apps, 3 credentials, 4 vulnerabilities with exploits, 3 flags. Show attack surface, next actions, password reuse, shortest path, progress stats.
+
+advanced_demo.py: Complex network - 6 hosts across 3 subnets (DMZ, Internal, Admin), 15 services, 2 web apps. Run: CVE correlation, exploit chain building, privesc pathfinding, GDS analysis (PageRank, Betweenness, Communities, K-Paths, Similarity, Anomalies), ML embeddings training + similarity + prediction + clustering, plugin listing, final stats.
+
+## 4. CYPHER QUERY COOKBOOK (Include in README)
+
+Find all attack paths to flags:
+MATCH path = (h:Host)-[:HAS_SERVICE]->(s:Service)-[:YIELDS_FLAG]->(f:Flag) RETURN h.ip, f.value
+
+Find services with default credentials:
+MATCH (s:Service) WHERE s.name IN ['tomcat','mysql','redis'] MATCH (c:Credential)-[:WORKS_ON]->(s) WHERE c.source CONTAINS 'default' RETURN s.id, c.username, c.password
+
+Technology clustering:
+MATCH (t:Technology)<-[:USES_TECH]-(w:WebApp) RETURN t.name, count(w) as apps ORDER BY apps DESC
+
+Agent performance:
+MATCH (a:Agent)-[:COMPLETED]->(t:Task) RETURN a.name, count(t) as tasks, avg(CASE WHEN t.success THEN 1 ELSE 0 END) as rate ORDER BY rate DESC
+
+Find credential spray targets:
+MATCH (c:Credential) WHERE NOT (c)-[:WORKS_ON]->(:Service) MATCH (h:Host)-[:HAS_SERVICE]->(s:Service) WHERE s.name IN ['ssh','ftp','rdp','smb'] RETURN c.id, collect(s.id) as targets
+
+## 5. DEPLOYMENT INSTRUCTIONS (Include in README)
+
+Prerequisites: Docker, Docker Compose
+
+Launch:
+docker-compose up --build
+
+Access:
+- Dashboard: http://localhost:8000
+- Neo4j Browser: http://localhost:7474 (neo4j/ctf_platform)
+- API Docs: http://localhost:8000/docs
+
+Run demos:
+docker exec -it ctf-platform python examples/demo_ctf.py
+docker exec -it ctf-platform python examples/advanced_demo.py
+
+## 6. CODE QUALITY REQUIREMENTS
+
+- Use type hints throughout (typing module)
+- Use dataclasses for models
+- Use Pydantic v2 for API models
+- Handle all exceptions gracefully with meaningful error messages
+- Include docstrings for all public methods
+- Use f-strings for formatting
+- Follow PEP 8 naming conventions
+- No external ML frameworks (PyTorch/TensorFlow/scikit-learn) for embeddings - pure Python only
+- Neo4j driver version 5.14+
+- FastAPI with CORS enabled for all origins
+
+## 7. OUTPUT FORMAT
+
+Generate all files as a complete, working codebase. Each file must be fully implemented, not stubs. The system must be runnable end-to-end with docker-compose up --build. Include both basic and advanced demo scripts that populate the graph and demonstrate all features.
+
+Start by creating the directory structure, then write each file in dependency order: core → orchestrator → advanced modules → plugins → ML → API → WebSocket → main → dashboard → demos → Docker → README.

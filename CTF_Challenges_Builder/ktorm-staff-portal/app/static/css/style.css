@@ -1,0 +1,48 @@
+:root {
+  --coffee-deep: #1a0f0a;
+  --coffee: #2b1a12;
+  --gold: #d4af37;
+  --gold-bright: #f1cf6b;
+  --ink: #f4e9d8;
+  --muted: #b8a281;
+  --ok: #6fae6f;
+  --err: #c85a4a;
+  font-size: 16px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at 20% 0%, rgba(212,175,55,0.08), transparent 40%),
+              linear-gradient(180deg, var(--coffee-deep), var(--coffee));
+  color: var(--ink);
+  font-family: "Trebuchet MS", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  display: flex; align-items: center; justify-content: center;
+}
+.card {
+  width: min(380px, 92vw);
+  background: linear-gradient(160deg, rgba(43,26,18,0.9), rgba(26,15,10,0.96));
+  border: 1px solid rgba(212,175,55,0.35);
+  border-radius: 14px;
+  padding: 2rem;
+  box-shadow: 0 20px 45px rgba(0,0,0,0.45);
+}
+h1 { color: var(--gold-bright); font-family: "Palatino Linotype", Georgia, serif; margin-top: 0; font-size: 1.4rem; }
+p.lede { color: var(--muted); font-size: 0.9rem; }
+label { display: block; margin: 1rem 0 0.3rem; color: var(--muted); font-size: 0.85rem; }
+input { width: 100%; padding: 0.6rem 0.8rem; border-radius: 8px; border: 1px solid rgba(212,175,55,0.35);
+  background: rgba(0,0,0,0.35); color: var(--ink); font-size: 1rem; }
+button {
+  margin-top: 1.2rem; width: 100%; cursor: pointer; padding: 0.7rem;
+  border-radius: 8px; border: 1px solid var(--gold);
+  background: linear-gradient(135deg, var(--gold-bright), #a9814f);
+  color: var(--coffee-deep); font-weight: 700;
+}
+.result-box {
+  margin-top: 1rem; padding: 0.8rem; border-radius: 8px; border: 1px solid rgba(212,175,55,0.25);
+  background: rgba(0,0,0,0.3); font-family: monospace; font-size: 0.82rem; white-space: pre-wrap;
+}
+.result-box.ok { border-color: var(--ok); color: #cdeccd; }
+.result-box.err { border-color: var(--err); color: #f3c9c2; }
+.badge { display:inline-block; padding:0.15rem 0.55rem; border-radius:999px; font-size:0.7rem;
+  background: rgba(212,175,55,0.15); border: 1px solid rgba(212,175,55,0.4); color: var(--gold-bright); }

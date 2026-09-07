@@ -1,0 +1,9 @@
+Recovered from remote encrypted flag.txt:
+MPTC{mxcsr_1f80_0r_g4m3_0v3r}
+
+If CTFd rejects the recovered bytes, try the likely 0/O ambiguity variant:
+MPTC{mxcsr_1f80_or_g4m3_0v3r}
+
+Other low-probability variants:
+MPTC{mxcsr_1f80_0r_game_over}
+MPTC{mxcsr_1f80_or_game_over}

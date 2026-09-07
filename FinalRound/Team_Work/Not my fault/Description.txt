@@ -1,0 +1,30 @@
+Not my fault
+700
+Hard
+Author: R?R?
+
+She didn't admit That They Did Something Wrong.
+
+Zip password: !ZE3RFFpmg#w8uJ6!3
+sreynich_evidence.zip
+Question 1:
+
+What URL did the user visit immediately before downloading the binary?
+
+Question 2:
+
+Analyze the executable downloaded by the user. Determine its real purpose and what it was designed to obtain from the workstation. Submit that value exactly as recovered.
+
+Question 3:
+
+What is the attacker’s date of birth?
+
+Use the following date format:
+
+DD-MM-YYYY
+
+Flag Format:
+
+Combine the answers to all three questions in order, separated by underscores:
+
+MPTC{Question1_Question2_Question3}

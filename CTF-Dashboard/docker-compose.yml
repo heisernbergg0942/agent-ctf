@@ -1,0 +1,17 @@
+name: ctf-dashboard
+
+services:
+  dashboard:
+    build: .
+    image: ctf-dashboard:latest
+    container_name: ctf-dashboard
+    ports:
+      - "127.0.0.1:7331:7331"   # localhost only
+    volumes:
+      - ${CTF_WORKSPACE:-..}:/workspace
+    environment:
+      CTF_DASHBOARD_WORKSPACE: /workspace
+    # run as the invoking host user so files created via the dashboard
+    # (new competitions, challenges, edits) stay owned by you, not root
+    user: "${CTF_UID:-${UID:-1000}}:${CTF_GID:-${GID:-1000}}"
+    restart: unless-stopped

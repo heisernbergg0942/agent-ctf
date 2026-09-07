@@ -1,0 +1,1 @@
+import{H as e,U as t,n}from"../chunks/DMCW5XdU.js";import{t as r}from"../chunks/kRqwm1SY.js";import"../chunks/xihTtKlq.js";import"../chunks/B18clLjW.js";function i(i,a){t(a,!0),n(async()=>{let e=await fetch(`/api/notes`,{method:`POST`});e.ok?r(`/notes/${(await e.json())._id}`,{replaceState:!0}):r(`/dashboard`,{replaceState:!0})}),e()}export{i as component};

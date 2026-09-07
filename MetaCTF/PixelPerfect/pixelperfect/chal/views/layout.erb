@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PixelPerfect - GitHub</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css" integrity="sha512-KfkfwYDsLkIlwQp6LFnl8zNdLGxu9YAA1QvwINks4PhcElQSvqcyVLLD9aMhXd13uQjoXtEKNosOWaZqXgel0g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    :root {
+      --color-bg: #ffffff;
+      --color-header-bg: #24292f;
+      --color-header-text: #ffffff;
+      --color-border: #d0d7de;
+      --color-text: #24292f;
+      --color-text-secondary: #57606a;
+      --color-link: #0969da;
+      --color-button-bg: #2da44e;
+      --color-button-hover: #2c974b;
+      --color-button-text: #ffffff;
+      --color-btn-secondary-bg: #f6f8fa;
+      --color-btn-secondary-border: rgba(27,31,36,0.15);
+      --color-btn-secondary-text: #24292f;
+      --color-btn-secondary-hover: #f3f4f6;
+      --color-success-bg: #dafbe1;
+      --color-success-border: rgba(74,194,107,0.4);
+      --color-danger-bg: #ffebe9;
+      --color-danger-border: rgba(255,129,130,0.4);
+      --color-header-search: rgba(255,255,255,0.07);
+      --color-header-search-focus: #ffffff;
+      --color-repo-bg: #f6f8fa;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+      font-size: 14px;
+    }
+    
+    a {
+      color: var(--color-link);
+      text-decoration: none;
+    }
+    
+    a:hover {
+      text-decoration: underline;
+    }
+    
+    .header {
+      background-color: var(--color-header-bg);
+      color: var(--color-header-text);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      padding-right: 32px;
+      padding-left: 32px;
+    }
+    
+    .header-logo {
+      color: #ffffff;
+      margin-right: 16px;
+    }
+    
+    .header-logo svg {
+      fill: currentColor;
+      vertical-align: middle;
+    }
+    
+    .header-search {
+      width: 25%;
+      margin-right: 16px;
+    }
+    
+    .header-search-input {
+      width: 100%;
+      padding: 5px 12px;
+      font-size: 14px;
+      background-color: var(--color-header-search);
+      border: 1px solid #57606a;
+      border-radius: 6px;
+      outline: none;
+      color: var(--color-header-text);
+    }
+    
+    .header-search-input:focus {
+      background-color: var(--color-header-search-focus);
+      border-color: var(--color-link);
+    }
+    
+    .header-search-input::placeholder {
+      color: #ffffffa0;
+    }
+    
+    .header-nav {
+      margin-right: auto;
+    }
+    
+    .header-nav ul {
+      display: flex;
+      list-style: none;
+    }
+    
+    .header-nav li {
+      margin-right: 16px;
+      font-weight: 600;
+    }
+    
+    .header-nav a {
+      color: var(--color-header-text);
+      text-decoration: none;
+    }
+    
+    .header-nav a:hover {
+      color: rgba(255, 255, 255, 0.7);
+    }
+    
+    .header-actions {
+      display: flex;
+      align-items: center;
+    }
+    
+    .header-actions > * {
+      margin-left: 8px;
+    }
+    
+    .main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    
+    .repo-header {
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--color-border);
+      padding-bottom: 16px;
+    }
+    
+    .repo-title {
+      font-weight: 400;
+      font-size: 16px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+    }
+    
+    .repo-name {
+      font-weight: 600;
+      margin-left: 4px;
+    }
+    
+    .repo-description {
+      font-size: 14px;
+      color: var(--color-text-secondary);
+      margin-bottom: 8px;
+    }
+    
+    .repo-nav {
+      display: flex;
+      margin-top: 16px;
+      border-bottom: 1px solid transparent;
+    }
+    
+    .repo-nav-item {
+      padding: 8px 16px;
+      font-weight: 500;
+      border-bottom: 2px solid transparent;
+      color: var(--color-text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+    }
+    
+    .repo-nav-item.active {
+      border-bottom-color: #fd8c73;
+      font-weight: 600;
+    }
+    
+    .repo-nav-item svg {
+      margin-right: 8px;
+      fill: currentColor;
+    }
+    
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 20px;
+      white-space: nowrap;
+      vertical-align: middle;
+      cursor: pointer;
+      user-select: none;
+      border: 1px solid;
+      border-radius: 6px;
+      appearance: none;
+      transition: 0.2s;
+      text-decoration: none;
+    }
+    
+    .btn-primary {
+      color: var(--color-button-text);
+      background-color: var(--color-button-bg);
+      border-color: rgba(27,31,36,0.15);
+    }
+    
+    .btn-primary:hover {
+      background-color: var(--color-button-hover);
+      text-decoration: none;
+    }
+    
+    .btn-secondary {
+      color: var(--color-btn-secondary-text);
+      background-color: var(--color-btn-secondary-bg);
+      border-color: var(--color-btn-secondary-border);
+    }
+    
+    .btn-secondary:hover {
+      background-color: var(--color-btn-secondary-hover);
+      text-decoration: none;
+    }
+    
+    .card {
+      border: 1px solid var(--color-border);
+      border-radius: 6px;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+    
+    .card-header {
+      padding: 16px;
+      background-color: var(--color-repo-bg);
+      border-bottom: 1px solid var(--color-border);
+      font-weight: 600;
+    }
+    
+    .card-body {
+      padding: 16px;
+    }
+    
+    .alert {
+      padding: 16px;
+      margin-bottom: 16px;
+      border: 1px solid;
+      border-radius: 6px;
+    }
+    
+    .alert-success {
+      background-color: var(--color-success-bg);
+      border-color: var(--color-success-border);
+    }
+    
+    .alert-danger {
+      background-color: var(--color-danger-bg);
+      border-color: var(--color-danger-border);
+    }
+    
+    .form-group {
+      margin-bottom: 16px;
+    }
+    
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+    
+    input, 
+    textarea, 
+    select {
+      width: 100%;
+      padding: 5px 12px;
+      font-size: 14px;
+      border: 1px solid var(--color-border);
+      border-radius: 6px;
+      background-color: var(--color-bg);
+      transition: 0.2s;
+    }
+    
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--color-link);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(9,105,218,0.3);
+    }
+    
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+    
+    .result-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    
+    .image-preview {
+      border: 1px solid var(--color-border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    
+    .image-preview img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    
+    .image-details {
+      padding: 15px;
+      background: var(--color-repo-bg);
+      border-top: 1px solid var(--color-border);
+    }
+    
+    .footer {
+      border-top: 1px solid var(--color-border);
+      padding: 40px 0;
+      margin-top: 40px;
+      color: var(--color-text-secondary);
+      font-size: 12px;
+      text-align: center;
+    }
+    
+    .file-header {
+      display: flex;
+      align-items: center;
+      padding: 8px 16px;
+      background-color: var(--color-repo-bg);
+      border-bottom: 1px solid var(--color-border);
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 12px;
+    }
+    
+    pre {
+      background-color: var(--color-repo-bg);
+      border-radius: 6px;
+      padding: 16px;
+      overflow: auto;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    
+    .mono {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+    
+    .avatar {
+      border-radius: 50%;
+      overflow: hidden;
+      background-color: #ffffff;
+    }
+    
+    @media (max-width: 768px) {
+      .header {
+        flex-wrap: wrap;
+      }
+      
+      .header-search {
+        order: 3;
+        width: 100%;
+        margin: 8px 0;
+      }
+      
+      .header-nav {
+        flex: 1;
+      }
+      
+      .repo-nav {
+        overflow-x: auto;
+      }
+      
+      .result-container {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <a href="/" class="header-logo" style="display: flex; align-items: center;">
+      <i class="fab fa-github" style="font-size: 24px; color: white; margin-right: 8px;"></i>
+      <span style="font-weight: 600; font-size: 18px;">PixelPerfect</span>
+    </a>
+    
+    <div class="header-search">
+      <form action="/upload" method="get" style="position: relative;">
+        <input class="header-search-input" type="text" placeholder="Search or jump to..." />
+        <div style="position: absolute; top: 7px; right: 8px; display: flex; align-items: center; pointer-events: none;">
+          <i class="fas fa-search" style="width: 14px; height: 14px; color: #6e7781;"></i>
+          <span style="margin-left: 6px; margin-right: 6px; color: #6e7781; font-size: 12px; border: 1px solid #6e7781; border-radius: 3px; padding: 0 4px;">/</span>
+        </div>
+      </form>
+    </div>
+    
+    <nav class="header-nav">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/upload">Transform</a></li>
+        <li><a href="/">Gallery</a></li>
+        <li><a href="/">Templates</a></li>
+        <li><a href="/">API</a></li>
+      </ul>
+    </nav>
+    
+    <div class="header-actions">
+      <div style="display: flex; align-items: center;">
+        <a href="#" style="display: flex; align-items: center; margin-right: 16px; color: var(--color-header-text); text-decoration: none;">
+          <i class="fas fa-bell" style="width: 16px; height: 16px; margin-right: 5px;"></i>
+        </a>
+        
+        <div class="avatar" style="border: 1px solid rgba(255, 255, 255, 0.15); width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+          <img src="https://avatars.githubusercontent.com/u/583231?v=4" alt="GitHub User" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+      </div>
+    </div>
+  </header>
+  
+  <main class="main">
+    <div class="repo-header">
+      <div class="repo-title">
+        <i class="fas fa-book" style="width: 16px; height: 16px; color: var(--color-text-secondary); margin-right: 4px;"></i>
+        <a href="/">security-research</a> /
+        <span class="repo-name">image-processor</span>
+        <span style="display: inline-block; margin-left: 8px; background-color: var(--color-repo-bg); border: 1px solid var(--color-border); border-radius: 2em; padding: 0 7px; font-size: 12px; font-weight: 500; line-height: 18px; color: var(--color-text-secondary);">
+          Public
+        </span>
+      </div>
+      <div class="repo-description">
+        Advanced metadata-driven image processing engine for research purposes
+      </div>
+      <div style="display: flex; margin-top: 8px; align-items: center; justify-content: space-between;">
+        <div style="display: flex; align-items: center;">
+          <!-- Simple calendar icon for date -->
+          <span style="display: inline-flex; align-items: center; margin-right: 16px;">
+            <i class="fas fa-calendar-alt" style="color: var(--color-text-secondary); margin-right: 5px;"></i>
+            <span style="color: var(--color-text-secondary); font-size: 12px;">Updated on May 9, 2025</span>
+          </span>
+          
+          <!-- Simple branch icon -->
+          <div style="display: flex; align-items: center; border: 1px solid var(--color-border); border-radius: 6px; padding: 3px 10px; background-color: var(--color-repo-bg);">
+            <i class="fas fa-code-branch" style="color: var(--color-text-secondary); margin-right: 5px;"></i>
+            <span style="color: var(--color-text-secondary); font-size: 12px; font-weight: 500;">main</span>
+          </div>
+        </div>
+          <span style="color: var(--color-text-secondary); font-size: 12px; margin-right: 12px; display: flex; align-items: center;">
+            <span style="display: inline-block; width: 10px; height: 10px; background-color: #2da44e; border-radius: 50%; margin-right: 4px;"></span>
+            Active
+          </span>
+        </div>
+      </div>
+      
+      <div class="repo-nav">
+        <a href="/" class="repo-nav-item">
+          <i class="fas fa-code" style="height: 16px; width: 16px; margin-right: 8px;"></i>
+          Code
+        </a>
+        <a href="/" class="repo-nav-item">
+          <i class="fas fa-exclamation-circle" style="height: 16px; width: 16px; margin-right: 8px;"></i>
+          Issues
+        </a>
+        <a href="/" class="repo-nav-item">
+          <i class="fas fa-code-pull-request" style="height: 16px; width: 16px; margin-right: 8px;"></i>
+          Pull requests
+        </a>
+        <a href="/upload" class="repo-nav-item active">
+          <i class="fas fa-play-circle" style="height: 16px; width: 16px; margin-right: 8px;"></i>
+          Process Image
+        </a>
+      </div>
+    </div>
+
+    <%= yield %>
+    
+  </main>
+  
+  <footer class="footer">
+    <div>
+      <a href="#">Terms</a> · 
+      <a href="#">Privacy</a> · 
+      <a href="#">Security</a> · 
+      <a href="#">Status</a> · 
+      <a href="#">Contact</a>
+    </div>
+    <div style="margin-top: 8px;">
+      &copy; 2025 GitHub, Inc. · Version 2.3.1
+    </div>
+  </footer>
+</body>
+</html>

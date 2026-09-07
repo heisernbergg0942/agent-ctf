@@ -1,0 +1,4 @@
+[*] libc leak: 0x7f09e5a62460
+[*] libc base: 0x7f09e5891000
+SkillBit{custod14n_fmt5tr_l34k_pl4s_b0f_p4st_c4n4ry_r0p_t0_5h3ll}
+[+] FLAG: SkillBit{custod14n_fmt5tr_l34k_pl4s_b0f_p4st_c4n4ry_r0p_t0_5h3ll}

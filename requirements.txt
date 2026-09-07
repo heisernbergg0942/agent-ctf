@@ -1,0 +1,18 @@
+# Core solver dependencies (pip install -r requirements.txt)
+# Use a venv: python3 -m venv .venv && source .venv/bin/activate
+pwntools
+pycryptodome
+requests
+Pillow
+monocypher
+
+# Optional, needed by specific challenges:
+# z3-solver          # constraint solving
+# angr               # FinalRound/ReverseEnginner/EdgeCase/angr_solve.py
+# SageMath is NOT pip-installable — install via system package manager
+# (needed by FirstRound/Crypto/CurveCollapse/solve.sage,
+#  PicoCTF/MSS_ADVANCE_Revenge/solve_sage.py)
+
+# External CLI tools expected on Kali (not pip packages):
+# checksec, ROPgadget, sqlmap, ffuf, binwalk, volatility3, tshark,
+# exiftool, hashcat, john, nmap

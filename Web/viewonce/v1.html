@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Once - cleanuptest.png</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --text-primary: rgba(255, 255, 255, 0.95);
+            --text-secondary: rgba(255, 255, 255, 0.8);
+            --shadow-lg: 0 20px 40px rgba(31, 38, 135, 0.3);
+            --shadow-md: 0 10px 25px rgba(31, 38, 135, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--primary-gradient);
+            min-height: 100vh;
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated background particles */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 200, 255, 0.3) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(120deg); }
+            66% { transform: translate(-20px, 20px) rotate(240deg); }
+        }
+
+        .main-container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+        }
+
+        .btn-primary {
+            background: var(--accent-gradient);
+            border: none;
+            border-radius: 50px;
+            padding: 14px 32px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            color: white;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.6s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+            color: white;
+        }
+
+        .btn-primary:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-danger {
+            background: var(--secondary-gradient);
+            border: none;
+            border-radius: 50px;
+            padding: 12px 28px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            color: white;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.05) !important;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
+        }
+
+        .navbar-brand {
+            color: var(--text-primary) !important;
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .text-white-custom {
+            color: var(--text-primary) !important;
+        }
+
+        .text-white-secondary {
+            color: var(--text-secondary) !important;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border: none;
+            border-radius: 20px;
+            box-shadow: var(--shadow-md);
+            backdrop-filter: blur(10px);
+        }
+
+        .form-control {
+            border-radius: 12px;
+            border: 2px solid rgba(0,0,0,0.1);
+            padding: 12px 16px;
+            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.9);
+        }
+
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+            background: white;
+        }
+
+        .alert {
+            border-radius: 16px;
+            border: none;
+            backdrop-filter: blur(10px);
+        }
+
+        .alert-success {
+            background: linear-gradient(135deg, rgba(40, 167, 69, 0.1), rgba(40, 167, 69, 0.05));
+            border: 1px solid rgba(40, 167, 69, 0.2);
+            color: #155724;
+        }
+
+        .alert-danger {
+            background: linear-gradient(135deg, rgba(220, 53, 69, 0.1), rgba(220, 53, 69, 0.05));
+            border: 1px solid rgba(220, 53, 69, 0.2);
+            color: #721c24;
+        }
+
+        .alert-warning {
+            background: linear-gradient(135deg, rgba(255, 193, 7, 0.1), rgba(255, 193, 7, 0.05));
+            border: 1px solid rgba(255, 193, 7, 0.2);
+            color: #856404;
+        }
+
+        .input-group-text, .btn-outline-secondary {
+            border-radius: 12px;
+            border: 2px solid rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Modern scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.1);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.3);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255,255,255,0.5);
+        }
+
+        /* Loading spinner */
+        .spinner-border {
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-eye-slash me-2"></i>ViewOnce
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link text-white-custom" href="/">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        
+<div class="row justify-content-center fade-in">
+    <div class="col-md-10 col-lg-8">
+        <div class="main-container p-5">
+            <div class="text-center mb-5">
+                <div class="d-inline-block">
+                    <i class="fas fa-eye fa-3x text-white-custom mb-4" style="filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));"></i>
+                </div>
+                <h1 class="text-white-custom mb-3" style="font-weight: 700; font-size: 2.2rem;">One-Time View</h1>
+                <p class="text-white-secondary fs-5">This image will disappear forever after viewing</p>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center justify-content-between mb-4">
+                        <div>
+                            <h5 class="mb-1 fw-bold">cleanuptest.png</h5>
+                            <small class="text-muted">
+                                <i class="fas fa-clock me-1"></i>Viewing now • Will be deleted automatically
+                            </small>
+                        </div>
+                        <div class="badge bg-warning text-dark px-3 py-2 rounded-pill">
+                            <i class="fas fa-eye-slash me-1"></i>View Once
+                        </div>
+                    </div>
+                    
+                    <div class="image-container text-center mb-4">
+                        <div class="position-relative d-inline-block">
+                            <img src="/image/4994daf3-3c45-4d55-b2a3-47f1baadeada_cleanuptest.png" 
+                                 class="img-fluid rounded-3 shadow-lg" 
+                                 style="max-height: 70vh; max-width: 100%;" 
+                                 alt="View Once Image"
+                                 id="viewOnceImage">
+                            <div class="position-absolute top-0 end-0 m-2">
+                                <span class="badge bg-dark bg-opacity-75 rounded-pill px-2 py-1">
+                                    <i class="fas fa-shield-alt me-1"></i>Protected
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-warning border-0 mb-4">
+                        <div class="d-flex align-items-start">
+                            <div class="rounded-circle bg-warning d-flex align-items-center justify-content-center me-3 flex-shrink-0" style="width: 40px; height: 40px;">
+                                <i class="fas fa-exclamation-triangle text-warning-emphasis fs-6"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="mb-1 fw-bold">Auto-Delete Warning</h6>
+                                <p class="mb-0 small">This image will be permanently and irreversibly deleted when you navigate away from this page or close your browser.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                        <button class="btn btn-danger btn-lg px-4" onclick="closeAndDelete()">
+                            <i class="fas fa-trash me-2"></i>Delete Image Now
+                        </button>
+                        <a href="/" class="btn btn-outline-secondary btn-lg px-4">
+                            <i class="fas fa-home me-2"></i>Back to Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <div class="d-inline-flex align-items-center text-white-secondary">
+                    <i class="fas fa-info-circle me-2"></i>
+                    <small>Image viewing is tracked for security purposes</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Hidden form for cleanup -->
+<form id="cleanupForm" style="display: none;">
+    <input type="hidden" name="id" value="16">
+    <input type="hidden" name="name" value="cleanuptest.png">
+</form>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+<script>
+// Cleanup function that gets called when page is closed/navigated away
+function performCleanup() {
+    // Get form data
+    var formData = new FormData(document.getElementById('cleanupForm'));
+    
+    // Send cleanup request
+    fetch('/cleanup', {
+        method: 'POST',
+        body: formData,
+        keepalive: true  // Important for requests during page unload
+    }).catch(function(error) {
+        console.log('Cleanup request failed:', error);
+    });
+}
+
+// Trigger cleanup when user leaves the page
+window.addEventListener('beforeunload', function(e) {
+    performCleanup();
+});
+
+// Trigger cleanup when user navigates away (for single-page apps)
+window.addEventListener('pagehide', function(e) {
+    performCleanup();
+});
+
+// Manual delete button
+function closeAndDelete() {
+    performCleanup();
+    
+    // Show confirmation and redirect
+    setTimeout(function() {
+        alert('Image has been permanently deleted.');
+        window.location.href = '/';
+    }, 500);
+}
+
+// Prevent right-click and F12 (basic protection, not foolproof)
+document.addEventListener('contextmenu', function(e) {
+    e.preventDefault();
+});
+
+document.addEventListener('keydown', function(e) {
+    // Disable F12, Ctrl+Shift+I, Ctrl+U
+    if (e.key === 'F12' || 
+        (e.ctrlKey && e.shiftKey && e.key === 'I') || 
+        (e.ctrlKey && e.key === 'u')) {
+        e.preventDefault();
+        return false;
+    }
+});
+
+// Warn user about closing
+window.addEventListener('beforeunload', function(e) {
+    e.returnValue = 'Are you sure you want to leave? The image will be permanently deleted.';
+    return 'Are you sure you want to leave? The image will be permanently deleted.';
+});
+</script>
+
+</body>
+</html> 

@@ -1,0 +1,463 @@
+            ; CALL XREF from sym.Java_com_example_parentalcontrol_MainActivity_nativeEmergencyBypass @ 0x58f4(x)
+            ; CALL XREF from sym.Java_com_example_parentalcontrol_MainActivity_nativeCheckPin @ 0x5adc(x)
+┌ 88: fcn.000053e0 (int64_t arg1);
+│ `- args(x0)
+│           0x000053e0      0b1040b9       ldr w11, [x0, 0x10]         ; [0x5b30:4]=0xa9bf7bf0 ; section..plt
+│                                                                      [14] -r-x section size 224 named .plt ; arg1
+│           0x000053e4      1f1400b9       str wzr, [x0, 0x14]         ; arg1
+│           0x000053e8      7ffd0f71       cmp w11, 0x3ff
+│       ┌─< 0x000053ec      49000054       b.ls 0x53f4
+│       │   ; CODE XREFS from fcn.000053e0 @ 0x40(x), 0x5438(x)
+│       │   ; CODE XREF from fcn.000053e0 @ +0x80(x)
+│    ┌┌┌──> 0x000053f0      c0035fd6       ret
+│    ╎╎╎│   ; CODE XREF from fcn.000053e0 @ 0x53ec(x)
+│    ╎╎╎└─> 0x000053f4      08600191       add x8, x0, 0x58            ; arg1
+│    ╎╎╎    0x000053f8      09600091       add x9, x0, 0x18            ; arg1
+│    ╎╎╎    0x000053fc      1f2003d5       nop
+│    ╎╎╎    0x00005400      caa0fd10       adr x10, section..rodata    ; 0x818
+│    ╎╎╎┌─< 0x00005404      08000014       b 0x5424
+     ╎╎╎│   ; DATA XREF from fcn.000053e0 @ 0x543c(r)
+     ╎╎╎│   0x00005408      0b786eb8       ldr w11, [x0, x14, lsl 2]
+     ╎╎╎│   0x0000540c      6b254092       and x11, x11, 0x3ff
+     ╎╎╎│   0x00005410      0b796bb8       ldr w11, [x8, x11, lsl 2]
+     ╎╎╎│   ; CODE XREFS from fcn.000053e0 @ +0x78(x), +0xd0(x)
+   ┌┌─────> 0x00005414      0b782db8       str w11, [x0, x13, lsl 2]
+   ╎╎╎╎╎│   ; XREFS: CODE 0x00005488  CODE 0x0000549c  CODE 0x000054c8  
+   ╎╎╎╎╎│   ; XREFS: CODE 0x000054e0  CODE 0x000054f8  CODE 0x00005530  
+   ╎╎╎╎╎│   ; XREFS: CODE 0x00005544  CODE 0x00005560  
+  ┌───────> 0x00005418      0b1040b9       ldr w11, [x0, 0x10]
+  ╎╎╎╎╎╎│   ; CODE XREFS from fcn.000053e0 @ +0x90(x), +0xc8(x), +0x124(x), +0x138(x)
+  ────────> 0x0000541c      7f0110f1       cmp x11, 0x400
+  ╎╎╎└────< 0x00005420      82feff54       b.hs 0x53f0                 ; fcn.000053e0+0x10
+│ ╎╎╎ ╎╎│   ; CODE XREF from fcn.000053e0 @ 0x5404(x)
+│ ╎╎╎ ╎╎└─> 0x00005424      0c796bb8       ldr w12, [x8, x11, lsl 2]   ; [0x5b30:4]=0xa9bf7bf0 ; section..plt
+│ ╎╎╎ ╎╎                                                               [14] -r-x section size 224 named .plt
+│ ╎╎╎ ╎╎    0x00005428      6b050091       add x11, x11, 1
+│ ╎╎╎ ╎╎    0x0000542c      0b1000b9       str w11, [x0, 0x10]         ; arg1
+│ ╎╎╎ ╎╎    0x00005430      8ffd5cd3       lsr x15, x12, 0x1c
+│ ╎╎╎ ╎╎    0x00005434      ff3900f1       cmp x15, 0xe
+│ ╎╎╎ └───< 0x00005438      c8fdff54       b.hi 0x53f0
+│ ╎╎╎  ╎    0x0000543c      70feff10       adr x16, 0x5408
+│ ╎╎╎  ╎    0x00005440      51696f38       ldrb w17, [x10, x15]        ; [0x827:4]=0x554d4551 ; "QEMU"
+│ ╎╎╎  ╎    0x00005444      100a118b       add x16, x16, x17, lsl 2
+│ ╎╎╎  ╎    0x00005448      8d6d58d3       ubfx x13, x12, 0x18, 4
+│ ╎╎╎  ╎    0x0000544c      8e5d54d3       ubfx x14, x12, 0x14, 4
+└ ╎╎╎  ╎    0x00005450      00021fd6       br x16
+  ╎╎╎  ╎    0x00005454      8b3d0012       and w11, w12, 0xffff
+  ╎└──────< 0x00005458      efffff17       b 0x5414
+  ╎ ╎  ╎    0x0000545c      0b1440b9       ldr w11, [x0, 0x14]
+  ╎ ╎  └──< 0x00005460      8bfcff34       cbz w11, 0x53f0             ; fcn.000053e0+0x10
+  ╎ ╎       0x00005464      6c050051       sub w12, w11, 1
+  ╎ ╎       0x00005468      2b596cb8       ldr w11, [x9, w12, uxtw 2]
+  ╎ ╎       0x0000546c      0b300229       stp w11, w12, [x0, 0x10]
+  ────────< 0x00005470      ebffff17       b 0x541c
+  ╎ ╎       0x00005474      abf57ed3       lsl x11, x13, 2
+  ╎ ╎       0x00005478      0c786eb8       ldr w12, [x0, x14, lsl 2]
+  ╎ ╎       0x0000547c      0d686bb8       ldr w13, [x0, x11]
+  ╎ ╎       0x00005480      ac010c4b       sub w12, w13, w12
+  ╎ ╎       0x00005484      0c682bb8       str w12, [x0, x11]
+  ────────< 0x00005488      e4ffff17       b 0x5418
+  ╎ ╎       0x0000548c      8b4d50d3       ubfx x11, x12, 0x10, 4
+  ╎ ╎       0x00005490      0d786eb8       ldr w13, [x0, x14, lsl 2]
+  ╎ ╎       0x00005494      0b786bb8       ldr w11, [x0, x11, lsl 2]
+  ╎ ╎       0x00005498      bf010b6b       cmp w13, w11
+  ────────< 0x0000549c      e1fbff54       b.ne 0x5418
+  ╎ ╎       0x000054a0      8b3d4092       and x11, x12, 0xffff
+  ╎ ╎       0x000054a4      0b1000b9       str w11, [x0, 0x10]
+  ────────< 0x000054a8      ddffff17       b 0x541c
+  ╎ ╎       0x000054ac      0b786eb8       ldr w11, [x0, x14, lsl 2]
+  ╎ └─────< 0x000054b0      d9ffff17       b 0x5414
+  ╎         0x000054b4      abf57ed3       lsl x11, x13, 2
+  ╎         0x000054b8      0c786eb8       ldr w12, [x0, x14, lsl 2]
+  ╎         0x000054bc      0d686bb8       ldr w13, [x0, x11]
+  ╎         0x000054c0      ac010c0b       add w12, w13, w12
+  ╎         0x000054c4      0c682bb8       str w12, [x0, x11]
+  └───────< 0x000054c8      d4ffff17       b 0x5418
+            0x000054cc      abf57ed3       lsl x11, x13, 2
+            0x000054d0      0c786eb8       ldr w12, [x0, x14, lsl 2]
+            0x000054d4      0d686bb8       ldr w13, [x0, x11]
+            0x000054d8      ac010c2a       orr w12, w13, w12
+            0x000054dc      0c682bb8       str w12, [x0, x11]
+            0x000054e0      ceffff17       b 0x5418
+            0x000054e4      abf57ed3       lsl x11, x13, 2
+            0x000054e8      0c786eb8       ldr w12, [x0, x14, lsl 2]
+            0x000054ec      0d686bb8       ldr w13, [x0, x11]
+            0x000054f0      ac010c4a       eor w12, w13, w12
+            0x000054f4      0c682bb8       str w12, [x0, x11]
+            0x000054f8      c8ffff17       b 0x5418
+            0x000054fc      0d1440b9       ldr w13, [x0, 0x14]
+            0x00005500      bf3d0071       cmp w13, 0xf
+            0x00005504      c8f8ff54       b.hi 0x541c
+            0x00005508      ae050011       add w14, w13, 1
+            0x0000550c      2b792db8       str w11, [x9, x13, lsl 2]
+            0x00005510      8b3d4092       and x11, x12, 0xffff
+            0x00005514      0b380229       stp w11, w14, [x0, 0x10]
+            0x00005518      c1ffff17       b 0x541c
+            0x0000551c      abf57ed3       lsl x11, x13, 2
+            0x00005520      0c786eb8       ldr w12, [x0, x14, lsl 2]
+            0x00005524      0d686bb8       ldr w13, [x0, x11]
+            0x00005528      ac010c0a       and w12, w13, w12
+            0x0000552c      0c682bb8       str w12, [x0, x11]
+            0x00005530      baffff17       b 0x5418
+            0x00005534      0b786db8       ldr w11, [x0, x13, lsl 2]
+            0x00005538      0c786eb8       ldr w12, [x0, x14, lsl 2]
+            0x0000553c      6b254092       and x11, x11, 0x3ff
+            0x00005540      0c792bb8       str w12, [x8, x11, lsl 2]
+            0x00005544      b5ffff17       b 0x5418
+            0x00005548      abf57ed3       lsl x11, x13, 2
+            ; DATA XREF from fcn.000053e0 @ 0x5444(r)
+            0x0000554c      0c786eb8       ldr w12, [x0, x14, lsl 2]
+            0x00005550      0d686bb8       ldr w13, [x0, x11]
+            0x00005554      ec030c4b       neg w12, w12
+            0x00005558      ac2dcc1a       ror w12, w13, w12
+            0x0000555c      0c682bb8       str w12, [x0, x11]
+            0x00005560      aeffff17       b 0x5418
+┌ 708: sym.JNI_OnLoad (int64_t arg_1f0h);
+│ `- args(sp[0x1f0..0x1f0]) vars(21:sp[0x8..0x1f0])
+│           0x00005564      ffc307d1       sub sp, sp, 0x1f0
+│           0x00005568      fd7b1ca9       stp x29, x30, [var_1c0h]
+│           0x0000556c      fceb00f9       str x28, [var_0hx1d0]
+│           0x00005570      f44f1ea9       stp x20, x19, [var_0hx1e0]
+│           0x00005574      fd030791       add x29, sp, 0x1c0
+│           0x00005578      1f2003d5       nop
+│           0x0000557c      f3450410       adr x19, segment.LOAD3      ; 0xde38
+│           0x00005580      e00313aa       mov x0, x19                 ; int64_t arg1
+│           0x00005584      8cffff97       bl fcn.000053b4
+│           0x00005588      540000b0       adrp x20, 0xe000
+│           0x0000558c      94463a91       add x20, x20, 0xe91
+│           0x00005590      1f2003d5       nop
+│           0x00005594      6098fd30       adr x0, str.ro.build.version.sdk ; 0x8a1
+│           0x00005598      e10314aa       mov x1, x20
+│           0x0000559c      79010094       bl sym.imp.__system_property_get
+│           0x000055a0      1f040071       cmp w0, 1
+│           0x000055a4      4b000054       b.lt 0x55ac
+│           0x000055a8      9f4a2038       strb wzr, [x20, w0, uxtw]
+│           ; CODE XREF from sym.JNI_OnLoad @ 0x55a4(x)
+│           0x000055ac      c0fffff0       adrp x0, 0
+│           0x000055b0      00642191       add x0, x0, str.ro.product.cpu.abi ; 0x859 ; "ro.product.cpu.abi"
+│           0x000055b4      e10314aa       mov x1, x20
+│           0x000055b8      72010094       bl sym.imp.__system_property_get
+│           0x000055bc      1f040071       cmp w0, 1
+│           0x000055c0      4b000054       b.lt 0x55c8
+│           0x000055c4      9f4a2038       strb wzr, [x20, w0, uxtw]
+│           ; CODE XREF from sym.JNI_OnLoad @ 0x55c0(x)
+│           0x000055c8      c0fffff0       adrp x0, 0
+│           0x000055cc      00b02191       add x0, x0, str.ro.serialno ; 0x86c ; "ro.serialno"
+│           0x000055d0      e10314aa       mov x1, x20
+│           0x000055d4      6b010094       bl sym.imp.__system_property_get
+│           0x000055d8      1f040071       cmp w0, 1
+│           0x000055dc      4b000054       b.lt 0x55e4
+│           0x000055e0      9f4a2038       strb wzr, [x20, w0, uxtw]
+│           ; CODE XREF from sym.JNI_OnLoad @ 0x55dc(x)
+│           0x000055e4      c0fffff0       adrp x0, 0
+│           0x000055e8      00e02191       add x0, x0, str.ro.build.fingerprint ; 0x878 ; "ro.build.fingerprint"
+│           0x000055ec      e10314aa       mov x1, x20
+│           0x000055f0      64010094       bl sym.imp.__system_property_get
+│           0x000055f4      1f040071       cmp w0, 1
+│           0x000055f8      4b000054       b.lt 0x5600
+│           0x000055fc      9f4a2038       strb wzr, [x20, w0, uxtw]
+│           ; CODE XREF from sym.JNI_OnLoad @ 0x55f8(x)
+│           0x00005600      e86b9e52       mov w8, 0xf35f
+│           0x00005604      a9c18c52       mov w9, 0x660d              ; '\rf'
+│           0x00005608      ea031faa       mov x10, xzr
+│           0x0000560c      c88da772       movk w8, 0x3c6e, lsl 16     ; 'n<'
+│           0x00005610      2b238f52       mov w11, 0x7919             ; '\x19y'
+│           0x00005614      2903a072       movk w9, 0x19, lsl 16
+│           0x00005618      1f2003d5       nop
+│           0x0000561c      cc94fd50       adr x12, 0x8b6
+│           0x00005620      ad0301d1       sub x13, x29, 0x40
+│           ; CODE XREF from sym.JNI_OnLoad @ 0x5644(x)
+│           0x00005624      5ffd00f1       cmp x10, 0x3f
+│           0x00005628      00010054       b.eq 0x5648
+│           0x0000562c      6b21091b       madd w11, w11, w9, w8
+│           0x00005630      8e696a38       ldrb w14, [x12, x10]
+│           0x00005634      ce414b4a       eor w14, w14, w11, lsr 16
+│           0x00005638      ae692a38       strb w14, [x13, x10]
+│           0x0000563c      4a050091       add x10, x10, 1
+│           0x00005640      df1d0072       tst w14, 0xff
+│           0x00005644      01ffff54       b.ne 0x5624
+│           ; CODE XREF from sym.JNI_OnLoad @ 0x5628(x)
+│           0x00005648      ea031faa       mov x10, xzr
+│           0x0000564c      2b238f52       mov w11, 0x7919             ; '\x19y'
+│           0x00005650      ccfffff0       adrp x12, 0
+│           0x00005654      8ce52291       add x12, x12, 0x8b9
+│           0x00005658      ad0302d1       sub x13, x29, 0x80
+│           0x0000565c      bff31f38       sturb wzr, [x29, -1]
+│           ; CODE XREF from sym.JNI_OnLoad @ 0x5680(x)
+│           0x00005660      5ffd00f1       cmp x10, 0x3f
+│           0x00005664      00010054       b.eq 0x5684
+│           0x00005668      6b21091b       madd w11, w11, w9, w8
+│           0x0000566c      8e696a38       ldrb w14, [x12, x10]
+│           0x00005670      ce414b4a       eor w14, w14, w11, lsr 16
+│           0x00005674      ae692a38       strb w14, [x13, x10]
+│           0x00005678      4a050091       add x10, x10, 1
+│           0x0000567c      df1d0072       tst w14, 0xff
+│           0x00005680      01ffff54       b.ne 0x5660
+│           ; CODE XREF from sym.JNI_OnLoad @ 0x5664(x)
+│           0x00005684      ea031faa       mov x10, xzr
+│           0x00005688      2b238f52       mov w11, 0x7919             ; '\x19y'
+│           0x0000568c      ccfffff0       adrp x12, 0
+│           0x00005690      8c0d2391       add x12, x12, 0x8c3
+│           0x00005694      ad0303d1       sub x13, x29, 0xc0
+│           0x00005698      bff31b38       sturb wzr, [x29, -0x41]
+│           ; CODE XREF from sym.JNI_OnLoad @ 0x56bc(x)
+│           0x0000569c      5ffd00f1       cmp x10, 0x3f
+│           0x000056a0      00010054       b.eq 0x56c0
+│           0x000056a4      6b21091b       madd w11, w11, w9, w8
+│           0x000056a8      8e696a38       ldrb w14, [x12, x10]
+│           0x000056ac      ce414b4a       eor w14, w14, w11, lsr 16
+│           0x000056b0      ae692a38       strb w14, [x13, x10]
+│           0x000056b4      4a050091       add x10, x10, 1
+│           0x000056b8      df1d0072       tst w14, 0xff
+│           0x000056bc      01ffff54       b.ne 0x569c
+│           ; CODE XREF from sym.JNI_OnLoad @ 0x56a0(x)
+│           0x000056c0      ea031faa       mov x10, xzr
+│           0x000056c4      2b238f52       mov w11, 0x7919             ; '\x19y'
+│           0x000056c8      ccfffff0       adrp x12, 0
+│           0x000056cc      8c512391       add x12, x12, 0x8d4
+│           0x000056d0      ed030091       mov x13, sp
+│           0x000056d4      bff31738       sturb wzr, [x29, -0x81]
+│           ; CODE XREF from sym.JNI_OnLoad @ 0x56f8(x)
+│           0x000056d8      5ffd03f1       cmp x10, 0xff
+│           0x000056dc      00010054       b.eq 0x56fc
+│           0x000056e0      6b21091b       madd w11, w11, w9, w8
+│           0x000056e4      8e696a38       ldrb w14, [x12, x10]
+│           0x000056e8      ce414b4a       eor w14, w14, w11, lsr 16
+│           0x000056ec      ae692a38       strb w14, [x13, x10]
+│           0x000056f0      4a050091       add x10, x10, 1
+│           0x000056f4      df1d0072       tst w14, 0xff
+│           0x000056f8      01ffff54       b.ne 0x56d8
+│           ; CODE XREF from sym.JNI_OnLoad @ 0x56dc(x)
+│           0x000056fc      ab035c38       ldurb w11, [x29, -0x40]     ; [0x5b30:4]=0xa9bf7bf0 ; section..plt
+│                                                                      [14] -r-x section size 224 named .plt
+│           0x00005700      a8b89352       mov w8, 0x9dc5
+│           0x00005704      69328052       mov w9, 0x193
+│           0x00005708      aab89352       mov w10, 0x9dc5
+│           0x0000570c      8823b072       movk w8, 0x811c, lsl 16
+│           0x00005710      0920a072       movk w9, 0x100, lsl 16
+│           0x00005714      8a23b072       movk w10, 0x811c, lsl 16
+│           0x00005718      ffff0339       strb wzr, [var_0hxff]
+│           0x0000571c      2b010034       cbz w11, 0x5740
+│           0x00005720      aa0301d1       sub x10, x29, 0x40
+│           0x00005724      4c0140b2       orr x12, x10, 1
+│           0x00005728      aab89352       mov w10, 0x9dc5
+│           0x0000572c      8a23b072       movk w10, 0x811c, lsl 16
+│           ; CODE XREF from sym.JNI_OnLoad @ 0x573c(x)
+│           0x00005730      4a010b4a       eor w10, w10, w11
+│           0x00005734      8b154038       ldrb w11, [x12], 1
+│           0x00005738      4a7d091b       mul w10, w10, w9
+│           0x0000573c      abffff35       cbnz w11, 0x5730
+│           ; CODE XREF from sym.JNI_OnLoad @ 0x571c(x)
+│           0x00005740      ac035838       ldurb w12, [x29, -0x80]     ; [0x5b30:4]=0xa9bf7bf0 ; section..plt
+│                                                                      [14] -r-x section size 224 named .plt
+│           0x00005744      abb89352       mov w11, 0x9dc5
+│           0x00005748      8b23b072       movk w11, 0x811c, lsl 16
+│           0x0000574c      2c010034       cbz w12, 0x5770
+│           0x00005750      ab0302d1       sub x11, x29, 0x80
+│           0x00005754      6d0140b2       orr x13, x11, 1
+│           0x00005758      abb89352       mov w11, 0x9dc5
+│           0x0000575c      8b23b072       movk w11, 0x811c, lsl 16
+│           ; CODE XREF from sym.JNI_OnLoad @ 0x576c(x)
+│           0x00005760      6b010c4a       eor w11, w11, w12
+│           0x00005764      ac154038       ldrb w12, [x13], 1
+│           0x00005768      6b7d091b       mul w11, w11, w9
+│           0x0000576c      acffff35       cbnz w12, 0x5760
+│           ; CODE XREF from sym.JNI_OnLoad @ 0x574c(x)
+│           0x00005770      ad035438       ldurb w13, [x29, -0xc0]     ; [0x5b30:4]=0xa9bf7bf0 ; section..plt
+│                                                                      [14] -r-x section size 224 named .plt
+│           0x00005774      acb89352       mov w12, 0x9dc5
+│           0x00005778      8c23b072       movk w12, 0x811c, lsl 16
+│           0x0000577c      2d010034       cbz w13, 0x57a0
+│           0x00005780      ac0303d1       sub x12, x29, 0xc0
+│           0x00005784      8e0140b2       orr x14, x12, 1
+│           0x00005788      acb89352       mov w12, 0x9dc5
+│           0x0000578c      8c23b072       movk w12, 0x811c, lsl 16
+│           ; CODE XREF from sym.JNI_OnLoad @ 0x579c(x)
+│           0x00005790      8c010d4a       eor w12, w12, w13
+│           0x00005794      cd154038       ldrb w13, [x14], 1
+│           0x00005798      8c7d091b       mul w12, w12, w9
+│           0x0000579c      adffff35       cbnz w13, 0x5790
+│           ; CODE XREF from sym.JNI_OnLoad @ 0x577c(x)
+│           0x000057a0      ed034039       ldrb w13, [sp]              ; [0x5b30:4]=0xa9bf7bf0 ; section..plt
+│                                                                      [14] -r-x section size 224 named .plt
+│           0x000057a4      ed000034       cbz w13, 0x57c0
+│           0x000057a8      ee030091       mov x14, sp
+│           0x000057ac      ce0140b2       orr x14, x14, 1
+│           ; CODE XREF from sym.JNI_OnLoad @ 0x57bc(x)
+│           0x000057b0      08010d4a       eor w8, w8, w13
+│           0x000057b4      cd154038       ldrb w13, [x14], 1
+│           0x000057b8      087d091b       mul w8, w8, w9
+│           0x000057bc      adffff35       cbnz w13, 0x57b0
+│           ; CODE XREF from sym.JNI_OnLoad @ 0x57a4(x)
+│           0x000057c0      6a010a4a       eor w10, w11, w10
+│           0x000057c4      8b01084a       eor w11, w12, w8
+│           0x000057c8      1f2003d5       nop
+│           0x000057cc      e88afd10       adr x8, 0x928
+│           0x000057d0      e9031faa       mov x9, xzr
+│           0x000057d4      4a010b4a       eor w10, w10, w11
+│           ; CODE XREF from sym.JNI_OnLoad @ 0x57fc(x)
+│           0x000057d8      4a350a4a       eor w10, w10, w10, lsl 13
+│           0x000057dc      0b6969b8       ldr w11, [x8, x9]
+│           0x000057e0      6c02098b       add x12, x19, x9            ; 0xde38
+│                                                                      ; segment.LOAD3
+│                                                                      [21] -rw- section size 4441 named .bss
+│           0x000057e4      29110091       add x9, x9, 4
+│           0x000057e8      4a454a4a       eor w10, w10, w10, lsr 17
+│           0x000057ec      3f0120f1       cmp x9, 0x800
+│           0x000057f0      4a150a4a       eor w10, w10, w10, lsl 5
+│           0x000057f4      4b010b4a       eor w11, w10, w11
+│           0x000057f8      8b5900b9       str w11, [x12, 0x58]
+│           0x000057fc      e1feff54       b.ne 0x57d8
+│           0x00005800      480000b0       adrp x8, 0xe000
+│           0x00005804      29008052       mov w9, 1
+│           0x00005808      c0008052       mov w0, 6
+│           0x0000580c      2000a072       movk w0, 1, lsl 16
+│           0x00005810      09413a39       strb w9, [x8, 0xe90]
+│           0x00005814      f44f5ea9       ldp x20, x19, [var_0hx1e0]
+│           0x00005818      fceb40f9       ldr x28, [var_0hx1d0]
+│           0x0000581c      fd7b5ca9       ldp x29, x30, [var_1c0h]
+│           0x00005820      ffc30791       add sp, sp, 0x1f0           ; 0x178000
+└           0x00005824      c0035fd6       ret
+┌ 240: sym.Java_com_example_parentalcontrol_MainActivity_nativeEmergencyBypass (int64_t arg1, int64_t arg3);
+│ `- args(x0, x2) vars(7:sp[0x8..0x40])
+│           0x00005828      fd7bbca9       stp x29, x30, [sp, -0x40]!
+│           0x0000582c      f70b00f9       str x23, [var_10h]
+│           0x00005830      f65702a9       stp x22, x21, [var_20h]
+│           0x00005834      f44f03a9       stp x20, x19, [var_30h]
+│           0x00005838      fd030091       mov x29, sp
+│           0x0000583c      480000b0       adrp x8, 0xe000
+│           0x00005840      08417a39       ldrb w8, [x8, 0xe90]
+│           0x00005844      1f050071       cmp w8, 1
+│           0x00005848      a1000054       b.ne 0x585c
+│           0x0000584c      f30302aa       mov x19, x2                 ; arg3
+│           0x00005850      f40300aa       mov x20, x0                 ; arg1
+│           0x00005854      2f000094       bl fcn.00005910
+│           0x00005858      e0000034       cbz w0, 0x5874
+│           ; CODE XREFS from sym.Java_com_example_parentalcontrol_MainActivity_nativeEmergencyBypass @ 0x5848(x), 0x588c(x)
+│           0x0000585c      00008012       mov w0, -1
+│           0x00005860      f44f43a9       ldp x20, x19, [var_30h]
+│           0x00005864      f70b40f9       ldr x23, [var_10h]
+│           0x00005868      f65742a9       ldp x22, x21, [var_20h]
+│           0x0000586c      fd7bc4a8       ldp x29, x30, [sp], 0x40
+│           0x00005870      c0035fd6       ret
+│           ; CODE XREF from sym.Java_com_example_parentalcontrol_MainActivity_nativeEmergencyBypass @ 0x5858(x)
+│           0x00005874      880240f9       ldr x8, [x20]
+│           0x00005878      e00314aa       mov x0, x20
+│           0x0000587c      e10313aa       mov x1, x19
+│           0x00005880      e2031faa       mov x2, xzr
+│           0x00005884      08a542f9       ldr x8, [x8, 0x548]
+│           0x00005888      00013fd6       blr x8
+│           0x0000588c      80feffb4       cbz x0, 0x585c
+│           0x00005890      f50300aa       mov x21, x0
+│           0x00005894      bf000094       bl sym.imp.strlen           ; size_t strlen(const char *s)
+│           0x00005898      09040011       add w9, w0, 1
+│           0x0000589c      08058052       mov w8, 0x28                ; '('
+│           0x000058a0      1f2003d5       nop
+│           0x000058a4      b62c0410       adr x22, segment.LOAD3      ; 0xde38
+│           0x000058a8      3fa10071       cmp w9, 0x28
+│           0x000058ac      17a5801a       csinc w23, w8, w0, ge
+│           0x000058b0      e00316aa       mov x0, x22                 ; int64_t arg1
+│           0x000058b4      c3feff97       bl fcn.000053c0
+│           0x000058b8      00e4006f       movi v0.2d, 0000000000000000
+│           0x000058bc      e27e4093       sxtw x2, w23                ; size_t n
+│           0x000058c0      c0021691       add x0, x22, 0x580          ; void *s1
+│           0x000058c4      e10315aa       mov x1, x21                 ; const void *s2
+│           0x000058c8      dfd202f9       str xzr, [x22, 0x5a0]
+│           0x000058cc      c066813d       str q0, [x22, 0x590]
+│           0x000058d0      c062813d       str q0, [x22, 0x580]
+│           0x000058d4      b3000094       bl sym.imp.memcpy           ; void *memcpy(void *s1, const void *s2, size_t n)
+│           0x000058d8      880240f9       ldr x8, [x20]
+│           0x000058dc      e00314aa       mov x0, x20
+│           0x000058e0      e10313aa       mov x1, x19
+│           0x000058e4      e20315aa       mov x2, x21
+│           0x000058e8      08a942f9       ldr x8, [x8, 0x550]
+│           0x000058ec      00013fd6       blr x8
+│           0x000058f0      e00316aa       mov x0, x22                 ; int64_t arg1
+│           0x000058f4      bbfeff97       bl fcn.000053e0
+│           0x000058f8      e00316aa       mov x0, x22
+│           0x000058fc      f44f43a9       ldp x20, x19, [var_30h]
+│           0x00005900      f70b40f9       ldr x23, [var_10h]
+│           0x00005904      f65742a9       ldp x22, x21, [var_20h]
+│           0x00005908      fd7bc4a8       ldp x29, x30, [sp], 0x40
+│           0x0000590c      b3feff17       b 0x53d8
+            ; CALL XREF from sym.Java_com_example_parentalcontrol_MainActivity_nativeEmergencyBypass @ 0x5854(x)
+            ; CALL XREF from sym.Java_com_example_parentalcontrol_MainActivity_nativeCheckPin @ 0x5a44(x)
+┌ 268: fcn.00005910 (int64_t arg_130h);
+│ `- args(sp[0x130..0x130]) vars(6:sp[0x8..0x130])
+│           0x00005910      ffc304d1       sub sp, sp, 0x130
+│           0x00005914      fd7b10a9       stp x29, x30, [var_100h]
+│           0x00005918      fc8b00f9       str x28, [var_110h]
+│           0x0000591c      f44f12a9       stp x20, x19, [var_120h]
+│           0x00005920      fd030491       add x29, sp, 0x100
+│           0x00005924      c0fffff0       adrp x0, 0
+│           0x00005928      00b02091       add x0, x0, str._proc_cpuinfo ; 0x82c ; "/proc/cpuinfo" ; const char *filename
+│           0x0000592c      c1fffff0       adrp x1, 0
+│           0x00005930      217c2291       add x1, x1, 0x89f           ; const char *mode
+│           0x00005934      9f000094       bl sym.imp.fopen            ; file*fopen(const char *filename, const char *mode)
+│           0x00005938      400200b4       cbz x0, 0x5980
+│           0x0000593c      f30300aa       mov x19, x0
+│           0x00005940      d4fffff0       adrp x20, 0
+│           0x00005944      949e2091       add x20, x20, str.QEMU      ; 0x827 ; "QEMU"
+│           ; CODE XREF from fcn.00005910 @ 0x5968(x)
+│           0x00005948      e0030091       mov x0, sp                  ; char *s
+│           0x0000594c      01208052       mov w1, 0x100
+│           0x00005950      e20313aa       mov x2, x19                 ; FILE *stream
+│           0x00005954      9b000094       bl sym.imp.fgets            ; char *fgets(char *s, int size, FILE *stream)
+│           0x00005958      000100b4       cbz x0, 0x5978
+│           0x0000595c      e0030091       mov x0, sp                  ; const char *s1
+│           0x00005960      e10314aa       mov x1, x20                 ; const char *s2
+│           0x00005964      9b000094       bl sym.imp.strstr           ; char *strstr(const char *s1, const char *s2)
+│           0x00005968      00ffffb4       cbz x0, 0x5948
+│           0x0000596c      e00313aa       mov x0, x19                 ; FILE *stream
+│           0x00005970      9c000094       bl sym.imp.fclose           ; int fclose(FILE *stream)
+│           0x00005974      24000014       b 0x5a04
+│           ; CODE XREF from fcn.00005910 @ 0x5958(x)
+│           0x00005978      e00313aa       mov x0, x19                 ; FILE *stream
+│           0x0000597c      99000094       bl sym.imp.fclose           ; int fclose(FILE *stream)
+│           ; CODE XREF from fcn.00005910 @ 0x5938(x)
+│           0x00005980      530000b0       adrp x19, 0xe000
+│           0x00005984      73463a91       add x19, x19, 0xe91
+│           0x00005988      c0fffff0       adrp x0, 0
+│           0x0000598c      00282191       add x0, x0, str.ro.kernel.qemu ; 0x84a ; "ro.kernel.qemu"
+│           0x00005990      e10313aa       mov x1, x19
+│           0x00005994      7b000094       bl sym.imp.__system_property_get
+│           0x00005998      1f040071       cmp w0, 1
+│           0x0000599c      6b000054       b.lt 0x59a8
+│           0x000059a0      7f4a2038       strb wzr, [x19, w0, uxtw]
+│           0x000059a4      03000014       b 0x59b0
+│           ; CODE XREF from fcn.00005910 @ 0x599c(x)
+│           0x000059a8      d3fffff0       adrp x19, 0
+│           0x000059ac      73262191       add x19, x19, 0x849
+│           ; CODE XREF from fcn.00005910 @ 0x59a4(x)
+│           0x000059b0      c1fffff0       adrp x1, 0
+│           0x000059b4      21742291       add x1, x1, 0x89d           ; const char *s2
+│           0x000059b8      e00313aa       mov x0, x19                 ; const char *s1
+│           0x000059bc      8d000094       bl sym.imp.strcmp           ; int strcmp(const char *s1, const char *s2)
+│           0x000059c0      20020034       cbz w0, 0x5a04
+│           0x000059c4      c0fffff0       adrp x0, 0
+│           0x000059c8      00e82091       add x0, x0, str._system_bin_su ; 0x83a ; "/system/bin/su"
+│           0x000059cc      e1031f2a       mov w1, wzr
+│           0x000059d0      8c000094       bl sym.imp.access
+│           0x000059d4      e803002a       mov w8, w0
+│           0x000059d8      20008012       mov w0, -2
+│           0x000059dc      68010034       cbz w8, 0x5a08
+│           0x000059e0      c0fffff0       adrp x0, 0
+│           0x000059e4      00342291       add x0, x0, str._system_xbin_su ; 0x88d ; "/system/xbin/su"
+│           0x000059e8      e1031f2a       mov w1, wzr
+│           0x000059ec      85000094       bl sym.imp.access
+│           0x000059f0      e803002a       mov w8, w0
+│           0x000059f4      20008012       mov w0, -2
+│           0x000059f8      1f010071       cmp w8, 0
+│           0x000059fc      00009f1a       csel w0, w0, wzr, eq
+│           0x00005a00      02000014       b 0x5a08
+│           ; CODE XREFS from fcn.00005910 @ 0x5974(x), 0x59c0(x)
+│           0x00005a04      00008012       mov w0, -1
+│           ; CODE XREFS from fcn.00005910 @ 0x59dc(x), 0x5a00(x)
+│           0x00005a08      f44f52a9       ldp x20, x19, [var_120h]
+│           0x00005a0c      fc8b40f9       ldr x28, [var_110h]
+│           0x00005a10      fd7b50a9       ldp x29, x30, [var_100h]
+│           0x00005a14      ffc30491       add sp, sp, 0x130           ; 0x178000
+└           0x00005a18      c0035fd6       ret
+┌ 264: sym.Java_com_example_parentalcontrol_MainActivity_nativeCheckPin (int64_t arg1, int64_t arg3, int64_t arg_10h, int64_t arg_20h);
+│ `- args(x0, x2, sp[0x10..0x20]) vars(5:sp[0x8..0x30])
+│           0x00005a1c      fd7bbda9       stp x29, x30, [sp, -0x30]!

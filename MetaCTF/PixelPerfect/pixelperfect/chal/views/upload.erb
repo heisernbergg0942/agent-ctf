@@ -1,0 +1,67 @@
+<div class="card" style="margin-bottom: 24px;">
+  <div class="card-header">
+    <h2 style="margin: 0; font-size: 16px;">Transform Your Image</h2>
+  </div>
+  
+  <div class="card-body">
+    <p>Upload your image and provide transformation instructions to achieve pixel-perfect results.</p>
+    
+    <form action="/process" method="post" enctype="multipart/form-data">
+      <div class="form-group">
+        <label for="image">
+          Select Image:
+        </label>
+        <div style="border: 1px dashed var(--color-border); border-radius: 6px; padding: 20px; text-align: center; background-color: var(--color-repo-bg);">
+          <input type="file" name="image" id="image" accept="image/*" required style="width: 100%; margin-bottom: 0;">
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="metadata">
+          Processing Metadata:
+          <i class="fas fa-info-circle" style="color: var(--color-text-secondary); margin-left: 5px;"></i>
+        </label>
+        <textarea name="metadata" id="metadata" class="mono" placeholder="format: jpg
+resize: 800x600
+filter: sepia
+brightness: +5
+contrast: +10
+" required></textarea>
+      </div>
+      
+      <div class="form-group">
+        <button type="submit" class="btn btn-primary">
+          <i class="fas fa-cogs" style="margin-right: 5px;"></i> Process Image
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <h2 style="margin: 0; font-size: 16px;">Transformation Guide</h2>
+  </div>
+  
+  <div class="card-body">
+    <p>Available transformation directives for your images:</p>
+    
+    <div class="file-header">
+      transformation-guide.md
+    </div>
+    <div style="padding: 16px; margin-bottom: 16px; border: 1px solid var(--color-border); border-top: none;">
+      <ul style="list-style: none; padding: 0;">
+        <li style="margin-bottom: 8px;"><code style="padding: 0.2em 0.4em; background-color: var(--color-repo-bg); border-radius: 3px; font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;">format</code> - Output format (jpg, png, gif, webp)</li>
+        <li style="margin-bottom: 8px;"><code style="padding: 0.2em 0.4em; background-color: var(--color-repo-bg); border-radius: 3px; font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;">resize</code> - New dimensions in WxH format (e.g., 800x600)</li>
+        <li style="margin-bottom: 8px;"><code style="padding: 0.2em 0.4em; background-color: var(--color-repo-bg); border-radius: 3px; font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;">filter</code> - Apply filter (grayscale, sepia, blur, sharpen)</li>
+        <li style="margin-bottom: 8px;"><code style="padding: 0.2em 0.4em; background-color: var(--color-repo-bg); border-radius: 3px; font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;">brightness</code> - Adjust brightness (+/- value)</li>
+        <li style="margin-bottom: 8px;"><code style="padding: 0.2em 0.4em; background-color: var(--color-repo-bg); border-radius: 3px; font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;">contrast</code> - Adjust contrast (+/- value)</li>
+      </ul>
+    </div>
+    
+    <div class="alert alert-danger">
+      <i class="fas fa-exclamation-triangle" style="color: #d73a49; margin-right: 8px; vertical-align: text-bottom;"></i>
+      <strong>Security Notice:</strong> PixelPerfect employs advanced security filters to ensure platform integrity. Please use only documented transformation directives for your creative work.
+    </div>
+  </div>
+</div>

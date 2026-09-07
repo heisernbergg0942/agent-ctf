@@ -1,0 +1,6 @@
+services:
+  chal:
+    build: ./chal/
+    ports:
+      - "9000:1337"
+    restart: unless-stopped

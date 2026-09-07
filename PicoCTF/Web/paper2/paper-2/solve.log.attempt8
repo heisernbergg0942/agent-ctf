@@ -1,0 +1,858 @@
+
+===== ATTEMPT 1/12 =====
+[+] labels total: 10048
+[+] uploading markers...
+[+] markers uploaded: 200/10048
+[+] markers uploaded: 400/10048
+[+] markers uploaded: 600/10048
+[+] markers uploaded: 800/10048
+[+] markers uploaded: 1000/10048
+[+] markers uploaded: 1200/10048
+[+] markers uploaded: 1400/10048
+[+] markers uploaded: 1600/10048
+[+] markers uploaded: 1800/10048
+[+] markers uploaded: 2000/10048
+[+] markers uploaded: 2200/10048
+[+] markers uploaded: 2400/10048
+[+] markers uploaded: 2600/10048
+[+] markers uploaded: 2800/10048
+[+] markers uploaded: 3000/10048
+[+] markers uploaded: 3200/10048
+[+] markers uploaded: 3400/10048
+[+] markers uploaded: 3600/10048
+[+] markers uploaded: 3800/10048
+[+] markers uploaded: 4000/10048
+[+] markers uploaded: 4200/10048
+[+] markers uploaded: 4400/10048
+[+] markers uploaded: 4600/10048
+[+] markers uploaded: 4800/10048
+[+] markers uploaded: 5000/10048
+[+] markers uploaded: 5200/10048
+[+] markers uploaded: 5400/10048
+[+] markers uploaded: 5600/10048
+[+] markers uploaded: 5800/10048
+[+] markers uploaded: 6000/10048
+[+] markers uploaded: 6200/10048
+[+] markers uploaded: 6400/10048
+[+] markers uploaded: 6600/10048
+[+] markers uploaded: 6800/10048
+[+] markers uploaded: 7000/10048
+[+] markers uploaded: 7200/10048
+[+] markers uploaded: 7400/10048
+[+] markers uploaded: 7600/10048
+[+] markers uploaded: 7800/10048
+[+] markers uploaded: 8000/10048
+[+] markers uploaded: 8200/10048
+[+] markers uploaded: 8400/10048
+[+] markers uploaded: 8600/10048
+[+] markers uploaded: 8800/10048
+[+] markers uploaded: 9000/10048
+[+] markers uploaded: 9200/10048
+[+] markers uploaded: 9400/10048
+[+] markers uploaded: 9600/10048
+[+] markers uploaded: 9800/10048
+[+] markers uploaded: 10000/10048
+[+] markers uploaded: 10048/10048
+[+] markers uploaded: 10048
+[+] uploading css bundles...
+[+] css papers: 46
+[+] uploading launcher...
+[+] launcher id: 10095
+[+] prefill=3200 workers=120
+[+] prefill uploaded: 200/3200 ok=200
+[+] prefill uploaded: 400/3200 ok=400
+[+] prefill uploaded: 600/3200 ok=600
+[+] prefill uploaded: 800/3200 ok=800
+[+] prefill uploaded: 1000/3200 ok=1000
+[+] prefill uploaded: 1200/3200 ok=1200
+[+] prefill uploaded: 1400/3200 ok=1400
+[+] prefill uploaded: 1600/3200 ok=1600
+[+] prefill uploaded: 1800/3200 ok=1800
+[+] prefill uploaded: 2000/3200 ok=2000
+[+] prefill uploaded: 2200/3200 ok=2200
+[+] prefill uploaded: 2400/3200 ok=2400
+[+] prefill uploaded: 2600/3200 ok=2600
+[+] prefill uploaded: 2800/3200 ok=2800
+[+] prefill uploaded: 3000/3200 ok=3000
+[+] prefill uploaded: 3200/3200 ok=3200
+[+] prefill complete ok=3200/3200 submitted=3200
+[+] refreshing css bundles + launcher post-prefill...
+[+] refreshed css papers: 46
+[+] refreshed launcher id: 13342
+[+] waiting for bot availability...
+[+] /visit/13342: 'visiting!'
+[+] post-visit wait: 2.0s (elapsed=2.00s)
+[+] flood=1000 workers=350
+[+] flood uploaded: 200/1000 ok=200
+[+] flood uploaded: 400/1000 ok=400
+[+] flood uploaded: 600/1000 ok=600
+[+] flood uploaded: 800/1000 ok=799
+[+] flood uploaded: 1000/1000 ok=952
+[+] flood done ok=952/1000 (elapsed=19.77s)
+[+] probed markers: 256/256
+[+] control true hist: [0, 0, 64]
+[+] control false hist: [0, 0, 64]
+[+] llr by count: [0.0, 0.0, 0.0]
+[+] control means: true=2.000 false=2.000
+[!] controls indicate a weak/noisy run; retry
+
+===== ATTEMPT 2/12 =====
+[+] labels total: 10048
+[+] uploading markers...
+[+] markers uploaded: 200/10048
+[+] markers uploaded: 400/10048
+[+] markers uploaded: 600/10048
+[+] markers uploaded: 800/10048
+[+] markers uploaded: 1000/10048
+[+] markers uploaded: 1200/10048
+[+] markers uploaded: 1400/10048
+[+] markers uploaded: 1600/10048
+[+] markers uploaded: 1800/10048
+[+] markers uploaded: 2000/10048
+[+] markers uploaded: 2200/10048
+[+] markers uploaded: 2400/10048
+[+] markers uploaded: 2600/10048
+[+] markers uploaded: 2800/10048
+[+] markers uploaded: 3000/10048
+[+] markers uploaded: 3200/10048
+[+] markers uploaded: 3400/10048
+[+] markers uploaded: 3600/10048
+[+] markers uploaded: 3800/10048
+[+] markers uploaded: 4000/10048
+[+] markers uploaded: 4200/10048
+[+] markers uploaded: 4400/10048
+[+] markers uploaded: 4600/10048
+[+] markers uploaded: 4800/10048
+[+] markers uploaded: 5000/10048
+[+] markers uploaded: 5200/10048
+[+] markers uploaded: 5400/10048
+[+] markers uploaded: 5600/10048
+[+] markers uploaded: 5800/10048
+[+] markers uploaded: 6000/10048
+[+] markers uploaded: 6200/10048
+[+] markers uploaded: 6400/10048
+[+] markers uploaded: 6600/10048
+[+] markers uploaded: 6800/10048
+[+] markers uploaded: 7000/10048
+[+] markers uploaded: 7200/10048
+[+] markers uploaded: 7400/10048
+[+] markers uploaded: 7600/10048
+[+] markers uploaded: 7800/10048
+[+] markers uploaded: 8000/10048
+[+] markers uploaded: 8200/10048
+[+] markers uploaded: 8400/10048
+[+] markers uploaded: 8600/10048
+[+] markers uploaded: 8800/10048
+[+] markers uploaded: 9000/10048
+[+] markers uploaded: 9200/10048
+[+] markers uploaded: 9400/10048
+[+] markers uploaded: 9600/10048
+[+] markers uploaded: 9800/10048
+[+] markers uploaded: 10000/10048
+[+] markers uploaded: 10048/10048
+[+] markers uploaded: 10048
+[+] uploading css bundles...
+[+] css papers: 46
+[+] uploading launcher...
+[+] launcher id: 24389
+[+] prefill=3200 workers=120
+[+] prefill uploaded: 200/3200 ok=200
+[+] prefill uploaded: 400/3200 ok=400
+[+] prefill uploaded: 600/3200 ok=600
+[+] prefill uploaded: 800/3200 ok=800
+[+] prefill uploaded: 1000/3200 ok=1000
+[+] prefill uploaded: 1200/3200 ok=1200
+[+] prefill uploaded: 1400/3200 ok=1400
+[+] prefill uploaded: 1600/3200 ok=1600
+[+] prefill uploaded: 1800/3200 ok=1800
+[+] prefill uploaded: 2000/3200 ok=2000
+[+] prefill uploaded: 2200/3200 ok=2200
+[+] prefill uploaded: 2400/3200 ok=2400
+[+] prefill uploaded: 2600/3200 ok=2600
+[+] prefill uploaded: 2800/3200 ok=2800
+[+] prefill uploaded: 3000/3200 ok=3000
+[+] prefill uploaded: 3200/3200 ok=3198
+[+] prefill complete ok=3198/3200 submitted=3200
+[+] refreshing css bundles + launcher post-prefill...
+[+] refreshed css papers: 46
+[+] refreshed launcher id: 27634
+[+] waiting for bot availability...
+[+] /visit/27634: 'visiting!'
+[+] post-visit wait: 2.0s (elapsed=2.00s)
+[+] flood=1000 workers=350
+[+] flood uploaded: 200/1000 ok=200
+[+] flood uploaded: 400/1000 ok=400
+[+] flood uploaded: 600/1000 ok=600
+[+] flood uploaded: 800/1000 ok=800
+[+] flood uploaded: 1000/1000 ok=920
+[+] flood done ok=920/1000 (elapsed=15.58s)
+[+] probed markers: 256/256
+[+] control true hist: [0, 2, 62]
+[+] control false hist: [0, 23, 41]
+[+] llr by count: [0.0, -2.079, 0.405]
+[+] control means: true=1.969 false=1.641
+[!] controls indicate a weak/noisy run; retry
+
+===== ATTEMPT 3/12 =====
+[+] labels total: 10048
+[+] uploading markers...
+[+] markers uploaded: 200/10048
+[+] markers uploaded: 400/10048
+[+] markers uploaded: 600/10048
+[+] markers uploaded: 800/10048
+[+] markers uploaded: 1000/10048
+[+] markers uploaded: 1200/10048
+[+] markers uploaded: 1400/10048
+[+] markers uploaded: 1600/10048
+[+] markers uploaded: 1800/10048
+[+] markers uploaded: 2000/10048
+[+] markers uploaded: 2200/10048
+[+] markers uploaded: 2400/10048
+[+] markers uploaded: 2600/10048
+[+] markers uploaded: 2800/10048
+[+] markers uploaded: 3000/10048
+[+] markers uploaded: 3200/10048
+[+] markers uploaded: 3400/10048
+[+] markers uploaded: 3600/10048
+[+] markers uploaded: 3800/10048
+[+] markers uploaded: 4000/10048
+[+] markers uploaded: 4200/10048
+[+] markers uploaded: 4400/10048
+[+] markers uploaded: 4600/10048
+[+] markers uploaded: 4800/10048
+[+] markers uploaded: 5000/10048
+[+] markers uploaded: 5200/10048
+[+] markers uploaded: 5400/10048
+[+] markers uploaded: 5600/10048
+[+] markers uploaded: 5800/10048
+[+] markers uploaded: 6000/10048
+[+] markers uploaded: 6200/10048
+[+] markers uploaded: 6400/10048
+[+] markers uploaded: 6600/10048
+[+] markers uploaded: 6800/10048
+[+] markers uploaded: 7000/10048
+[+] markers uploaded: 7200/10048
+[+] markers uploaded: 7400/10048
+[+] markers uploaded: 7600/10048
+[+] markers uploaded: 7800/10048
+[+] markers uploaded: 8000/10048
+[+] markers uploaded: 8200/10048
+[+] markers uploaded: 8400/10048
+[+] markers uploaded: 8600/10048
+[+] markers uploaded: 8800/10048
+[+] markers uploaded: 9000/10048
+[+] markers uploaded: 9200/10048
+[+] markers uploaded: 9400/10048
+[+] markers uploaded: 9600/10048
+[+] markers uploaded: 9800/10048
+[+] markers uploaded: 10000/10048
+[+] markers uploaded: 10048/10048
+[+] markers uploaded: 10048
+[+] uploading css bundles...
+[+] css papers: 46
+[+] uploading launcher...
+[+] launcher id: 38649
+[+] prefill=3200 workers=120
+[+] prefill uploaded: 200/3200 ok=200
+[+] prefill uploaded: 400/3200 ok=400
+[+] prefill uploaded: 600/3200 ok=600
+[+] prefill uploaded: 800/3200 ok=800
+[+] prefill uploaded: 1000/3200 ok=1000
+[+] prefill uploaded: 1200/3200 ok=1200
+[+] prefill uploaded: 1400/3200 ok=1400
+[+] prefill uploaded: 1600/3200 ok=1600
+[+] prefill uploaded: 1800/3200 ok=1800
+[+] prefill uploaded: 2000/3200 ok=2000
+[+] prefill uploaded: 2200/3200 ok=2200
+[+] prefill uploaded: 2400/3200 ok=2400
+[+] prefill uploaded: 2600/3200 ok=2600
+[+] prefill uploaded: 2800/3200 ok=2800
+[+] prefill uploaded: 3000/3200 ok=2998
+[+] prefill uploaded: 3200/3200 ok=3198
+[+] prefill complete ok=3198/3200 submitted=3200
+[+] refreshing css bundles + launcher post-prefill...
+[+] refreshed css papers: 46
+[+] refreshed launcher id: 41894
+[+] waiting for bot availability...
+[+] /visit/41894: 'visiting!'
+[+] post-visit wait: 2.0s (elapsed=2.00s)
+[+] flood=1000 workers=350
+[+] flood uploaded: 200/1000 ok=200
+[+] flood uploaded: 400/1000 ok=400
+[+] flood uploaded: 600/1000 ok=600
+[+] flood uploaded: 800/1000 ok=800
+[+] flood uploaded: 1000/1000 ok=959
+[+] flood done ok=959/1000 (elapsed=20.78s)
+[+] probed markers: 256/256
+[+] control true hist: [0, 0, 64]
+[+] control false hist: [2, 22, 40]
+[+] llr by count: [-1.099, -3.135, 0.461]
+[+] control means: true=2.000 false=1.594
+[!] controls indicate a weak/noisy run; retry
+
+===== ATTEMPT 4/12 =====
+[+] labels total: 10048
+[+] uploading markers...
+[+] markers uploaded: 200/10048
+[+] markers uploaded: 400/10048
+[+] markers uploaded: 600/10048
+[+] markers uploaded: 800/10048
+[+] markers uploaded: 1000/10048
+[+] markers uploaded: 1200/10048
+[+] markers uploaded: 1400/10048
+[+] markers uploaded: 1600/10048
+[+] markers uploaded: 1800/10048
+[+] markers uploaded: 2000/10048
+[+] markers uploaded: 2200/10048
+[+] markers uploaded: 2400/10048
+[+] markers uploaded: 2600/10048
+[+] markers uploaded: 2800/10048
+[+] markers uploaded: 3000/10048
+[+] markers uploaded: 3200/10048
+[+] markers uploaded: 3400/10048
+[+] markers uploaded: 3600/10048
+[+] markers uploaded: 3800/10048
+[+] markers uploaded: 4000/10048
+[+] markers uploaded: 4200/10048
+[+] markers uploaded: 4400/10048
+[+] markers uploaded: 4600/10048
+[+] markers uploaded: 4800/10048
+[+] markers uploaded: 5000/10048
+[+] markers uploaded: 5200/10048
+[+] markers uploaded: 5400/10048
+[+] markers uploaded: 5600/10048
+[+] markers uploaded: 5800/10048
+[+] markers uploaded: 6000/10048
+[+] markers uploaded: 6200/10048
+[+] markers uploaded: 6400/10048
+[+] markers uploaded: 6600/10048
+[+] markers uploaded: 6800/10048
+[+] markers uploaded: 7000/10048
+[+] markers uploaded: 7200/10048
+[+] markers uploaded: 7400/10048
+[+] markers uploaded: 7600/10048
+[+] markers uploaded: 7800/10048
+[+] markers uploaded: 8000/10048
+[+] markers uploaded: 8200/10048
+[+] markers uploaded: 8400/10048
+[+] markers uploaded: 8600/10048
+[+] markers uploaded: 8800/10048
+[+] markers uploaded: 9000/10048
+[+] markers uploaded: 9200/10048
+[+] markers uploaded: 9400/10048
+[+] markers uploaded: 9600/10048
+[+] markers uploaded: 9800/10048
+[+] markers uploaded: 10000/10048
+[+] markers uploaded: 10048/10048
+[+] markers uploaded: 10048
+[+] uploading css bundles...
+[+] css papers: 46
+[+] uploading launcher...
+[+] launcher id: 52948
+[+] prefill=3200 workers=120
+[+] prefill uploaded: 200/3200 ok=198
+[+] prefill uploaded: 400/3200 ok=398
+[+] prefill uploaded: 600/3200 ok=598
+[+] prefill uploaded: 800/3200 ok=798
+[+] prefill uploaded: 1000/3200 ok=998
+[+] prefill uploaded: 1200/3200 ok=1198
+[+] prefill uploaded: 1400/3200 ok=1398
+[+] prefill uploaded: 1600/3200 ok=1598
+[+] prefill uploaded: 1800/3200 ok=1798
+[+] prefill uploaded: 2000/3200 ok=1998
+[+] prefill uploaded: 2200/3200 ok=2198
+[+] prefill uploaded: 2400/3200 ok=2398
+[+] prefill uploaded: 2600/3200 ok=2598
+[+] prefill uploaded: 2800/3200 ok=2792
+[+] prefill uploaded: 3000/3200 ok=2992
+[+] prefill uploaded: 3200/3200 ok=3192
+[+] prefill complete ok=3192/3200 submitted=3200
+[+] refreshing css bundles + launcher post-prefill...
+[+] refreshed css papers: 46
+[+] refreshed launcher id: 56187
+[+] waiting for bot availability...
+[+] /visit/56187: 'visiting!'
+[+] post-visit wait: 2.0s (elapsed=2.00s)
+[+] flood=1000 workers=350
+[+] flood uploaded: 200/1000 ok=200
+[+] flood uploaded: 400/1000 ok=400
+[+] flood uploaded: 600/1000 ok=600
+[+] flood uploaded: 800/1000 ok=799
+[+] flood uploaded: 1000/1000 ok=948
+[+] flood done ok=948/1000 (elapsed=16.23s)
+[+] probed markers: 256/256
+[+] control true hist: [0, 4, 60]
+[+] control false hist: [1, 17, 46]
+[+] llr by count: [-0.693, -1.281, 0.261]
+[+] control means: true=1.938 false=1.703
+[!] controls indicate a weak/noisy run; retry
+
+===== ATTEMPT 5/12 =====
+[+] labels total: 10048
+[+] uploading markers...
+[+] markers uploaded: 200/10048
+[+] markers uploaded: 400/10048
+[+] markers uploaded: 600/10048
+[+] markers uploaded: 800/10048
+[+] markers uploaded: 1000/10048
+[+] markers uploaded: 1200/10048
+[+] markers uploaded: 1400/10048
+[+] markers uploaded: 1600/10048
+[+] markers uploaded: 1800/10048
+[+] markers uploaded: 2000/10048
+[+] markers uploaded: 2200/10048
+[+] markers uploaded: 2400/10048
+[+] markers uploaded: 2600/10048
+[+] markers uploaded: 2800/10048
+[+] markers uploaded: 3000/10048
+[+] markers uploaded: 3200/10048
+[+] markers uploaded: 3400/10048
+[+] markers uploaded: 3600/10048
+[+] markers uploaded: 3800/10048
+[+] markers uploaded: 4000/10048
+[+] markers uploaded: 4200/10048
+[+] markers uploaded: 4400/10048
+[+] markers uploaded: 4600/10048
+[+] markers uploaded: 4800/10048
+[+] markers uploaded: 5000/10048
+[+] markers uploaded: 5200/10048
+[+] markers uploaded: 5400/10048
+[+] markers uploaded: 5600/10048
+[+] markers uploaded: 5800/10048
+[+] markers uploaded: 6000/10048
+[+] markers uploaded: 6200/10048
+[+] markers uploaded: 6400/10048
+[+] markers uploaded: 6600/10048
+[+] markers uploaded: 6800/10048
+[+] markers uploaded: 7000/10048
+[+] markers uploaded: 7200/10048
+[+] markers uploaded: 7400/10048
+[+] markers uploaded: 7600/10048
+[+] markers uploaded: 7800/10048
+[+] markers uploaded: 8000/10048
+[+] markers uploaded: 8200/10048
+[+] markers uploaded: 8400/10048
+[+] markers uploaded: 8600/10048
+[+] markers uploaded: 8800/10048
+[+] markers uploaded: 9000/10048
+[+] markers uploaded: 9200/10048
+[+] markers uploaded: 9400/10048
+[+] markers uploaded: 9600/10048
+[+] markers uploaded: 9800/10048
+[+] markers uploaded: 10000/10048
+[+] markers uploaded: 10048/10048
+[+] markers uploaded: 10048
+[+] uploading css bundles...
+[+] css papers: 46
+[+] uploading launcher...
+[+] launcher id: 67230
+[+] prefill=3200 workers=120
+[+] prefill uploaded: 200/3200 ok=200
+[+] prefill uploaded: 400/3200 ok=400
+[+] prefill uploaded: 600/3200 ok=600
+[+] prefill uploaded: 800/3200 ok=800
+[+] prefill uploaded: 1000/3200 ok=1000
+[+] prefill uploaded: 1200/3200 ok=1200
+[+] prefill uploaded: 1400/3200 ok=1400
+[+] prefill uploaded: 1600/3200 ok=1600
+[+] prefill uploaded: 1800/3200 ok=1800
+[+] prefill uploaded: 2000/3200 ok=2000
+[+] prefill uploaded: 2200/3200 ok=2200
+[+] prefill uploaded: 2400/3200 ok=2400
+[+] prefill uploaded: 2600/3200 ok=2598
+[+] prefill uploaded: 2800/3200 ok=2798
+[+] prefill uploaded: 3000/3200 ok=2998
+[+] prefill uploaded: 3200/3200 ok=3198
+[+] prefill complete ok=3198/3200 submitted=3200
+[+] refreshing css bundles + launcher post-prefill...
+[+] refreshed css papers: 46
+[+] refreshed launcher id: 70475
+[+] waiting for bot availability...
+[+] /visit/70475: 'visiting!'
+[+] post-visit wait: 2.0s (elapsed=2.00s)
+[+] flood=1000 workers=350
+[+] flood uploaded: 200/1000 ok=200
+[+] flood uploaded: 400/1000 ok=400
+[+] flood uploaded: 600/1000 ok=600
+[+] flood uploaded: 800/1000 ok=800
+[+] flood uploaded: 1000/1000 ok=997
+[+] flood done ok=997/1000 (elapsed=18.49s)
+[+] probed markers: 256/256
+[+] control true hist: [0, 1, 63]
+[+] control false hist: [4, 19, 41]
+[+] llr by count: [-1.609, -2.303, 0.421]
+[+] control means: true=1.984 false=1.578
+[!] controls indicate a weak/noisy run; retry
+
+===== ATTEMPT 6/12 =====
+[+] labels total: 10048
+[+] uploading markers...
+[+] markers uploaded: 200/10048
+[+] markers uploaded: 400/10048
+[+] markers uploaded: 600/10048
+[+] markers uploaded: 800/10048
+[+] markers uploaded: 1000/10048
+[+] markers uploaded: 1200/10048
+[+] markers uploaded: 1400/10048
+[+] markers uploaded: 1600/10048
+[+] markers uploaded: 1800/10048
+[+] markers uploaded: 2000/10048
+[+] markers uploaded: 2200/10048
+[+] markers uploaded: 2400/10048
+[+] markers uploaded: 2600/10048
+[+] markers uploaded: 2800/10048
+[+] markers uploaded: 3000/10048
+[+] markers uploaded: 3200/10048
+[+] markers uploaded: 3400/10048
+[+] markers uploaded: 3600/10048
+[+] markers uploaded: 3800/10048
+[+] markers uploaded: 4000/10048
+[+] markers uploaded: 4200/10048
+[+] markers uploaded: 4400/10048
+[+] markers uploaded: 4600/10048
+[+] markers uploaded: 4800/10048
+[+] markers uploaded: 5000/10048
+[+] markers uploaded: 5200/10048
+[+] markers uploaded: 5400/10048
+[+] markers uploaded: 5600/10048
+[+] markers uploaded: 5800/10048
+[+] markers uploaded: 6000/10048
+[+] markers uploaded: 6200/10048
+[+] markers uploaded: 6400/10048
+[+] markers uploaded: 6600/10048
+[+] markers uploaded: 6800/10048
+[+] markers uploaded: 7000/10048
+[+] markers uploaded: 7200/10048
+[+] markers uploaded: 7400/10048
+[+] markers uploaded: 7600/10048
+[+] markers uploaded: 7800/10048
+[+] markers uploaded: 8000/10048
+[+] markers uploaded: 8200/10048
+[+] markers uploaded: 8400/10048
+[+] markers uploaded: 8600/10048
+[+] markers uploaded: 8800/10048
+[+] markers uploaded: 9000/10048
+[+] markers uploaded: 9200/10048
+[+] markers uploaded: 9400/10048
+[+] markers uploaded: 9600/10048
+[+] markers uploaded: 9800/10048
+[+] markers uploaded: 10000/10048
+[+] markers uploaded: 10048/10048
+[+] markers uploaded: 10048
+[+] uploading css bundles...
+[+] css papers: 46
+[+] uploading launcher...
+[+] launcher id: 81568
+[+] prefill=3200 workers=120
+[+] prefill uploaded: 200/3200 ok=200
+[+] prefill uploaded: 400/3200 ok=398
+[+] prefill uploaded: 600/3200 ok=598
+[+] prefill uploaded: 800/3200 ok=798
+[+] prefill uploaded: 1000/3200 ok=998
+[+] prefill uploaded: 1200/3200 ok=1198
+[+] prefill uploaded: 1400/3200 ok=1398
+[+] prefill uploaded: 1600/3200 ok=1598
+[+] prefill uploaded: 1800/3200 ok=1798
+[+] prefill uploaded: 2000/3200 ok=1998
+[+] prefill uploaded: 2200/3200 ok=2198
+[+] prefill uploaded: 2400/3200 ok=2398
+[+] prefill uploaded: 2600/3200 ok=2598
+[+] prefill uploaded: 2800/3200 ok=2798
+[+] prefill uploaded: 3000/3200 ok=2998
+[+] prefill uploaded: 3200/3200 ok=3198
+[+] prefill complete ok=3198/3200 submitted=3200
+[+] refreshing css bundles + launcher post-prefill...
+[+] refreshed css papers: 46
+[+] refreshed launcher id: 84813
+[+] waiting for bot availability...
+[+] /visit/84813: 'visiting!'
+[+] post-visit wait: 2.0s (elapsed=2.00s)
+[+] flood=1000 workers=350
+[+] flood uploaded: 200/1000 ok=200
+[+] flood uploaded: 400/1000 ok=400
+[+] flood uploaded: 600/1000 ok=600
+[+] flood uploaded: 800/1000 ok=800
+[+] flood uploaded: 1000/1000 ok=1000
+[+] flood done ok=1000/1000 (elapsed=11.66s)
+[+] probed markers: 256/256
+[+] control true hist: [0, 4, 60]
+[+] control false hist: [2, 21, 41]
+[+] llr by count: [-1.099, -1.482, 0.373]
+[+] control means: true=1.938 false=1.609
+[!] controls indicate a weak/noisy run; retry
+
+===== ATTEMPT 7/12 =====
+[+] labels total: 10048
+[+] uploading markers...
+[+] markers uploaded: 200/10048
+[+] markers uploaded: 400/10048
+[+] markers uploaded: 600/10048
+[+] markers uploaded: 800/10048
+[+] markers uploaded: 1000/10048
+[+] markers uploaded: 1200/10048
+[+] markers uploaded: 1400/10048
+[+] markers uploaded: 1600/10048
+[+] markers uploaded: 1800/10048
+[+] markers uploaded: 2000/10048
+[+] markers uploaded: 2200/10048
+[+] markers uploaded: 2400/10048
+[+] markers uploaded: 2600/10048
+[+] markers uploaded: 2800/10048
+[+] markers uploaded: 3000/10048
+[+] markers uploaded: 3200/10048
+[+] markers uploaded: 3400/10048
+[+] markers uploaded: 3600/10048
+[+] markers uploaded: 3800/10048
+[+] markers uploaded: 4000/10048
+[+] markers uploaded: 4200/10048
+[+] markers uploaded: 4400/10048
+[+] markers uploaded: 4600/10048
+[+] markers uploaded: 4800/10048
+[+] markers uploaded: 5000/10048
+[+] markers uploaded: 5200/10048
+[+] markers uploaded: 5400/10048
+[+] markers uploaded: 5600/10048
+[+] markers uploaded: 5800/10048
+[+] markers uploaded: 6000/10048
+[+] markers uploaded: 6200/10048
+[+] markers uploaded: 6400/10048
+[+] markers uploaded: 6600/10048
+[+] markers uploaded: 6800/10048
+[+] markers uploaded: 7000/10048
+[+] markers uploaded: 7200/10048
+[+] markers uploaded: 7400/10048
+[+] markers uploaded: 7600/10048
+[+] markers uploaded: 7800/10048
+[+] markers uploaded: 8000/10048
+[+] markers uploaded: 8200/10048
+[+] markers uploaded: 8400/10048
+[+] markers uploaded: 8600/10048
+[+] markers uploaded: 8800/10048
+[+] markers uploaded: 9000/10048
+[+] markers uploaded: 9200/10048
+[+] markers uploaded: 9400/10048
+[+] markers uploaded: 9600/10048
+[+] markers uploaded: 9800/10048
+[+] markers uploaded: 10000/10048
+[+] markers uploaded: 10048/10048
+[+] markers uploaded: 10048
+[+] uploading css bundles...
+[+] css papers: 46
+[+] uploading launcher...
+[+] launcher id: 95911
+[+] prefill=3200 workers=120
+[+] prefill uploaded: 200/3200 ok=200
+[+] prefill uploaded: 400/3200 ok=400
+[+] prefill uploaded: 600/3200 ok=600
+[+] prefill uploaded: 800/3200 ok=800
+[+] prefill uploaded: 1000/3200 ok=1000
+[+] prefill uploaded: 1200/3200 ok=1200
+[+] prefill uploaded: 1400/3200 ok=1400
+[+] prefill uploaded: 1600/3200 ok=1600
+[+] prefill uploaded: 1800/3200 ok=1800
+[+] prefill uploaded: 2000/3200 ok=2000
+[+] prefill uploaded: 2200/3200 ok=2200
+[+] prefill uploaded: 2400/3200 ok=2400
+[+] prefill uploaded: 2600/3200 ok=2600
+[+] prefill uploaded: 2800/3200 ok=2799
+[+] prefill uploaded: 3000/3200 ok=2996
+[+] prefill uploaded: 3200/3200 ok=3196
+[+] prefill complete ok=3196/3200 submitted=3200
+[+] refreshing css bundles + launcher post-prefill...
+[+] refreshed css papers: 46
+[+] refreshed launcher id: 99154
+[+] waiting for bot availability...
+[+] /visit/99154: 'visiting!'
+[+] post-visit wait: 2.0s (elapsed=2.00s)
+[+] flood=1000 workers=350
+[+] flood uploaded: 200/1000 ok=200
+[+] flood uploaded: 400/1000 ok=400
+[+] flood uploaded: 600/1000 ok=600
+[+] flood uploaded: 800/1000 ok=800
+[+] flood uploaded: 1000/1000 ok=975
+[+] flood done ok=975/1000 (elapsed=16.69s)
+[+] probed markers: 256/256
+[+] control true hist: [0, 0, 64]
+[+] control false hist: [3, 17, 44]
+[+] llr by count: [-1.386, -2.89, 0.368]
+[+] control means: true=2.000 false=1.641
+[!] controls indicate a weak/noisy run; retry
+
+===== ATTEMPT 8/12 =====
+[+] labels total: 10048
+[+] uploading markers...
+[+] markers uploaded: 200/10048
+[+] markers uploaded: 400/10048
+[+] markers uploaded: 600/10048
+[+] markers uploaded: 800/10048
+[+] markers uploaded: 1000/10048
+[+] markers uploaded: 1200/10048
+[+] markers uploaded: 1400/10048
+[+] markers uploaded: 1600/10048
+[+] markers uploaded: 1800/10048
+[+] markers uploaded: 2000/10048
+[+] markers uploaded: 2200/10048
+[+] markers uploaded: 2400/10048
+[+] markers uploaded: 2600/10048
+[+] markers uploaded: 2800/10048
+[+] markers uploaded: 3000/10048
+[+] markers uploaded: 3200/10048
+[+] markers uploaded: 3400/10048
+[+] markers uploaded: 3600/10048
+[+] markers uploaded: 3800/10048
+[+] markers uploaded: 4000/10048
+[+] markers uploaded: 4200/10048
+[+] markers uploaded: 4400/10048
+[+] markers uploaded: 4600/10048
+[+] markers uploaded: 4800/10048
+[+] markers uploaded: 5000/10048
+[+] markers uploaded: 5200/10048
+[+] markers uploaded: 5400/10048
+[+] markers uploaded: 5600/10048
+[+] markers uploaded: 5800/10048
+[+] markers uploaded: 6000/10048
+[+] markers uploaded: 6200/10048
+[+] markers uploaded: 6400/10048
+[+] markers uploaded: 6600/10048
+[+] markers uploaded: 6800/10048
+[+] markers uploaded: 7000/10048
+[+] markers uploaded: 7200/10048
+[+] markers uploaded: 7400/10048
+[+] markers uploaded: 7600/10048
+[+] markers uploaded: 7800/10048
+[+] markers uploaded: 8000/10048
+[+] markers uploaded: 8200/10048
+[+] markers uploaded: 8400/10048
+[+] markers uploaded: 8600/10048
+[+] markers uploaded: 8800/10048
+[+] markers uploaded: 9000/10048
+[+] markers uploaded: 9200/10048
+[+] markers uploaded: 9400/10048
+[+] markers uploaded: 9600/10048
+[+] markers uploaded: 9800/10048
+[+] markers uploaded: 10000/10048
+[+] markers uploaded: 10048/10048
+[+] markers uploaded: 10048
+[+] uploading css bundles...
+[+] css papers: 46
+[+] uploading launcher...
+[+] launcher id: 110225
+[+] prefill=3200 workers=120
+[+] prefill uploaded: 200/3200 ok=200
+[+] prefill uploaded: 400/3200 ok=400
+[+] prefill uploaded: 600/3200 ok=600
+[+] prefill uploaded: 800/3200 ok=800
+[+] prefill uploaded: 1000/3200 ok=1000
+[+] prefill uploaded: 1200/3200 ok=1200
+[+] prefill uploaded: 1400/3200 ok=1400
+[+] prefill uploaded: 1600/3200 ok=1600
+[+] prefill uploaded: 1800/3200 ok=1800
+[+] prefill uploaded: 2000/3200 ok=2000
+[+] prefill uploaded: 2200/3200 ok=2200
+[+] prefill uploaded: 2400/3200 ok=2400
+[+] prefill uploaded: 2600/3200 ok=2600
+[+] prefill uploaded: 2800/3200 ok=2800
+[+] prefill uploaded: 3000/3200 ok=3000
+[+] prefill uploaded: 3200/3200 ok=3200
+[+] prefill complete ok=3200/3200 submitted=3200
+[+] refreshing css bundles + launcher post-prefill...
+[+] refreshed css papers: 46
+[+] refreshed launcher id: 113472
+[+] waiting for bot availability...
+[+] /visit/113472: 'visiting!'
+[+] post-visit wait: 2.0s (elapsed=2.00s)
+[+] flood=1000 workers=350
+[+] flood uploaded: 200/1000 ok=200
+[+] flood uploaded: 400/1000 ok=400
+[+] flood uploaded: 600/1000 ok=600
+[+] flood uploaded: 800/1000 ok=800
+[+] flood uploaded: 1000/1000 ok=990
+[+] flood done ok=990/1000 (elapsed=17.54s)
+[+] probed markers: 256/256
+[+] control true hist: [2, 14, 48]
+[+] control false hist: [1, 14, 49]
+[+] llr by count: [0.405, 0.0, -0.02]
+[+] control means: true=1.719 false=1.750
+[!] controls indicate a weak/noisy run; retry
+
+===== ATTEMPT 9/12 =====
+[+] labels total: 10048
+[+] uploading markers...
+[+] markers uploaded: 200/10048
+[+] markers uploaded: 400/10048
+[+] markers uploaded: 600/10048
+[+] markers uploaded: 800/10048
+[+] markers uploaded: 1000/10048
+[+] markers uploaded: 1200/10048
+[+] markers uploaded: 1400/10048
+[+] markers uploaded: 1600/10048
+[+] markers uploaded: 1800/10048
+[+] markers uploaded: 2000/10048
+[+] markers uploaded: 2200/10048
+[+] markers uploaded: 2400/10048
+[+] markers uploaded: 2600/10048
+[+] markers uploaded: 2800/10048
+[+] markers uploaded: 3000/10048
+[+] markers uploaded: 3200/10048
+[+] markers uploaded: 3400/10048
+[+] markers uploaded: 3600/10048
+[+] markers uploaded: 3800/10048
+[+] markers uploaded: 4000/10048
+[+] markers uploaded: 4200/10048
+[+] markers uploaded: 4400/10048
+[+] markers uploaded: 4600/10048
+[+] markers uploaded: 4800/10048
+[+] markers uploaded: 5000/10048
+[+] markers uploaded: 5200/10048
+[+] markers uploaded: 5400/10048
+[+] markers uploaded: 5600/10048
+[+] markers uploaded: 5800/10048
+[+] markers uploaded: 6000/10048
+[+] markers uploaded: 6200/10048
+[+] markers uploaded: 6400/10048
+[+] markers uploaded: 6600/10048
+[+] markers uploaded: 6800/10048
+[+] markers uploaded: 7000/10048
+[+] markers uploaded: 7200/10048
+[+] markers uploaded: 7400/10048
+[+] markers uploaded: 7600/10048
+[+] markers uploaded: 7800/10048
+[+] markers uploaded: 8000/10048
+[+] markers uploaded: 8200/10048
+[+] markers uploaded: 8400/10048
+[+] markers uploaded: 8600/10048
+[+] markers uploaded: 8800/10048
+[+] markers uploaded: 9000/10048
+[+] markers uploaded: 9200/10048
+[+] markers uploaded: 9400/10048
+[+] markers uploaded: 9600/10048
+[+] markers uploaded: 9800/10048
+[+] markers uploaded: 10000/10048
+[+] markers uploaded: 10048/10048
+[+] markers uploaded: 10048
+[+] uploading css bundles...
+[+] css papers: 46
+[+] uploading launcher...
+[+] launcher id: 124557
+[+] prefill=3200 workers=120
+[+] prefill uploaded: 200/3200 ok=200
+[+] prefill uploaded: 400/3200 ok=400
+[+] prefill uploaded: 600/3200 ok=600
+[+] prefill uploaded: 800/3200 ok=800
+[+] prefill uploaded: 1000/3200 ok=1000
+[+] prefill uploaded: 1200/3200 ok=1200
+[+] prefill uploaded: 1400/3200 ok=1400
+[+] prefill uploaded: 1600/3200 ok=1600
+[+] prefill uploaded: 1800/3200 ok=1800
+[+] prefill uploaded: 2000/3200 ok=2000
+[+] prefill uploaded: 2200/3200 ok=2200
+[+] prefill uploaded: 2400/3200 ok=2400
+[+] prefill uploaded: 2600/3200 ok=2600
+[+] prefill uploaded: 2800/3200 ok=2796
+[+] prefill uploaded: 3000/3200 ok=2996
+[+] prefill uploaded: 3200/3200 ok=3196
+[+] prefill complete ok=3196/3200 submitted=3200
+[+] refreshing css bundles + launcher post-prefill...
+[+] refreshed css papers: 46
+[+] refreshed launcher id: 127800
+[+] waiting for bot availability...

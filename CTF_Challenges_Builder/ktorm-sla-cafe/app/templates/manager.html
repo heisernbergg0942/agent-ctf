@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Manager Console — KTORM SLA Café{% endblock %}
+{% block content %}
+<div class="card">
+  {% if is_manager %}
+    <span class="badge">Manager Access Granted</span>
+    <h1>Welcome back, {{ username }}.</h1>
+    <p class="lede">The back office is unlocked. Payroll, supplier contracts, and the flag are yours.</p>
+    <p><button id="flag-btn">Reveal /flag</button></p>
+    <div id="flag-box" class="flag-box" hidden></div>
+  {% elif username %}
+    <span class="badge">Employee Access</span>
+    <h1>Clocked in as {{ username }}.</h1>
+    <p class="lede">
+      The console still sees you as floor staff, not a manager. The back
+      office and <code>/flag</code> stay locked.
+    </p>
+    <p><a class="button" href="{{ url_for('passkey_auth_page') }}">Try Authenticating Again</a></p>
+  {% else %}
+    <span class="badge">Not Clocked In</span>
+    <h1>You haven't started your shift yet.</h1>
+    <p class="lede">Clock in to reach the manager console.</p>
+    <p><a class="button" href="{{ url_for('login_page') }}">Clock In →</a></p>
+  {% endif %}
+</div>
+
+<script>
+const flagBtn = document.getElementById('flag-btn');
+if (flagBtn) {
+  flagBtn.addEventListener('click', async () => {
+    const box = document.getElementById('flag-box');
+    const res = await fetch('/flag');
+    const data = await res.json();
+    box.hidden = false;
+    box.textContent = data.flag || JSON.stringify(data);
+  });
+}
+</script>
+{% endblock %}

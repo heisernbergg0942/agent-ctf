@@ -1,0 +1,1 @@
+# Hydra v9.7 run at 2026-08-13 22:10:37 on 30tpn6sm.chals.mctf.io http-post-form (hydra -l admin -P /usr/share/seclists/Passwords/Common-Credentials/10k-most-common.txt -s 80 -t 16 -o hydra_out.txt 30tpn6sm.chals.mctf.io http-post-form /login:username=^USER^&password=^PASS^:F=Invalid credentials)

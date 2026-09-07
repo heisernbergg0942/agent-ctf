@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>POSTE RESTANTE // dead-drop station</title>
+    <style>
+        :root {
+            --bg: #090b0f;
+            --panel: #10141b;
+            --panel-2: #141a23;
+            --ink: #c8d3e2;
+            --muted: #66748a;
+            --line: #222b39;
+            --amber: #f2b04e;
+            --amber-dim: #9a7532;
+            --red: #e5484d;
+            --green: #46e0a0;
+            --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: var(--mono);
+            font-size: 14px;
+            line-height: 1.55;
+            color: var(--ink);
+            background:
+                radial-gradient(1200px 600px at 50% -10%, #14202c 0%, transparent 60%),
+                repeating-linear-gradient(0deg, transparent 0 2px, rgba(0, 0, 0, .22) 2px 3px),
+                linear-gradient(180deg, #0b0e13, #070809);
+            background-attachment: fixed;
+        }
+
+        /* CRT scanline + vignette overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9;
+            background:
+                radial-gradient(120% 120% at 50% 40%, transparent 60%, rgba(0, 0, 0, .55) 100%);
+            mix-blend-mode: multiply;
+        }
+
+        a {
+            color: var(--amber);
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: #ffd27a;
+        }
+
+        .wrap {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 0 20px 64px;
+        }
+
+        /* ---- classification strip ---- */
+        .class-bar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            font-size: 10.5px;
+            letter-spacing: .28em;
+            font-weight: 700;
+            color: #0a0b0f;
+            text-align: center;
+            padding: 4px 8px;
+            background: repeating-linear-gradient(45deg, var(--amber) 0 14px, #0a0b0f 14px 15px, var(--amber) 15px 28px);
+            box-shadow: 0 1px 0 #000;
+        }
+
+        .class-bar span {
+            background: var(--amber);
+            padding: 2px 12px;
+            border-radius: 2px;
+        }
+
+        /* ---- masthead ---- */
+        header {
+            padding: 40px 0 14px;
+            animation: rise .5s both;
+        }
+
+        .kicker {
+            font-size: 11px;
+            letter-spacing: .34em;
+            color: var(--amber);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .kicker::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--amber-dim), transparent);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(34px, 8vw, 62px);
+            font-weight: 800;
+            letter-spacing: .02em;
+            line-height: .95;
+            color: #f4f7fb;
+            text-shadow: 0 0 26px rgba(242, 176, 78, .18);
+        }
+
+        h1 b {
+            color: var(--amber);
+            font-weight: 800;
+        }
+
+        .tagline {
+            margin: 14px 0 0;
+            color: var(--muted);
+            max-width: 52ch;
+        }
+
+        .statusline {
+            margin-top: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 18px;
+            font-size: 11px;
+            letter-spacing: .12em;
+            color: var(--muted);
+            border-top: 1px solid var(--line);
+            padding-top: 14px;
+        }
+
+        .statusline b {
+            color: var(--ink);
+            font-weight: 600;
+        }
+
+        .dot {
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 8px var(--green);
+            margin-right: 7px;
+            animation: blink 1.6s steps(1) infinite;
+            vertical-align: middle;
+        }
+
+        .redact {
+            background: #000;
+            color: #000;
+            border-radius: 2px;
+            padding: 0 6px;
+            user-select: none;
+            letter-spacing: .1em;
+            box-shadow: inset 0 0 0 1px #1c1c1c;
+        }
+
+        /* ---- panels ---- */
+        .panel {
+            position: relative;
+            background: linear-gradient(180deg, var(--panel), var(--panel-2));
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            margin-top: 26px;
+            padding: 22px 22px 24px;
+            animation: rise .6s both;
+        }
+
+        .panel.d1 {
+            animation-delay: .06s;
+        }
+
+        .panel.d2 {
+            animation-delay: .12s;
+        }
+
+        /* registration corner marks */
+        .panel::before,
+        .panel::after {
+            content: "";
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            pointer-events: none;
+        }
+
+        .panel::before {
+            top: 7px;
+            left: 7px;
+            border-top: 2px solid var(--amber-dim);
+            border-left: 2px solid var(--amber-dim);
+        }
+
+        .panel::after {
+            bottom: 7px;
+            right: 7px;
+            border-bottom: 2px solid var(--amber-dim);
+            border-right: 2px solid var(--amber-dim);
+        }
+
+        .panel-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 0 0 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed var(--line);
+        }
+
+        .panel-head h2 {
+            margin: 0;
+            font-size: 13px;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            color: var(--ink);
+        }
+
+        .panel-head h2 span {
+            color: var(--amber);
+        }
+
+        .ref {
+            font-size: 10.5px;
+            letter-spacing: .14em;
+            color: var(--muted);
+        }
+
+        /* ---- form as "drop manifest" ---- */
+        .field {
+            margin-bottom: 16px;
+        }
+
+        .field:last-of-type {
+            margin-bottom: 20px;
+        }
+
+        label.lab {
+            display: block;
+            font-size: 10.5px;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: var(--amber);
+            margin-bottom: 7px;
+        }
+
+        label.lab small {
+            color: var(--muted);
+            letter-spacing: .06em;
+            text-transform: none;
+            margin-left: 8px;
+        }
+
+        input[type=text],
+        input:not([type]),
+        textarea {
+            width: 100%;
+            font-family: var(--mono);
+            font-size: 13.5px;
+            color: var(--ink);
+            background: #0a0d12;
+            border: 1px solid var(--line);
+            border-radius: 3px;
+            padding: 11px 12px;
+            outline: none;
+            resize: vertical;
+            transition: border-color .15s, box-shadow .15s;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #3d4658;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: var(--amber);
+            box-shadow: 0 0 0 1px var(--amber), 0 0 18px rgba(242, 176, 78, .12);
+            caret-color: var(--amber);
+        }
+
+        /* ---- rubber-stamp button ---- */
+        .stamp {
+            appearance: none;
+            cursor: pointer;
+            font-family: var(--mono);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            color: var(--amber);
+            background: transparent;
+            border: 2px solid var(--amber);
+            border-radius: 4px;
+            padding: 11px 22px;
+            transition: transform .12s, background .15s, color .15s, box-shadow .15s;
+        }
+
+        .stamp:hover {
+            background: var(--amber);
+            color: #0a0b0f;
+            box-shadow: 0 0 22px rgba(242, 176, 78, .35);
+        }
+
+        .stamp:active {
+            transform: translateY(1px) scale(.99);
+        }
+
+        /* ---- drops ledger ---- */
+        ul.ledger {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        ul.ledger li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 4px;
+            border-bottom: 1px dashed var(--line);
+        }
+
+        ul.ledger li:last-child {
+            border-bottom: 0;
+        }
+
+        .idtag {
+            font-size: 10.5px;
+            letter-spacing: .1em;
+            color: #0a0b0f;
+            background: var(--amber-dim);
+            padding: 2px 8px;
+            border-radius: 2px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .drop-title {
+            flex: 1;
+            color: var(--ink);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .drop-title:hover {
+            color: #ffd27a;
+        }
+
+        .pickups {
+            font-size: 10.5px;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            border: 1px solid var(--line);
+            padding: 3px 10px;
+            border-radius: 999px;
+            color: var(--muted);
+        }
+
+        .pickups:hover {
+            border-color: var(--amber);
+            color: var(--amber);
+        }
+
+        .empty {
+            color: var(--muted);
+            padding: 8px 4px;
+            font-style: italic;
+        }
+
+        footer {
+            margin-top: 30px;
+            padding-top: 16px;
+            border-top: 1px solid var(--line);
+            font-size: 11px;
+            letter-spacing: .08em;
+            color: var(--muted);
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            animation: rise .7s .18s both;
+        }
+
+        footer b {
+            color: var(--amber);
+            font-weight: 600;
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        @keyframes blink {
+
+            0%,
+            55% {
+                opacity: 1;
+            }
+
+            56%,
+            100% {
+                opacity: .25;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="class-bar"><span>TOP SECRET // COURIER EYES ONLY // HANDLE VIA DEAD-DROP CHANNELS</span></div>
+
+    <div class="wrap">
+        <header>
+            <div class="kicker">Station&nbsp;&Delta; · anonymous relay</div>
+            <h1>POSTE&nbsp;<b>RESTANTE</b></h1>
+            <p class="tagline">A blind dead-drop board. Leave a message, dress the envelope in your own cipher, and
+                never meet the courier.</p>
+            <div class="statusline">
+                <span><span class="dot"></span><b>CHANNEL SECURE</b></span>
+                <span>OPERATOR&nbsp; <span class="redact">REDACTED</span></span>
+                <span>GRID&nbsp; <b>47.2N&nbsp;08.5E</b></span>
+                <span>CIPHER&nbsp; <b>OTP-∆</b></span>
+            </div>
+        </header>
+
+        <section class="panel d1">
+            <div class="panel-head">
+                <h2><span>&#9633;</span> Compose a drop</h2>
+                <span class="ref">FORM&nbsp;DD-7 · MANIFEST</span>
+            </div>
+            <form method="post" action="/post">
+                <div class="field">
+                    <label class="lab" for="f-title">Designation</label>
+                    <input id="f-title" name="title" type="text" placeholder="short cover name for the drop" required>
+                </div>
+                <div class="field">
+                    <label class="lab" for="f-body">Message <small>limited markup allowed, sanitized</small></label>
+                    <textarea id="f-body" name="body" rows="4" placeholder="your message to the void..."></textarea>
+                </div>
+                <div class="field">
+                    <label class="lab" for="f-css">Envelope cipher <small>optional CSS</small></label>
+                    <textarea id="f-css" name="css" rows="4" placeholder="body{background:#111;color:#eee}"></textarea>
+                </div>
+                <button class="stamp" type="submit">&#9873; Leave the drop</button>
+            </form>
+        </section>
+
+        <section class="panel d2">
+            <div class="panel-head">
+                <h2><span>&#9636;</span> Your drops</h2>
+                <span class="ref">PICKUP LEDGER · EYES: OWNER</span>
+            </div>
+            <ul class="ledger">
+                
+                                <li class="empty">// no drops on record. compose one above.</li>
+                                
+            </ul>
+        </section>
+
+        <footer>
+            <span>Something off? Open a drop and <b>Flag for a courier</b>.</span>
+            <span>COURIER Uses · <b>CHROME 143.0.7499.192</b> · LINUX/AMD64</span>
+            <span>FILE&nbsp;#DD · <span class="redact">████-████</span></span>
+        </footer>
+    </div>
+</body>
+
+</html>

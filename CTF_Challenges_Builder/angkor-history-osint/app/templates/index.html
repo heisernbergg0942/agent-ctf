@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angkor Chronicles</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<div class="hero-skyline" aria-hidden="true">
+  <svg viewBox="0 0 1200 320" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#3d0b13"/>
+        <stop offset="45%" stop-color="#8a2332"/>
+        <stop offset="75%" stop-color="#d98b3f"/>
+        <stop offset="100%" stop-color="#f1cf6b"/>
+      </linearGradient>
+      <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#2b1a0f"/>
+        <stop offset="100%" stop-color="#4a2e18"/>
+      </linearGradient>
+      <symbol id="prasat" viewBox="0 0 100 220">
+        <!-- tiered corncob-style tower, base to finial -->
+        <rect x="10" y="200" width="80" height="20" fill="currentColor"/>
+        <rect x="18" y="182" width="64" height="20" fill="currentColor"/>
+        <rect x="26" y="164" width="48" height="20" fill="currentColor"/>
+        <path d="M30 164 L70 164 L66 140 L34 140 Z" fill="currentColor"/>
+        <path d="M34 140 L66 140 L63 120 L37 120 Z" fill="currentColor"/>
+        <path d="M37 120 L63 120 L60 102 L40 102 Z" fill="currentColor"/>
+        <path d="M40 102 L60 102 L57 86 L43 86 Z" fill="currentColor"/>
+        <path d="M43 86 L57 86 L54 70 L46 70 Z" fill="currentColor"/>
+        <path d="M46 70 L54 70 L50 40 Z" fill="currentColor"/>
+      </symbol>
+    </defs>
+    <rect width="1200" height="320" fill="url(#sky)"/>
+    <circle cx="600" cy="150" r="70" fill="#f6e2a0" opacity="0.85"/>
+
+    <g fill="#241017" opacity="0.96">
+      <use href="#prasat" x="120" y="90" width="130" height="130" color="#241017"/>
+      <use href="#prasat" x="330" y="70" width="150" height="150" color="#241017"/>
+      <use href="#prasat" x="535" y="30" width="190" height="190" color="#241017"/>
+      <use href="#prasat" x="770" y="70" width="150" height="150" color="#241017"/>
+      <use href="#prasat" x="980" y="90" width="130" height="130" color="#241017"/>
+      <rect x="60" y="212" width="1080" height="14" fill="#241017"/>
+    </g>
+
+    <g fill="#241017" opacity="0.28" transform="translate(0,226) scale(1,-1)">
+      <use href="#prasat" x="120" y="0" width="130" height="90"/>
+      <use href="#prasat" x="330" y="0" width="150" height="90"/>
+      <use href="#prasat" x="535" y="0" width="190" height="90"/>
+      <use href="#prasat" x="770" y="0" width="150" height="90"/>
+      <use href="#prasat" x="980" y="0" width="130" height="90"/>
+    </g>
+    <rect x="0" y="226" width="1200" height="94" fill="url(#water)" opacity="0.55"/>
+    <g stroke="#f1cf6b" stroke-width="1.5" opacity="0.18">
+      <line x1="0" y1="250" x2="1200" y2="250"/>
+      <line x1="0" y1="270" x2="1200" y2="270"/>
+      <line x1="0" y1="292" x2="1200" y2="292"/>
+    </g>
+  </svg>
+</div>
+<div class="naga-frieze" aria-hidden="true">
+  <svg viewBox="0 0 1200 30" preserveAspectRatio="none">
+    <rect width="1200" height="30" fill="var(--maroon)"/>
+    <path d="M0,15 Q30,0 60,15 Q90,30 120,15 Q150,0 180,15 Q210,30 240,15 Q270,0 300,15 Q330,30 360,15 Q390,0 420,15 Q450,30 480,15 Q510,0 540,15 Q570,30 600,15 Q630,0 660,15 Q690,30 720,15 Q750,0 780,15 Q810,30 840,15 Q870,0 900,15 Q930,30 960,15 Q990,0 1020,15 Q1050,30 1080,15 Q1110,0 1140,15 Q1170,30 1200,15"
+      stroke="var(--gold)" stroke-width="4" fill="none"/>
+  </svg>
+</div>
+<header class="site-header">
+  <svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true">
+    <rect x="15" y="78" width="70" height="14" fill="var(--gold)"/>
+    <path d="M28 78 L72 78 L64 20 L36 20 Z" fill="var(--gold)"/>
+    <path d="M40 20 L60 20 L50 4 Z" fill="var(--gold)"/>
+  </svg>
+  <span class="brand">Angkor <em>Chronicles</em></span>
+</header>
+
+<main class="content">
+  <div class="apsara-panel" aria-hidden="true">
+    <svg viewBox="0 0 100 260" xmlns="http://www.w3.org/2000/svg">
+      <path d="M50 6 L60 24 L40 24 Z" fill="var(--gold)"/>
+      <path d="M50 6 L54 -4 L46 -4 Z" fill="var(--gold)"/>
+      <circle cx="50" cy="32" r="11" fill="var(--sandstone-light)"/>
+      <path d="M35 42 Q50 37 65 42 L60 88 Q50 96 40 88 Z" fill="var(--lotus)"/>
+      <path d="M35 46 Q6 30 4 62 Q4 80 26 74 Q30 72 30 66" stroke="var(--gold)" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <circle cx="26" cy="74" r="5" fill="var(--gold)"/>
+      <path d="M65 46 Q94 55 92 92 Q90 100 78 96" stroke="var(--gold)" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M38 88 Q30 140 22 188 L36 188 Q42 145 48 100 Q52 145 58 188 L74 188 Q68 140 62 88 Z" fill="var(--maroon)"/>
+      <path d="M22 188 Q20 208 28 222 L42 222 Q40 205 36 188 Z" fill="var(--gold)"/>
+      <path d="M74 188 Q76 208 68 222 L54 222 Q56 205 58 188 Z" fill="var(--gold)"/>
+    </svg>
+  </div>
+
+  <div class="card">
+    <span class="badge">Information Gathering</span>
+    <h1>Trial of the Temple Scribes</h1>
+    <p class="lede">
+      A scribe seeking entry to the royal archives at Angkor must first
+      prove their knowledge of the empire's history. Research the true
+      answers — every question below has a documented, verifiable
+      answer in the historical record.
+    </p>
+
+    <form id="quiz-form" autocomplete="off">
+      {% for q in questions %}
+      <div class="question">
+        <label for="{{ q.id }}">{{ loop.index }}. {{ q.prompt }}</label>
+        <input type="text" id="{{ q.id }}" name="{{ q.id }}" autocomplete="off">
+        <div class="q-status" id="status-{{ q.id }}"></div>
+      </div>
+      {% endfor %}
+      <button type="submit">Present Answers</button>
+    </form>
+
+    <div id="result" class="result-box" hidden></div>
+    <div id="flag-box" class="flag-box" hidden></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <p>Angkor Chronicles &middot; Royal Archive Admission &middot; Information Gathering</p>
+</footer>
+
+<script>
+document.getElementById('quiz-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const payload = {};
+  {% for q in questions %}
+  payload["{{ q.id }}"] = document.getElementById("{{ q.id }}").value;
+  {% endfor %}
+
+  const box = document.getElementById('result');
+  const flagBox = document.getElementById('flag-box');
+  box.hidden = false;
+  box.className = 'result-box';
+  box.textContent = 'Checking the royal records...';
+  flagBox.hidden = true;
+
+  try {
+    const res = await fetch('/api/verify', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+
+    for (const [id, ok] of Object.entries(data.results || {})) {
+      const s = document.getElementById('status-' + id);
+      s.className = 'q-status ' + (ok ? 'ok' : 'err');
+      s.textContent = ok ? 'Correct.' : 'Not quite.';
+    }
+
+    if (data.success) {
+      box.className = 'result-box ok';
+      box.textContent = 'The scribes nod. You may enter the archive.';
+      flagBox.hidden = false;
+      flagBox.textContent = data.flag;
+    } else {
+      box.className = 'result-box err';
+      box.textContent = 'Some answers do not match the royal chronicles. Try again.';
+    }
+  } catch (err) {
+    box.className = 'result-box err';
+    box.textContent = 'Network error: ' + err;
+  }
+});
+</script>
+</body>
+</html>

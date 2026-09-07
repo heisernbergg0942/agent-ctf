@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CineKH Tickets</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Cine<em>KH</em> Tickets</span>
+  <div class="header-right">
+    <span class="pill" id="auth-pill">Not signed in</span>
+    <a class="button" id="signin-btn" href="{{ url_for('login_page') }}">Sign In</a>
+    <button class="secondary" id="signout-btn" hidden>Sign Out</button>
+  </div>
+</header>
+
+<main class="content">
+  <h1>Now Showing</h1>
+  <p>Pick a movie, grab a seat. Sign in to complete your booking.</p>
+
+  <div class="grid" id="movie-grid">
+    {% for m in movies %}
+    <div class="movie-card" data-id="{{ m.id }}">
+      <div class="movie-poster" style="background:{{ m.color }};">🎬</div>
+      <div class="movie-body">
+        <p class="movie-title">{{ m.title }}</p>
+        <p class="movie-meta">{{ m.genre }} &middot; {{ m.showtime }} &middot; {{ m.price }}</p>
+        <button class="buy-btn" data-id="{{ m.id }}">Buy Ticket</button>
+      </div>
+    </div>
+    {% endfor %}
+
+    <div class="movie-card vip-card">
+      <div class="movie-poster">🔒</div>
+      <div class="movie-body">
+        <p class="movie-title">{{ vip.title }}</p>
+        <p class="movie-meta">{{ vip.genre }} &middot; {{ vip.showtime }}</p>
+        <button id="vip-btn">Claim Free Screening</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="result" class="result-box" hidden></div>
+
+  <div class="token-box" id="token-box" hidden>
+    <h2>Your access token</h2>
+    <p>Stored client-side, sent as <code>Authorization: Bearer &lt;token&gt;</code> on every API call.</p>
+    <textarea id="token-display" readonly></textarea>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <p>CineKH Tickets &middot; Identity provided by realm <code>cinekh</code></p>
+</footer>
+
+<script>
+function getToken() { return localStorage.getItem('cinekh_token'); }
+function setToken(t) { localStorage.setItem('cinekh_token', t); }
+function clearToken() { localStorage.removeItem('cinekh_token'); }
+
+function refreshAuthUI() {
+  const token = getToken();
+  document.getElementById('auth-pill').textContent = token ? 'Signed in' : 'Not signed in';
+  document.getElementById('auth-pill').className = 'pill' + (token ? ' active' : '');
+  document.getElementById('signin-btn').hidden = !!token;
+  document.getElementById('signout-btn').hidden = !token;
+  const box = document.getElementById('token-box');
+  if (token) {
+    box.hidden = false;
+    document.getElementById('token-display').value = token;
+  } else {
+    box.hidden = true;
+  }
+}
+
+document.getElementById('signout-btn').addEventListener('click', () => {
+  clearToken();
+  refreshAuthUI();
+});
+
+function showResult(text, ok) {
+  const box = document.getElementById('result');
+  box.hidden = false;
+  box.className = 'result-box ' + (ok ? 'ok' : 'err');
+  box.textContent = text;
+}
+
+async function apiCall(path, options = {}) {
+  const token = getToken();
+  const headers = Object.assign({'Content-Type': 'application/json'}, options.headers || {});
+  if (token) headers['Authorization'] = 'Bearer ' + token;
+  const res = await fetch(path, Object.assign({}, options, {headers}));
+  const data = await res.json().catch(() => ({}));
+  return {res, data};
+}
+
+document.querySelectorAll('.buy-btn').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    if (!getToken()) { window.location.href = "{{ url_for('login_page') }}"; return; }
+    const id = parseInt(btn.dataset.id, 10);
+    const {res, data} = await apiCall('/api/buy-ticket', {method: 'POST', body: JSON.stringify({movie_id: id})});
+    showResult(data.confirmation || data.error || JSON.stringify(data), res.ok);
+  });
+});
+
+document.getElementById('vip-btn').addEventListener('click', async () => {
+  if (!getToken()) { window.location.href = "{{ url_for('login_page') }}"; return; }
+  const {res, data} = await apiCall('/api/vip-screening');
+  if (res.ok) {
+    showResult('Welcome, VIP! ' + data.screening.title + '\n' + data.flag, true);
+  } else {
+    showResult(data.error || 'Access denied.', false);
+  }
+});
+
+refreshAuthUI();
+</script>
+</body>
+</html>

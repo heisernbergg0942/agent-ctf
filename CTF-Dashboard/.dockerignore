@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.git/
+.venv/
+node_modules/
+.ctf-tracker.json
+.ctf-tracker.tmp
+.ctf-competitions.json
+.ctf-competitions.tmp
+Dockerfile
+docker-compose.yml
+README.md

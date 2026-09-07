@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOSJ</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/5.1.3/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/styles.css" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>Invitation</h1>
+    </header>
+    <div class="container">
+        <div id="message-container"></div>
+        <div class="card">
+            <div class="card-body">
+                <form id="buyer-invite-form">
+                    <div class="mb-3">
+                        <label for="invitation" class="form-label">Invitation Code</label>
+                        <input type="text" class="form-control" id="invitation" name="invitation" required>
+                    </div>
+                    <button type="submit" class="btn">Submit</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            function showMessage(type, message) {
+                $('#message-container').html(`
+                    <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+                        ${message}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                `);
+            }
+
+            $('#buyer-invite-form').submit(function(event) {
+                event.preventDefault();
+                let data = {
+                    invitation: $('#invitation').val()
+                };
+                $.ajax({
+                    type: 'POST',
+                    url: '/buyer/invite',
+                    contentType: 'application/json',
+                    data: JSON.stringify(data),
+                    success: function(response) {
+                        showMessage('success', 'Invitation submitted! '+response);
+                    },
+                    error: function(xhr, status, error) {
+                        showMessage('danger', 'Error occurred during invitation code submission! '+ xhr.responseText);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

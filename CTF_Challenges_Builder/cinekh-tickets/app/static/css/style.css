@@ -1,0 +1,166 @@
+:root {
+  --bg: #14141c;
+  --bg-alt: #1e1e2a;
+  --card: #24243350;
+  --red: #e63950;
+  --red-bright: #ff5468;
+  --gold: #f2c14e;
+  --ink: #f2f2f5;
+  --muted: #9a97a8;
+  --ok: #4f9d69;
+  --err: #e63950;
+  font-size: 16px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at 20% 0%, #2a1420 0%, var(--bg) 45%);
+  color: var(--ink);
+  font-family: "Trebuchet MS", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+}
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: linear-gradient(180deg, #1a0d12, #14141c);
+  border-bottom: 2px solid var(--red);
+}
+.brand {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--gold);
+}
+.brand em { color: var(--red-bright); font-style: normal; }
+
+.header-right { display: flex; align-items: center; gap: 0.8rem; }
+.pill {
+  font-size: 0.78rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--muted);
+  color: var(--muted);
+}
+.pill.active { border-color: var(--gold); color: var(--gold); }
+
+button, .button {
+  cursor: pointer;
+  font-size: 0.95rem;
+  padding: 0.55rem 1.2rem;
+  border-radius: 8px;
+  border: 1px solid var(--red);
+  background: linear-gradient(135deg, var(--red-bright), var(--red));
+  color: white;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-block;
+}
+button.secondary {
+  background: transparent;
+  border-color: var(--muted);
+  color: var(--muted);
+}
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.content { width: min(1000px, 94vw); margin: 2rem auto; }
+
+h1 { color: var(--gold); font-size: 1.6rem; }
+h2 { color: var(--ink); font-size: 1.15rem; }
+p { color: var(--muted); line-height: 1.5; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 1.2rem;
+  margin-top: 1rem;
+}
+
+.movie-card {
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-alt);
+  border: 1px solid #33334a;
+}
+.movie-poster {
+  height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: rgba(255,255,255,0.85);
+}
+.movie-body { padding: 0.9rem; }
+.movie-title { font-weight: 700; margin: 0 0 0.2rem; }
+.movie-meta { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.7rem; }
+
+.vip-card {
+  border: 1px dashed var(--gold);
+  background: linear-gradient(160deg, #2a220f, #1a1a24);
+}
+.vip-card .movie-poster { color: var(--gold); font-size: 1.8rem; }
+
+.result-box {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #33334a;
+  background: #1a1a24;
+  font-family: monospace;
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.result-box.ok { border-color: var(--ok); color: #bfe6c9; }
+.result-box.err { border-color: var(--err); color: #f6c2c9; }
+
+.modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 10;
+}
+.modal {
+  width: min(360px, 90vw);
+  background: var(--bg-alt);
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+.modal h2 { margin-top: 0; color: var(--gold); }
+.modal .realm-tag { font-size: 0.75rem; color: var(--muted); margin-bottom: 1rem; }
+label { display: block; font-size: 0.85rem; color: var(--muted); margin: 0.7rem 0 0.3rem; }
+input[type=text], input[type=password] {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border-radius: 6px;
+  border: 1px solid #3a3a52;
+  background: #14141c;
+  color: var(--ink);
+}
+.modal-actions { display: flex; justify-content: flex-end; gap: 0.6rem; margin-top: 1.2rem; }
+
+.token-box {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border-radius: 8px;
+  background: #1a1a24;
+  border: 1px solid #33334a;
+}
+.token-box textarea {
+  width: 100%;
+  height: 70px;
+  background: #0f0f16;
+  color: #9be29b;
+  border: 1px solid #33334a;
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 0.72rem;
+  padding: 0.5rem;
+}
+
+.site-footer { text-align: center; padding: 2rem; color: #5a5870; font-size: 0.8rem; }

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "deepseek-ctf",
+  "model": "deepseek/deepseek-v4-pro",
+  "small_model": "deepseek/deepseek-v4-flash",
+  "permission": {
+    "bash": "allow",
+    "write": "allow",
+    "edit": "allow",
+    "webfetch": "allow"
+  },
+  "compaction": {
+    "auto": true,
+    "prune": true,
+    "reserved": 8000
+  },
+  "mcp": {
+    "hexstrike-ai": {
+      "type": "local",
+      "command": ["python3", "/home/kali/AI/hexstrike-ai/hexstrike_mcp.py", "--server", "http://127.0.0.1:8888"],
+      "timeout": 300,
+      "enabled": true
+    },
+    "ghidra-mcp": {
+      "type": "local",
+      "command": ["python3", "/home/kali/AI/GhidraMCP/bridge_mcp_ghidra.py"],
+      "timeout": 300,
+      "enabled": true
+    },
+    "x64dbg": {
+      "type": "remote",
+      "url": "http://127.0.0.1:9094/",
+      "headers": {
+        "Authorization": "Bearer {env:X64DBG_MCP_TOKEN}"
+      },
+      "oauth": false,
+      "timeout": 30000,
+      "enabled": true
+    }
+  }
+}

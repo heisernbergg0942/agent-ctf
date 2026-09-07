@@ -1,0 +1,8 @@
+HTTP/1.1 302 Found
+Content-Type: text/html; charset=UTF-8
+Location: /login
+Server: FrankenPHP
+X-Powered-By: PHP/8.5.8
+Date: Sun, 16 Aug 2026 01:49:41 GMT
+Content-Length: 0
+

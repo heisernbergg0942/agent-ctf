@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Employee Login — KTORM SLA Café{% endblock %}
+{% block content %}
+<div class="card">
+  <span class="badge">Employee Console</span>
+  <h1>Employee Login</h1>
+  <p class="lede">Sign in with your staff credentials to start your shift.</p>
+
+  <form id="login-form" autocomplete="off">
+    <label for="username">Username</label>
+    <input type="text" id="username" name="username" value="barista" autocomplete="off">
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" autocomplete="off">
+    <p><button type="submit">Sign In</button></p>
+  </form>
+  <div id="result" class="result-box" hidden></div>
+</div>
+
+<script>
+  const APP_CONFIG = {
+    portal: "employee-console",
+    build: "{{ config.get('BUILD', 'v1') if config is defined else 'v1' }}",
+    user: "{{ username }}",
+    pwHash: "{{ pw_hash }}",
+    pwHashAlgo: "sha256"
+  };
+</script>
+<script>
+document.getElementById('login-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const username = document.getElementById('username').value;
+  const password = document.getElementById('password').value;
+  const box = document.getElementById('result');
+  box.hidden = false;
+  box.className = 'result-box';
+  box.textContent = 'Checking badge...';
+  try {
+    const res = await fetch('/api/login', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({username, password})
+    });
+    const data = await res.json();
+    if (data.success) {
+      box.className = 'result-box ok';
+      box.textContent = 'Welcome back, ' + username + '. Redirecting to the SLA code prompt...';
+      setTimeout(() => window.location.href = data.next, 700);
+    } else {
+      box.className = 'result-box err';
+      box.textContent = data.error || 'Login failed.';
+    }
+  } catch (err) {
+    box.className = 'result-box err';
+    box.textContent = 'Network error: ' + err;
+  }
+});
+</script>
+{% endblock %}

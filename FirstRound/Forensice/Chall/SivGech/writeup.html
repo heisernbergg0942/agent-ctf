@@ -1,0 +1,335 @@
+<html><head><meta charset="utf-8"><style>
+body { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; line-height:1.6; padding: 2.5em; max-width: 900px; color:#24292f; }
+h1 { color:#0a4daa; border-bottom: 3px solid #0a4daa; padding-bottom: 6px; font-size: 2em; }
+h2 { color:#0a4daa; border-bottom: 2px solid #d0d7de; padding-bottom: 4px; margin-top: 1.8em; font-size: 1.4em; }
+h3 { color:#0a4daa; margin-top: 1.4em; font-size: 1.15em; }
+code { background:#eef1f4; border-radius:4px; padding:2px 6px; font-size:0.9em; color:#cf222e; overflow-wrap:anywhere; word-break:break-all; }
+pre { background:#f6f8fa; border:1px solid #d0d7de; border-radius:6px; padding:12px; font-size:0.8em; white-space:pre-wrap; overflow-wrap:anywhere; word-break:break-all; }
+pre code { background:none; color:#24292f; padding:0; word-break:break-all; }
+table { border-collapse: collapse; width:100%; margin: 1em 0; }
+th { background:#0a4daa; color:white; text-align:left; padding:8px; border:1px solid #0a4daa; }
+td { padding:8px; border:1px solid #d0d7de; word-break:break-all; }
+tr:nth-child(even) td { background:#f6f8fa; }
+.meta { background:#f6f8fa; border:1px solid #d0d7de; border-radius:6px; padding:10px 16px; margin-bottom:1.5em; }
+.meta code { color:#0a4daa; background:#eef1f4; }
+</style></head><body>
+<div class="meta"><p><strong>Category:</strong> Forensics |
+<strong>Difficulty:</strong> Hard |
+<strong>CTF:</strong> CNCC 2026 |
+<strong>Date:</strong> 2026-06-16 |
+<strong>Author:</strong> sophavin</p></div>
+<h1>SivCech</h1>
+<h2>Summary</h2>
+<p><code>foren1.zip</code> (AES-256, password <code>3s9!&lt;QtB#5GKN3NPcM2026</code>) contains an AccessData AD1 logical
+evidence image with no public parser. Inside it is an AES-256 <code>salary_note.zip</code> whose password
+is <code>&lt;petname&gt;_&lt;WindowsPassword&gt;</code>, the pet name (<code>beng</code>) comes from Desktop photo filenames, and
+the Windows password is reconstructed from a Telegram screenshot describing the victim's
+password scheme, then verified by cracking the NTLM hash pulled from the SAM/SYSTEM hives.</p>
+<h2>Notes from solving this</h2>
+<p>First thing I did was just <code>file foren1.ad1</code> and got the world's most useless answer: <code>data</code>.
+No magic recognized by <code>file</code>, no hits on Google for "AD1 parser python" that actually worked
+out of the box (a couple of half-finished GitHub repos, nothing I trusted enough to point at a
+~930MB evidence file blind). So I gave up looking for a tool and just opened it in a hex editor
+instead. First 16 bytes spelled out <code>ADSEGMENTEDFILE</code>, that's the AccessData Logical Evidence
+File magic, at least that part was easy to recognize.</p>
+<p>From there it was pure "treat the file like a flat blob and grep for strings I recognize."
+<code>strings foren1.ad1 | grep -i sam</code> got a hit, and looking at the bytes immediately around that
+hit (not before, AD1 stores the filename, then metadata, then the payload) showed a repeating
+shape: 4-byte length, name, 8 bytes I assumed was some kind of entry ID, a 4-byte count, 4 zero
+bytes, then a table of 8-byte values, then <code>0x78 0x9c</code>, the zlib header. Once I had that for one
+entry (<code>SAM</code>, 1 chunk) I cross-checked it against <code>SYSTEM</code>, which has way more data and turned
+out to have 184 chunks, and the same offset math held up. That gave me enough confidence to
+write a generic extractor instead of hand-decoding every file I needed one at a time.</p>
+<p>Not gonna lie, I wasted a solid chunk of time on <code>haha.jpg</code> before realizing it was a troll,
+it's a meme image with a fake flag baked into it. Also tried decoding a "New Text Document.txt"
+entry that turned out to just be an empty placeholder record with no payload at all, not every
+filename match in the blob is an actual file with data behind it.</p>
+<p>The real puzzle wasn't the container, it was the password. <code>secretsdump</code> against the extracted
+SAM/SYSTEM gave one NTLM hash for user <code>Sivgech</code>, and rockyou + every rule list I had lying
+around (best64, OneRuleToRuleThemAll, you name it) just bounced off it overnight. That's usually
+a sign the password isn't a "leaked password," it's something the person made up themselves
+following some pattern, so the actual lead wasn't more wordlists, it was finding wherever in
+the evidence that pattern got explained. Eventually pulled <code>IMG_1311.PNG</code> out of the AD1
+(EXIF description field literally just says "Screenshot," not helpful) and it turned out to be
+a Telegram conversation where someone from IT spells out the scheme directly: name + year, then
+run it through a specific hashcat rule file (<code>T0XlCv2.rule</code>). Once I had that sentence the crack
+took under a second, <code>Sivgech</code> + <code>2025</code> through that rule landed on <code>S!@#ivgech2025</code>.</p>
+<p>The pet name for the zip password (<code>beng</code>) was the easy part, it's just the filename of two
+photos sitting right there on the Desktop (<code>beng.jpg</code>, <code>beng.HEIC</code>), and <code>pass_note.txt</code> had
+already told me the password format was <code>&lt;petname&gt;_&lt;WindowsPassword&gt;</code> in lowercase. Put it
+together, <code>7z x</code> the inner zip, and the flag's sitting in <code>salary_note.txt</code>.</p>
+<h2>Full walkthrough, every tool, in order</h2>
+<p>This is the actual sequence I ran, start to finish, in case anyone wants to reproduce it
+exactly instead of just reading the condensed solve script.</p>
+<h3>0. Open the challenge zip</h3>
+<p>The challenge gives one file: <code>foren1.zip</code>. Vanilla <code>unzip</code> refuses it:</p>
+<div class="codehilite"><pre><span></span><code>$<span class="w"> </span>unzip<span class="w"> </span>foren1.zip
+Archive:<span class="w">  </span>foren1.zip
+<span class="w">   </span>skipping:<span class="w"> </span>foren1.ad1<span class="w">             </span>unsupported<span class="w"> </span>compression<span class="w"> </span>method<span class="w"> </span><span class="m">99</span>
+</code></pre></div>
+
+<p>Compression method 99 means AES, the zip needs a password, which wasn't given outright. It
+turned out the password was hidden in the challenge description text on the CTF platform itself
+(<code>3s9!&lt;QtB#5GKN3NPcM2026</code>), easy to miss if you don't read the whole prompt. <code>unzip</code> can't do
+AES, but <code>7z</code> can:</p>
+<div class="codehilite"><pre><span></span><code>$<span class="w"> </span>7z<span class="w"> </span>x<span class="w"> </span>foren1.zip<span class="w"> </span>-p<span class="s1">&#39;3s9!&lt;QtB#5GKN3NPcM2026&#39;</span>
+$<span class="w"> </span>ls
+foren1.ad1
+</code></pre></div>
+
+<p>Out comes <code>foren1.ad1</code>, ~930 MB.</p>
+<h3>1. Identify the container format</h3>
+<div class="codehilite"><pre><span></span><code>$<span class="w"> </span>file<span class="w"> </span>foren1.ad1
+foren1.ad1:<span class="w"> </span>data
+</code></pre></div>
+
+<p>Useless, so straight to a hex dump of the head of the file:</p>
+<div class="codehilite"><pre><span></span><code>$<span class="w"> </span>xxd<span class="w"> </span>foren1.ad1<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-3
+<span class="m">00000000</span>:<span class="w"> </span><span class="m">4144</span><span class="w"> </span><span class="m">5345</span><span class="w"> </span>474d<span class="w"> </span>454e<span class="w"> </span><span class="m">5446</span><span class="w"> </span><span class="m">4946</span><span class="w"> </span>4c45<span class="w"> </span><span class="m">0000</span><span class="w">  </span>ADSEGMENTEDFILE.
+</code></pre></div>
+
+<p><code>ADSEGMENTEDFILE</code> is the magic for an AccessData AD1 logical evidence file (used by FTK
+Imager). There's no mature open-source Python parser for the AD1 entry table that I trusted, so
+the plan became: treat it as a flat binary blob and locate files by string search instead of
+parsing a directory structure properly.</p>
+<h3>2. Find a known filename and reverse-engineer the entry layout</h3>
+<div class="codehilite"><pre><span></span><code>$<span class="w"> </span>strings<span class="w"> </span>-a<span class="w"> </span>foren1.ad1<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-ni<span class="w"> </span><span class="s1">&#39;sam$\|system$\|ntuser\|desktop\|\.txt$\|\.jpg$\|\.png$\|\.zip$&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-40
+</code></pre></div>
+
+<p>This dumps every plausible filename string in the blob, registry hive names, desktop file
+names, image names. <code>SAM</code> and <code>SYSTEM</code> jumped out first since they're standard Windows registry
+hive filenames I already knew to look for.</p>
+<div class="codehilite"><pre><span></span><code>$<span class="w"> </span>python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;</span>
+<span class="s2">data = open(&#39;foren1.ad1&#39;,&#39;rb&#39;).read()</span>
+<span class="s2">idx = data.find(b&#39;SAM&#39;)</span>
+<span class="s2">print(hex(idx))</span>
+<span class="s2">print(data[idx:idx+200].hex())</span>
+<span class="s2">&quot;</span>
+</code></pre></div>
+
+<p>First gotcha here: a plain <code>data.find(b'SAM')</code> is not reliable on its own, <code>SAM</code> is only 3
+bytes, and in ~930MB of mixed compressed/binary data that exact byte sequence shows up dozens
+of times completely by accident (inside unrelated compressed streams, nowhere near an actual
+file entry). The fix is to also check the 4 bytes <em>immediately before</em> the filename match,
+that's the <code>name_len</code> field, so for a 3-character name it has to equal <code>3</code>. Filtering matches
+down to ones where <code>name_len</code> actually agrees with the filename length collapsed the dozens of
+random hits down to exactly one real entry.</p>
+<p>Hex-dumping the 200 bytes right after that filtered, real match showed a clean repeating shape:</p>
+<div class="codehilite"><pre><span></span><code><span class="p">[</span><span class="mi">4</span><span class="o">-</span><span class="n">byte</span><span class="w"> </span><span class="n">name_len</span><span class="p">][</span><span class="n">name</span><span class="p">][</span><span class="mi">8</span><span class="o">-</span><span class="n">byte</span><span class="w"> </span><span class="n">entry</span><span class="w"> </span><span class="kt">id</span><span class="p">][</span><span class="mi">4</span><span class="o">-</span><span class="n">byte</span><span class="w"> </span><span class="n">num_chunks</span><span class="p">][</span><span class="mi">4</span><span class="w"> </span><span class="n">zero</span><span class="w"> </span><span class="n">bytes</span><span class="p">][</span><span class="w"> </span><span class="p">(</span><span class="n">num_chunks</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="mi">8</span><span class="o">-</span><span class="n">byte</span><span class="w"> </span><span class="n">offsets</span><span class="w"> </span><span class="p">][</span><span class="n">zlib</span><span class="w"> </span><span class="n">stream</span><span class="o">:</span><span class="w"> </span><span class="mi">78</span><span class="w"> </span><span class="mi">9</span><span class="n">c</span><span class="w"> </span><span class="p">...]</span>
+</code></pre></div>
+
+<p><code>SAM</code> had <code>num_chunks = 1</code>. To make sure this wasn't a coincidence I checked <code>SYSTEM</code> next
+(much bigger hive, and a longer filename so substring collisions are far less likely) and it
+came back with <code>num_chunks = 184</code> and the exact same header shape, that gave enough confidence
+to write one generic extractor function instead of hand-decoding every file.</p>
+<h3>3. Build the generic AD1 extractor and pull every lead</h3>
+<p>With the layout confirmed, the extractor is the <code>extract_ad1_file()</code> function in the solve
+script below. I ran it interactively in a Python shell against every filename of interest as I
+found it via <code>strings</code>:</p>
+<div class="codehilite"><pre><span></span><code>$<span class="w"> </span>python3
+&gt;&gt;&gt;<span class="w"> </span>import<span class="w"> </span>zlib
+&gt;&gt;&gt;<span class="w"> </span><span class="nv">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>open<span class="o">(</span><span class="s1">&#39;foren1.ad1&#39;</span>,<span class="s1">&#39;rb&#39;</span><span class="o">)</span>.read<span class="o">()</span>
+&gt;&gt;&gt;<span class="w"> </span>def<span class="w"> </span>find_entry<span class="o">(</span>data,<span class="w"> </span>filename<span class="o">)</span>:
+...<span class="w">     </span><span class="nv">idx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span>
+...<span class="w">     </span><span class="k">while</span><span class="w"> </span>True:
+...<span class="w">         </span><span class="nv">idx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>data.find<span class="o">(</span>filename,<span class="w"> </span>idx<span class="o">)</span>
+...<span class="w">         </span><span class="k">if</span><span class="w"> </span><span class="nv">idx</span><span class="w"> </span><span class="o">==</span><span class="w"> </span>-1:
+...<span class="w">             </span>raise<span class="w"> </span>ValueError<span class="o">(</span><span class="s2">&quot;not found&quot;</span><span class="o">)</span>
+...<span class="w">         </span><span class="nv">name_len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>int.from_bytes<span class="o">(</span>data<span class="o">[</span>idx-4:idx<span class="o">]</span>,<span class="w"> </span><span class="s1">&#39;little&#39;</span><span class="o">)</span>
+...<span class="w">         </span><span class="k">if</span><span class="w"> </span><span class="nv">name_len</span><span class="w"> </span><span class="o">==</span><span class="w"> </span>len<span class="o">(</span>filename<span class="o">)</span>:<span class="w">   </span><span class="c1"># rules out random substring hits</span>
+...<span class="w">             </span><span class="k">return</span><span class="w"> </span>idx
+...<span class="w">         </span><span class="nv">idx</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="m">1</span>
+...
+&gt;&gt;&gt;<span class="w"> </span>def<span class="w"> </span>extract_ad1_file<span class="o">(</span>data,<span class="w"> </span>filename<span class="o">)</span>:
+...<span class="w">     </span><span class="nv">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>find_entry<span class="o">(</span>data,<span class="w"> </span>filename<span class="o">)</span><span class="w"> </span>+<span class="w"> </span>len<span class="o">(</span>filename<span class="o">)</span>
+...<span class="w">     </span><span class="nv">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>int.from_bytes<span class="o">(</span>data<span class="o">[</span>p+8:p+12<span class="o">]</span>,<span class="w"> </span><span class="s1">&#39;little&#39;</span><span class="o">)</span>
+...<span class="w">     </span><span class="nv">pos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>p<span class="w"> </span>+<span class="w"> </span><span class="m">8</span><span class="w"> </span>+<span class="w"> </span><span class="m">4</span><span class="w"> </span>+<span class="w"> </span><span class="m">4</span><span class="w"> </span>+<span class="w"> </span><span class="o">(</span>n+1<span class="o">)</span>*8
+...<span class="w">     </span><span class="nv">out</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>b<span class="s1">&#39;&#39;</span>
+...<span class="w">     </span><span class="k">for</span><span class="w"> </span>_<span class="w"> </span><span class="k">in</span><span class="w"> </span>range<span class="o">(</span>max<span class="o">(</span>n,1<span class="o">))</span>:
+...<span class="w">         </span><span class="nv">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>zlib.decompressobj<span class="o">()</span>
+...<span class="w">         </span><span class="nv">chunk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>data<span class="o">[</span>pos:pos+2_000_000<span class="o">]</span>
+...<span class="w">         </span><span class="nv">out</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span>d.decompress<span class="o">(</span>chunk<span class="o">)</span>
+...<span class="w">         </span><span class="nv">pos</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span>len<span class="o">(</span>chunk<span class="o">)</span><span class="w"> </span>-<span class="w"> </span>len<span class="o">(</span>d.unused_data<span class="o">)</span>
+...<span class="w">     </span><span class="k">return</span><span class="w"> </span>out
+...
+&gt;&gt;&gt;<span class="w"> </span>open<span class="o">(</span><span class="s1">&#39;pass_note.txt&#39;</span>,<span class="s1">&#39;wb&#39;</span><span class="o">)</span>.write<span class="o">(</span>extract_ad1_file<span class="o">(</span>data,<span class="w"> </span>b<span class="s1">&#39;pass_note.txt&#39;</span><span class="o">))</span>
+&gt;&gt;&gt;<span class="w"> </span>open<span class="o">(</span><span class="s1">&#39;salary_note.zip&#39;</span>,<span class="s1">&#39;wb&#39;</span><span class="o">)</span>.write<span class="o">(</span>extract_ad1_file<span class="o">(</span>data,<span class="w"> </span>b<span class="s1">&#39;salary_note.zip&#39;</span><span class="o">))</span>
+&gt;&gt;&gt;<span class="w"> </span>open<span class="o">(</span><span class="s1">&#39;SAM&#39;</span>,<span class="s1">&#39;wb&#39;</span><span class="o">)</span>.write<span class="o">(</span>extract_ad1_file<span class="o">(</span>data,<span class="w"> </span>b<span class="s1">&#39;SAM&#39;</span><span class="o">))</span>
+&gt;&gt;&gt;<span class="w"> </span>open<span class="o">(</span><span class="s1">&#39;SYSTEM&#39;</span>,<span class="s1">&#39;wb&#39;</span><span class="o">)</span>.write<span class="o">(</span>extract_ad1_file<span class="o">(</span>data,<span class="w"> </span>b<span class="s1">&#39;SYSTEM&#39;</span><span class="o">))</span>
+&gt;&gt;&gt;<span class="w"> </span>open<span class="o">(</span><span class="s1">&#39;IMG_1311.PNG&#39;</span>,<span class="s1">&#39;wb&#39;</span><span class="o">)</span>.write<span class="o">(</span>extract_ad1_file<span class="o">(</span>data,<span class="w"> </span>b<span class="s1">&#39;IMG_1311.PNG&#39;</span><span class="o">))</span>
+</code></pre></div>
+
+<p>Honest caveat: the loop above is the simplified version of what I ran at the time, good enough
+to explain the technique. The real per-chunk bookkeeping needed a bit more care around where
+each chunk's compressed bytes actually start/end (the offset table entries aren't plain
+absolute file offsets to the zlib magic, there's a fixed header skip to account for), so if
+you're reproducing this from scratch, validate each extracted hive against <code>file SAM</code> /
+<code>file SYSTEM</code> (expect <code>MS Windows registry file, NT/2000 or above</code>) before trusting it and
+handing it to <code>secretsdump</code>.</p>
+<div class="codehilite"><pre><span></span><code>$<span class="w"> </span>cat<span class="w"> </span>pass_note.txt
+Password<span class="w"> </span>Policy<span class="w"> </span>Reminder<span class="w"> </span><span class="k">for</span><span class="w"> </span>sensitive<span class="w"> </span>file
+
+&lt;petname&gt;_&lt;WindowsPassword&gt;
+
+pet<span class="w"> </span>name<span class="w"> </span>is<span class="w"> </span>my<span class="w"> </span>belove<span class="w"> </span>pet<span class="w"> </span>all<span class="w"> </span>lowercase.
+</code></pre></div>
+
+<p>That tells me exactly what shape the final zip password needs to be. Browsing the rest of the
+<code>strings</code> hits for Desktop filenames turned up <code>beng.jpg</code>, <code>beng.HEIC</code>, and <code>haha.jpg</code>, so the
+pet name candidate is <code>beng</code> (confirmed once I extracted and viewed the actual photo, it's a
+dog). <code>haha.jpg</code> decoded fine too, but it's a meme image with a fake flag photoshopped onto
+it, a deliberate troll, not a real lead, so I dropped it.</p>
+<h3>4. Dump the local Windows password hash from the registry hives</h3>
+<div class="codehilite"><pre><span></span><code>$<span class="w"> </span>impacket-secretsdump<span class="w"> </span>-sam<span class="w"> </span>SAM<span class="w"> </span>-system<span class="w"> </span>SYSTEM<span class="w"> </span>LOCAL
+<span class="o">[</span>*<span class="o">]</span><span class="w"> </span>Target<span class="w"> </span>system<span class="w"> </span>bootKey:<span class="w"> </span>0x...
+<span class="o">[</span>*<span class="o">]</span><span class="w"> </span>Dumping<span class="w"> </span><span class="nb">local</span><span class="w"> </span>SAM<span class="w"> </span>hashes<span class="w"> </span><span class="o">(</span>uid:rid:lmhash:nthash<span class="o">)</span>
+Administrator:500:aad3b435b51404eeaad3b435b51404ee:31d6cfe0d16ae931b73c59d7e0c089c0:::
+Guest:501:aad3b435b51404eeaad3b435b51404ee:31d6cfe0d16ae931b73c59d7e0c089c0:::
+Sivgech:1001:aad3b435b51404eeaad3b435b51404ee:d5a606ba32f13f63104d1fd34f845fcc:::
+</code></pre></div>
+
+<p>Only <code>Sivgech</code> has a real (non-empty) NTLM hash. Save it for hashcat:</p>
+<div class="codehilite"><pre><span></span><code>$<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>d5a606ba32f13f63104d1fd34f845fcc<span class="w"> </span>&gt;<span class="w"> </span>hash.txt
+</code></pre></div>
+
+<h3>5. The wordlist attack that didn't work</h3>
+<p>The obvious first move is just throwing rockyou at it:</p>
+<div class="codehilite"><pre><span></span><code>$<span class="w"> </span>hashcat<span class="w"> </span>-m<span class="w"> </span><span class="m">1000</span><span class="w"> </span>hash.txt<span class="w"> </span>rockyou.txt<span class="w"> </span>--force<span class="w"> </span>-O
+$<span class="w"> </span>hashcat<span class="w"> </span>-m<span class="w"> </span><span class="m">1000</span><span class="w"> </span>hash.txt<span class="w"> </span>rockyou.txt<span class="w"> </span>-r<span class="w"> </span>/usr/share/hashcat/rules/best64.rule<span class="w"> </span>--force<span class="w"> </span>-O
+</code></pre></div>
+
+<p>Both ran to completion overnight with no result. That's the signal that this isn't a leaked
+password sitting in a wordlist, it's something the account owner constructed themselves, and
+the "recipe" for constructing it must be somewhere else in the evidence.</p>
+<h3>6. Find the recipe (the screenshot)</h3>
+<p><code>IMG_1311.PNG</code>, extracted in step 3, turned out to be a screenshot of a Telegram conversation.
+Checked its EXIF first in case there was useful metadata:</p>
+<div class="codehilite"><pre><span></span><code>$<span class="w"> </span>exiftool<span class="w"> </span>IMG_1311.PNG
+Description<span class="w">                    </span>:<span class="w"> </span>Screenshot
+</code></pre></div>
+
+<p>Not helpful, but just opening the image directly showed an IT support chat where someone
+explains the company's password policy in plain text: <em>"Your name + Year (example: Dara2020),
+then I combine it with T0XlCv2.rule for the final password."</em> <code>T0XlCv2.rule</code> is a real hashcat
+rule file shipped under <code>/usr/share/hashcat/rules/</code>, confirmed it exists locally:</p>
+<div class="codehilite"><pre><span></span><code>$<span class="w"> </span>ls<span class="w"> </span>/usr/share/hashcat/rules/<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>toxlc
+T0XlCv2.rule
+</code></pre></div>
+
+<h3>7. Targeted crack using the recipe</h3>
+<p>Instead of a generic wordlist, build a tiny one from just the candidate names (the account
+name <code>Sivgech</code> and the pet name <code>beng</code>, in a few casings) times plausible years:</p>
+<div class="codehilite"><pre><span></span><code>$<span class="w"> </span>python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;</span>
+<span class="s2">names = [&#39;Sivgech&#39;,&#39;sivgech&#39;,&#39;SIVGECH&#39;,&#39;Beng&#39;,&#39;beng&#39;,&#39;BENG&#39;]</span>
+<span class="s2">years = [str(y) for y in range(2018, 2027)]</span>
+<span class="s2">print(&#39;\n&#39;.join(n+y for n in names for y in years))</span>
+<span class="s2">&quot;</span><span class="w"> </span>&gt;<span class="w"> </span>namebase.txt
+
+$<span class="w"> </span>hashcat<span class="w"> </span>-m<span class="w"> </span><span class="m">1000</span><span class="w"> </span>hash.txt<span class="w"> </span>namebase.txt<span class="w"> </span>-r<span class="w"> </span>/usr/share/hashcat/rules/T0XlCv2.rule<span class="w"> </span>--force<span class="w"> </span>-O<span class="w"> </span>-o<span class="w"> </span>cracked.txt
+$<span class="w"> </span>cat<span class="w"> </span>cracked.txt
+d5a606ba32f13f63104d1fd34f845fcc:S!@#ivgech2025
+</code></pre></div>
+
+<p>Windows password recovered: <code>S!@#ivgech2025</code>. Cracked in well under a second once the
+candidate space was small, the entire overnight rockyou run was wasted effort by comparison.</p>
+<h3>8. Assemble the final password and open the locked zip</h3>
+<div class="codehilite"><pre><span></span><code>$<span class="w"> </span>7z<span class="w"> </span>x<span class="w"> </span>salary_note.zip<span class="w"> </span>-p<span class="s1">&#39;beng_S!@#ivgech2025&#39;</span><span class="w"> </span>-oout/
+$<span class="w"> </span>cat<span class="w"> </span>out/salary_note.txt
+MPTC<span class="o">{</span>p455w0rd_nh0m_d4k_j3ng_s3cur3_kl4ng_0rt_b0ng_b0ng<span class="o">}</span>
+</code></pre></div>
+
+<p>Flag.</p>
+<h2>Solution (condensed)</h2>
+<h3>Step 1: Parse the AD1 container and pull out the leads</h3>
+<p><code>file</code> only reports "data", but the blob starts with the literal magic <code>ADSEGMENTEDFILE</code>. Each
+embedded file can be located by finding its filename string in the raw bytes; right after the
+name comes <code>entry_id:8 | num_chunks:4 | zero:4 | (num_chunks+1) chunk_offsets:8 each</code>, followed
+immediately by an inline zlib stream (chained <code>decompressobj()</code> across chunks).</p>
+<p>Pulling <code>pass_note.txt</code> gives the zip-password format (<code>&lt;petname&gt;_&lt;WindowsPassword&gt;</code>, lowercase
+pet name); <code>beng.jpg</code>/<code>beng.HEIC</code> on the Desktop give the pet name <code>beng</code>. Pulling <code>SAM</code>/<code>SYSTEM</code>
+and running <code>secretsdump</code> gives one local account hash: <code>Sivgech:1001:...:d5a606ba32f13f63104d1fd34f845fcc:::</code>.
+Rockyou + rules failed to crack it, the password isn't a leaked one, it's <em>derived</em>. Pulling
+<code>IMG_1311.PNG</code> (a Desktop screenshot) reveals a Telegram chat where IT explains the scheme:
+<em>"Your name + Year (e.g. Dara2020), then I combine it with T0XlCv2.rule for the final password."</em></p>
+<h3>Step 2: Targeted crack and final decrypt</h3>
+<p>That recipe shrinks the keyspace from "all of rockyou" to <code>{Sivgech, beng} x {2018..2026}</code> run
+through <code>T0XlCv2.rule</code>, a few hundred thousand candidates, cracked instantly.</p>
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">zlib</span><span class="o">,</span><span class="w"> </span><span class="nn">subprocess</span><span class="o">,</span><span class="w"> </span><span class="nn">itertools</span><span class="o">,</span><span class="w"> </span><span class="nn">pathlib</span>
+
+<span class="n">AD1</span> <span class="o">=</span> <span class="s2">&quot;extracted/foren1.ad1&quot;</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">find_entry</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">filename</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Find the real AD1 entry for `filename`, skipping random substring collisions</span>
+<span class="sd">    (a bare filename like &#39;SAM&#39; shows up by accident dozens of times in ~930MB of</span>
+<span class="sd">    binary data, the 4-byte name_len field right before it disambiguates).&quot;&quot;&quot;</span>
+    <span class="n">idx</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">idx</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">idx</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">filename</span><span class="si">!r}</span><span class="s2"> not found&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">int</span><span class="o">.</span><span class="n">from_bytes</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">idx</span> <span class="o">-</span> <span class="mi">4</span><span class="p">:</span><span class="n">idx</span><span class="p">],</span> <span class="s2">&quot;little&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">filename</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">idx</span>
+        <span class="n">idx</span> <span class="o">+=</span> <span class="mi">1</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">extract_ad1_file</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">filename</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Locate `filename` inside the AD1 blob and decompress its inline zlib chunks.&quot;&quot;&quot;</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">find_entry</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">filename</span><span class="p">)</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
+    <span class="n">num_chunks</span> <span class="o">=</span> <span class="nb">int</span><span class="o">.</span><span class="n">from_bytes</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">p</span> <span class="o">+</span> <span class="mi">8</span><span class="p">:</span><span class="n">p</span> <span class="o">+</span> <span class="mi">12</span><span class="p">],</span> <span class="s2">&quot;little&quot;</span><span class="p">)</span>
+    <span class="n">pos</span> <span class="o">=</span> <span class="n">p</span> <span class="o">+</span> <span class="mi">8</span> <span class="o">+</span> <span class="mi">4</span> <span class="o">+</span> <span class="mi">4</span> <span class="o">+</span> <span class="p">(</span><span class="n">num_chunks</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="mi">8</span>  <span class="c1"># entry_id + num_chunks + zero + offset table</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="sa">b</span><span class="s2">&quot;&quot;</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">num_chunks</span><span class="p">,</span> <span class="mi">1</span><span class="p">)):</span>
+        <span class="n">d</span> <span class="o">=</span> <span class="n">zlib</span><span class="o">.</span><span class="n">decompressobj</span><span class="p">()</span>
+        <span class="n">chunk</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">pos</span><span class="p">:</span><span class="n">pos</span> <span class="o">+</span> <span class="mi">2_000_000</span><span class="p">]</span>
+        <span class="n">out</span> <span class="o">+=</span> <span class="n">d</span><span class="o">.</span><span class="n">decompress</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>
+        <span class="n">pos</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">unused_data</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span>
+
+<span class="n">ad1</span> <span class="o">=</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="n">AD1</span><span class="p">)</span><span class="o">.</span><span class="n">read_bytes</span><span class="p">()</span>
+
+<span class="n">salary_zip</span> <span class="o">=</span> <span class="n">extract_ad1_file</span><span class="p">(</span><span class="n">ad1</span><span class="p">,</span> <span class="sa">b</span><span class="s2">&quot;salary_note.zip&quot;</span><span class="p">)</span>
+<span class="n">sam_hive</span> <span class="o">=</span> <span class="n">extract_ad1_file</span><span class="p">(</span><span class="n">ad1</span><span class="p">,</span> <span class="sa">b</span><span class="s2">&quot;SAM&quot;</span><span class="p">)</span>
+<span class="n">system_hive</span> <span class="o">=</span> <span class="n">extract_ad1_file</span><span class="p">(</span><span class="n">ad1</span><span class="p">,</span> <span class="sa">b</span><span class="s2">&quot;SYSTEM&quot;</span><span class="p">)</span>
+<span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;salary_note.zip&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">write_bytes</span><span class="p">(</span><span class="n">salary_zip</span><span class="p">)</span>
+<span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;SAM&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">write_bytes</span><span class="p">(</span><span class="n">sam_hive</span><span class="p">)</span>
+<span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;SYSTEM&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">write_bytes</span><span class="p">(</span><span class="n">system_hive</span><span class="p">)</span>
+
+<span class="c1"># Pet name &quot;beng&quot; confirmed from beng.jpg / beng.HEIC on the Desktop.</span>
+<span class="c1"># NTLM hash pulled via: impacket-secretsdump -sam SAM -system SYSTEM LOCAL</span>
+<span class="n">ntlm_hash</span> <span class="o">=</span> <span class="s2">&quot;d5a606ba32f13f63104d1fd34f845fcc&quot;</span>
+<span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;hash.txt&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">ntlm_hash</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># Telegram screenshot (IMG_1311.PNG) recipe: Name + Year, then T0XlCv2.rule.</span>
+<span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Sivgech&quot;</span><span class="p">,</span> <span class="s2">&quot;sivgech&quot;</span><span class="p">,</span> <span class="s2">&quot;SIVGECH&quot;</span><span class="p">,</span> <span class="s2">&quot;Beng&quot;</span><span class="p">,</span> <span class="s2">&quot;beng&quot;</span><span class="p">,</span> <span class="s2">&quot;BENG&quot;</span><span class="p">]</span>
+<span class="n">years</span> <span class="o">=</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">y</span><span class="p">)</span> <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2018</span><span class="p">,</span> <span class="mi">2027</span><span class="p">)]</span>
+<span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;namebase.txt&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span>
+    <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="n">y</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">itertools</span><span class="o">.</span><span class="n">product</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">years</span><span class="p">))</span>
+<span class="p">)</span>
+
+<span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
+    <span class="p">[</span><span class="s2">&quot;hashcat&quot;</span><span class="p">,</span> <span class="s2">&quot;-m&quot;</span><span class="p">,</span> <span class="s2">&quot;1000&quot;</span><span class="p">,</span> <span class="s2">&quot;hash.txt&quot;</span><span class="p">,</span> <span class="s2">&quot;namebase.txt&quot;</span><span class="p">,</span>
+     <span class="s2">&quot;-r&quot;</span><span class="p">,</span> <span class="s2">&quot;/usr/share/hashcat/rules/T0XlCv2.rule&quot;</span><span class="p">,</span> <span class="s2">&quot;--force&quot;</span><span class="p">,</span> <span class="s2">&quot;-O&quot;</span><span class="p">,</span> <span class="s2">&quot;-o&quot;</span><span class="p">,</span> <span class="s2">&quot;cracked.txt&quot;</span><span class="p">],</span>
+    <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">windows_password</span> <span class="o">=</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;cracked.txt&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;:&quot;</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Windows password:&quot;</span><span class="p">,</span> <span class="n">windows_password</span><span class="p">)</span>  <span class="c1"># S!@#ivgech2025</span>
+
+<span class="n">zip_password</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;beng_</span><span class="si">{</span><span class="n">windows_password</span><span class="si">}</span><span class="s2">&quot;</span>
+<span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="s2">&quot;7z&quot;</span><span class="p">,</span> <span class="s2">&quot;x&quot;</span><span class="p">,</span> <span class="s2">&quot;salary_note.zip&quot;</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;-p</span><span class="si">{</span><span class="n">zip_password</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;-oout/&quot;</span><span class="p">,</span> <span class="s2">&quot;-y&quot;</span><span class="p">],</span> <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;out/salary_note.txt&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>Windows password: S!@#ivgech2025
+MPTC{p455w0rd_nh0m_d4k_j3ng_s3cur3_kl4ng_0rt_b0ng_b0ng}
+</code></pre></div>
+
+<h2>Flag</h2>
+<div class="codehilite"><pre><span></span><code>MPTC{p455w0rd_nh0m_d4k_j3ng_s3cur3_kl4ng_0rt_b0ng_b0ng}
+</code></pre></div>
+
+<h2>Time spent</h2>
+<p>About 2 hours, most of it on reverse-engineering the AD1 layout and the dead-end rockyou run
+overnight before pivoting to the Telegram screenshot.</p>
+<ul>
+<li>sophavin</li>
+</ul>
+</body></html>

@@ -1,0 +1,11 @@
+services:
+  ktorm-sla-cafe:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - FLAG=${FLAG}
+      - RP_ID=${RP_ID:-localhost}
+      - ORIGIN=${ORIGIN:-http://localhost:5000}
+      - APP_SECRET_KEY=${APP_SECRET_KEY}
+    restart: unless-stopped

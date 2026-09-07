@@ -1,0 +1,62 @@
+Manifest-Version: 1.0
+
+Name: AndroidManifest.xml
+SHA-256-Digest: 1LYVYv8J93TVB4G6u99nzoqMxaHRCRjY7SBYSOI7hFU=
+
+Name: assets/decoy_config.dat
+SHA-256-Digest: mtyo6jF/dLiENm3qrvWT+0AlaanIAae+qhlaGbTqL/s=
+
+Name: classes.dex
+SHA-256-Digest: oIrJU6xCOjPnaO+TOs/LMeXGKJ0VqcmK6nepBuyoid4=
+
+Name: lib/arm64-v8a/libparental.so
+SHA-256-Digest: ovcmYl7+BgREUYvTDbJluXBAhXYuxtB91zb5xnN8puU=
+
+Name: lib/armeabi-v7a/libparental.so
+SHA-256-Digest: yN0XVTsRS7Cg72Jsr1UpNfuWB/RVm13Wtgh6OJtMqP0=
+
+Name: lib/x86/libparental.so
+SHA-256-Digest: Ku1ZUnYmbQyqIqG6EUgkQYWtoLikZMhLeJtGSPTWHsA=
+
+Name: lib/x86_64/libparental.so
+SHA-256-Digest: oa612oSgA5IvAMquzTmQVSGEahrzJAc5b6dUMDLFA5g=
+
+Name: res/drawable/ic_bg_splash.png
+SHA-256-Digest: qgus8bttHrZ8WfzA2Zj0pP0NroZkOt1fTUj5YaaoQng=
+
+Name: res/drawable/ic_launcher.png
+SHA-256-Digest: Cg/UryRxRMYq1opeH5GvtmvgKXnX7RKn5jGa8nLIeqg=
+
+Name: res/drawable/ic_launcher_hdpi.png
+SHA-256-Digest: t1Jme+9YE6QFp0ChNzSsE6/sFh39w9OPcGI7EGQxg0Q=
+
+Name: res/drawable/ic_launcher_mdpi.png
+SHA-256-Digest: OhiHb8OJSNrc47ma5bLZOGNHV5IxiRsFECnkIWTPfJg=
+
+Name: res/drawable/ic_launcher_round.png
+SHA-256-Digest: ZiM3wpsyKmNNkpPtlOQdkNSaAOEqocnbMF8TCm3irBQ=
+
+Name: res/drawable/ic_launcher_xhdpi.png
+SHA-256-Digest: RM8iFd9CvvW4FfuO6DMF40cHpAZw2hquuJ/Xrm7uXzc=
+
+Name: res/drawable/ic_launcher_xxhdpi.png
+SHA-256-Digest: W3IF+Q6p06ojP3jYUzvOlBuogGAHRjoBUUFCDM1fQfE=
+
+Name: res/drawable/ic_launcher_xxxhdpi.png
+SHA-256-Digest: Z+/TZGw6jSXK9sIM7WMC+6N3VicBzQ97W6KPUYGTOxA=
+
+Name: res/drawable/ic_notification.png
+SHA-256-Digest: 5gFU4rvGL79n+TFSsMXHoSkyp4deFyYhi5l9ifbeWS4=
+
+Name: res/layout/activity_settings.xml
+SHA-256-Digest: Wt906mdKNSNIh+bmz23YhU6fX06wApZzPO24AoJXy3c=
+
+Name: res/values/colors.xml
+SHA-256-Digest: uUr9YCwk6poAqOem9/NAE7w/27M7Dnf08sUp5un2Zoc=
+
+Name: res/values/dimens.xml
+SHA-256-Digest: SW6bAgRWKk8dgvRYEcW2Dvo19fh7Q2MEBf41eJGpzZM=
+
+Name: res/values/strings.xml
+SHA-256-Digest: w+hbh85+6tQnMWUPLSzo3pvIdJhIptQkP0l3R4qVdIM=
+

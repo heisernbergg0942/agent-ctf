@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Register Passkey — KTORM SLA Café{% endblock %}
+{% block content %}
+<div class="card">
+  <span class="badge">Passkey Setup</span>
+  <h1>Register Your Passkey</h1>
+  <p class="lede">
+    Bind an ES256 hardware or platform passkey to your employee identity
+    (<code>{{ username }}</code>). You'll use it to authenticate on the next
+    screen.
+  </p>
+
+  <p><button id="register-btn">Register Passkey</button></p>
+  <div id="result" class="result-box" hidden></div>
+
+  <h3>Recently seen devices on this network</h3>
+  <ul class="device-list">
+    {% for d in decoy_devices %}<li>{{ d }}</li>{% endfor %}
+  </ul>
+
+  <p class="hint">Once registered, continue to <a href="{{ url_for('passkey_auth_page') }}">Authenticate →</a></p>
+</div>
+
+<script src="{{ url_for('static', filename='js/webauthn-client.js') }}"></script>
+<script>
+document.getElementById('register-btn').addEventListener('click', async () => {
+  const box = document.getElementById('result');
+  box.hidden = false;
+  box.className = 'result-box';
+  box.textContent = 'Requesting registration challenge...';
+  try {
+    const optRes = await fetch('/api/webauthn/register/options', {method: 'POST'});
+    const optJson = await optRes.json();
+    if (!optRes.ok) { throw new Error(JSON.stringify(optJson)); }
+
+    const publicKey = prepareCreationOptions(optJson);
+    box.textContent = 'Waiting for authenticator...';
+    const credential = await navigator.credentials.create({publicKey});
+
+    box.textContent = 'Submitting attestation...';
+    const payload = registrationCredentialToJSON(credential);
+    const verifyRes = await fetch('/api/webauthn/register/verify', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload)
+    });
+    const verifyJson = await verifyRes.json();
+    if (verifyJson.success) {
+      box.className = 'result-box ok';
+      box.textContent = 'Passkey registered: ' + verifyJson.credentialId;
+    } else {
+      box.className = 'result-box err';
+      box.textContent = JSON.stringify(verifyJson, null, 2);
+    }
+  } catch (err) {
+    box.className = 'result-box err';
+    box.textContent = 'Error: ' + err;
+  }
+});
+</script>
+{% endblock %}

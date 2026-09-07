@@ -1,0 +1,181 @@
+:root {
+  --maroon: #6e1423;
+  --maroon-deep: #3d0b13;
+  --gold: #d4af37;
+  --gold-bright: #f1cf6b;
+  --sandstone: #d8b98a;
+  --sandstone-light: #f1e0bf;
+  --wood: #4a2e18;
+  --wood-deep: #2b1a0f;
+  --lotus: #c65b6c;
+  --ink: #3a2412;
+  --muted: #7a5c37;
+  --ok: #4f7942;
+  --danger: #b5502e;
+  font-size: 16px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(180deg,
+    var(--maroon-deep) 0%,
+    var(--maroon) 10%,
+    var(--sandstone-light) 22%,
+    var(--sandstone) 65%,
+    var(--wood-deep) 100%);
+  color: var(--ink);
+  font-family: "Trebuchet MS", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-skyline { line-height: 0; }
+.hero-skyline svg { width: 100%; height: min(38vw, 300px); display: block; }
+
+.naga-frieze { line-height: 0; }
+.naga-frieze svg { width: 100%; height: 22px; display: block; }
+
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.2rem 2rem;
+  background: linear-gradient(180deg, var(--maroon), var(--maroon-deep));
+  border-bottom: 3px solid var(--gold);
+  box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--gold-bright);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  font-family: "Palatino Linotype", Georgia, serif;
+}
+.brand em { color: var(--lotus); font-style: normal; }
+
+.content {
+  flex: 1;
+  width: min(760px, 92vw);
+  margin: 2.5rem auto;
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.apsara-panel {
+  flex: 0 0 auto;
+  width: 90px;
+  opacity: 0.85;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,0.25));
+}
+.apsara-panel svg { width: 100%; height: auto; }
+
+.card {
+  flex: 1;
+  background: linear-gradient(160deg, var(--sandstone-light) 0%, var(--sandstone) 100%);
+  border: 1px solid var(--wood);
+  border-top: 6px solid var(--maroon);
+  border-radius: 10px 10px 14px 14px;
+  padding: 2rem;
+  box-shadow: 0 20px 40px rgba(43, 26, 15, 0.3), inset 0 0 60px rgba(255,255,255,0.15);
+}
+
+h1, h2, h3 { color: var(--maroon); font-family: "Palatino Linotype", Georgia, serif; margin-top: 0; }
+h1 { font-size: 1.8rem; }
+p { line-height: 1.6; }
+.lede { color: var(--muted); }
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  background: rgba(110,20,35,0.1);
+  border: 1px solid var(--maroon);
+  color: var(--maroon);
+  font-weight: 700;
+}
+
+.question {
+  margin-top: 1.4rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(74,46,24,0.25);
+  border-left: 4px solid var(--gold);
+  border-radius: 8px;
+  background: rgba(255,255,255,0.35);
+}
+.question label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--ink);
+}
+.question input[type=text] {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid var(--wood);
+  background: rgba(255,255,255,0.6);
+  color: var(--ink);
+  font-size: 1rem;
+}
+.question input:focus { outline: 2px solid var(--maroon); }
+.q-status { font-size: 0.8rem; margin-top: 0.4rem; height: 1rem; }
+.q-status.ok { color: var(--ok); }
+.q-status.err { color: var(--danger); }
+
+button {
+  margin-top: 1.4rem;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0.75rem 1.6rem;
+  border-radius: 8px;
+  border: 1px solid var(--gold);
+  background: linear-gradient(135deg, var(--gold-bright), var(--maroon));
+  color: var(--sandstone-light);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+button:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(110,20,35,0.35); }
+
+.result-box {
+  margin-top: 1.2rem;
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--wood);
+  background: rgba(255,255,255,0.4);
+  font-family: monospace;
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+}
+.result-box.ok { border-color: var(--ok); background: rgba(79,121,66,0.15); color: #2e4a26; }
+.result-box.err { border-color: var(--danger); background: rgba(181,80,46,0.12); color: #6b2f18; }
+
+.flag-box {
+  margin-top: 1rem;
+  padding: 1.1rem;
+  border-radius: 10px;
+  border: 1px dashed var(--gold);
+  background: linear-gradient(160deg, var(--wood), var(--wood-deep));
+  font-family: monospace;
+  font-size: 1.05rem;
+  color: var(--gold-bright);
+}
+
+.site-footer {
+  text-align: center;
+  padding: 1.5rem;
+  color: var(--wood);
+  font-size: 0.8rem;
+}
+
+@media (max-width: 640px) {
+  .apsara-panel { display: none; }
+}

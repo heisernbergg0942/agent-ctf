@@ -1,0 +1,8 @@
+HTTP/1.1 200 OK
+Date: Sat, 05 Sep 2026 09:19:55 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 5761
+Connection: keep-alive
+ETag: W/"1681-ZHIQhY65I7hmsSocODAKkhu/Qac"
+Referrer-Policy: no-referrer
+

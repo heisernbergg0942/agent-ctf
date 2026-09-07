@@ -1,0 +1,1 @@
+import{H as e,U as t,n}from"../chunks/DMCW5XdU.js";import{t as r}from"../chunks/kRqwm1SY.js";import"../chunks/xihTtKlq.js";import"../chunks/B18clLjW.js";function i(i,a){t(a,!0),n(()=>{a.data.user?r(`/dashboard`):r(`/login`)}),e()}export{i as component};

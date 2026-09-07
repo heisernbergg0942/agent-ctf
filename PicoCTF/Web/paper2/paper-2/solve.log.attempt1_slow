@@ -1,0 +1,218 @@
+
+===== ATTEMPT 1/12 =====
+[+] labels total: 10048
+[+] uploading markers...
+[+] markers uploaded: 200/10048
+[+] markers uploaded: 400/10048
+[+] markers uploaded: 600/10048
+[+] markers uploaded: 800/10048
+[+] markers uploaded: 1000/10048
+[+] markers uploaded: 1200/10048
+[+] markers uploaded: 1400/10048
+[+] markers uploaded: 1600/10048
+[+] markers uploaded: 1800/10048
+[+] markers uploaded: 2000/10048
+[+] markers uploaded: 2200/10048
+[+] markers uploaded: 2400/10048
+[+] markers uploaded: 2600/10048
+[+] markers uploaded: 2800/10048
+[+] markers uploaded: 3000/10048
+[+] markers uploaded: 3200/10048
+[+] markers uploaded: 3400/10048
+[+] markers uploaded: 3600/10048
+[+] markers uploaded: 3800/10048
+[+] markers uploaded: 4000/10048
+[+] markers uploaded: 4200/10048
+[+] markers uploaded: 4400/10048
+[+] markers uploaded: 4600/10048
+[+] markers uploaded: 4800/10048
+[+] markers uploaded: 5000/10048
+[+] markers uploaded: 5200/10048
+[+] markers uploaded: 5400/10048
+[+] markers uploaded: 5600/10048
+[+] markers uploaded: 5800/10048
+[+] markers uploaded: 6000/10048
+[+] markers uploaded: 6200/10048
+[+] markers uploaded: 6400/10048
+[+] markers uploaded: 6600/10048
+[+] markers uploaded: 6800/10048
+[+] markers uploaded: 7000/10048
+[+] markers uploaded: 7200/10048
+[+] markers uploaded: 7400/10048
+[+] markers uploaded: 7600/10048
+[+] markers uploaded: 7800/10048
+[+] markers uploaded: 8000/10048
+[+] markers uploaded: 8200/10048
+[+] markers uploaded: 8400/10048
+[+] markers uploaded: 8600/10048
+[+] markers uploaded: 8800/10048
+[+] markers uploaded: 9000/10048
+[+] markers uploaded: 9200/10048
+[+] markers uploaded: 9400/10048
+[+] markers uploaded: 9600/10048
+[+] markers uploaded: 9800/10048
+[+] markers uploaded: 10000/10048
+[+] markers uploaded: 10048/10048
+[+] markers uploaded: 10048
+[+] uploading css bundles...
+[+] css papers: 46
+[+] uploading launcher...
+[+] launcher id: 10095
+[+] prefill=4200 workers=48
+[+] prefill uploaded: 200/4200 ok=200
+[+] prefill uploaded: 400/4200 ok=400
+[+] prefill uploaded: 600/4200 ok=600
+[+] prefill uploaded: 800/4200 ok=800
+[+] prefill uploaded: 1000/4200 ok=1000
+[+] prefill uploaded: 1200/4200 ok=1200
+[+] prefill uploaded: 1400/4200 ok=1400
+[+] prefill uploaded: 1600/4200 ok=1600
+[+] prefill uploaded: 1800/4200 ok=1800
+[+] prefill uploaded: 2000/4200 ok=2000
+[+] prefill uploaded: 2200/4200 ok=2200
+[+] prefill uploaded: 2400/4200 ok=2400
+[+] prefill uploaded: 2600/4200 ok=2600
+[+] prefill uploaded: 2800/4200 ok=2800
+[+] prefill uploaded: 3000/4200 ok=3000
+[+] prefill uploaded: 3200/4200 ok=3200
+[+] prefill uploaded: 3400/4200 ok=3400
+[+] prefill uploaded: 3600/4200 ok=3600
+[+] prefill uploaded: 3800/4200 ok=3800
+[+] prefill uploaded: 4000/4200 ok=4000
+[+] prefill uploaded: 4200/4200 ok=4200
+[+] prefill complete ok=4200/4200 submitted=4200
+[+] refreshing css bundles + launcher post-prefill...
+[+] refreshed css papers: 46
+[+] refreshed launcher id: 14342
+[+] waiting for bot availability...
+[+] /visit/14342: 'visiting!'
+[+] post-visit wait: 4.0s (elapsed=4.00s)
+[+] flood=1400 workers=80
+[+] flood uploaded: 200/1400 ok=200
+[+] flood uploaded: 400/1400 ok=400
+[+] flood uploaded: 600/1400 ok=600
+[+] flood uploaded: 800/1400 ok=754
+[+] flood uploaded: 1000/1400 ok=942
+[+] flood uploaded: 1200/1400 ok=1135
+[+] flood uploaded: 1400/1400 ok=1335
+[+] flood done ok=1335/1400 (elapsed=73.04s)
+[+] probed markers: 256/256
+[+] control true hist: [0, 9, 55]
+[+] control false hist: [58, 6, 0]
+[+] llr by count: [-4.078, 0.357, 4.025]
+[+] control means: true=1.859 false=0.094
+[+] probed markers: 500/10048
+[+] probed markers: 1000/10048
+[+] probed markers: 1500/10048
+[+] probed markers: 2000/10048
+[+] probed markers: 2500/10048
+[+] probed markers: 3000/10048
+[+] probed markers: 3500/10048
+[+] probed markers: 4000/10048
+[+] probed markers: 4500/10048
+[+] probed markers: 5000/10048
+[+] probed markers: 5500/10048
+[+] probed markers: 6000/10048
+[+] probed markers: 6500/10048
+[+] probed markers: 7000/10048
+[+] probed markers: 7500/10048
+[+] probed markers: 8000/10048
+[+] probed markers: 8500/10048
+[+] probed markers: 9000/10048
+[+] probed markers: 9500/10048
+[+] probed markers: 10000/10048
+[+] probed markers: 10048/10048
+[+] raw alive markers: 726/10048
+[+] probe done (elapsed=139.51s)
+[+] control true hist: [3, 21, 40]
+[+] control false hist: [59, 5, 0]
+[+] llr by count: [-2.708, 1.299, 3.714]
+[+] control means: true=1.578 false=0.078
+[+] decoded candidates: 40
+161.510 24c6dd218d17dfe3228f8a47130188f1
+161.510 24c6dd2188f8a4713018d17dfe3228f1
+156.043 24c6dd2188d17dfe3228f8a4713018f1
+155.510 24c6dd2188a4713018d17dfe3228f8f1
+153.992 24c6dfe3228f8a4713018d17dd2188f1
+153.854 24c6dd2188f17dfe3228f8a4713018d1
+153.627 24c6dd28f8a4713018d17dfe322188f1
+153.250 24c6dd228f8a4713018d17dfe32188f1
+153.057 18d17dfe3228f8a471301886d24c6d21
+152.612 24c6d218d17dfe3228f8a471301888f1
+152.612 24c6d218d17dfe32228f8a47130188f1
+152.612 24c6d2188f8a4713018d17dfe32228f1
+152.310 24c6dd218f8a4713018d17dfe32228f1
+152.310 24c6dd218d17dfe32228f8a4713018f1
+152.310 24c6ddd218d17dfe3228f8a4713018f1
+152.282 d24c6d218d17dfe3228f8a47130188f1
+151.980 d24c6dd218d17dfe3228f8a4713018f1
+151.804 a4c6dd218d17dfe3228f8a47130188f1
+151.804 a4713018d17dfe3228f8a4c6dd2188f1
+151.623 a8f8a4713018d17dfe3224c6dd2188f1
+[!] budget exceeded before submit: 141.27s > 58.00s
+
+===== ATTEMPT 2/12 =====
+[+] labels total: 10048
+[+] uploading markers...
+[+] markers uploaded: 200/10048
+[+] markers uploaded: 400/10048
+[+] markers uploaded: 600/10048
+[+] markers uploaded: 800/10048
+[+] markers uploaded: 1000/10048
+[+] markers uploaded: 1200/10048
+[+] markers uploaded: 1400/10048
+[+] markers uploaded: 1600/10048
+[+] markers uploaded: 1800/10048
+[+] markers uploaded: 2000/10048
+[+] markers uploaded: 2200/10048
+[+] markers uploaded: 2400/10048
+[+] markers uploaded: 2600/10048
+[+] markers uploaded: 2800/10048
+[+] markers uploaded: 3000/10048
+[+] markers uploaded: 3200/10048
+[+] markers uploaded: 3400/10048
+[+] markers uploaded: 3600/10048
+[+] markers uploaded: 3800/10048
+[+] markers uploaded: 4000/10048
+[+] markers uploaded: 4200/10048
+[+] markers uploaded: 4400/10048
+[+] markers uploaded: 4600/10048
+[+] markers uploaded: 4800/10048
+[+] markers uploaded: 5000/10048
+[+] markers uploaded: 5200/10048
+[+] markers uploaded: 5400/10048
+[+] markers uploaded: 5600/10048
+[+] markers uploaded: 5800/10048
+[+] markers uploaded: 6000/10048
+[+] markers uploaded: 6200/10048
+[+] markers uploaded: 6400/10048
+[+] markers uploaded: 6600/10048
+[+] markers uploaded: 6800/10048
+[+] markers uploaded: 7000/10048
+[+] markers uploaded: 7200/10048
+[+] markers uploaded: 7400/10048
+[+] markers uploaded: 7600/10048
+[+] markers uploaded: 7800/10048
+[+] markers uploaded: 8000/10048
+[+] markers uploaded: 8200/10048
+[+] markers uploaded: 8400/10048
+[+] markers uploaded: 8600/10048
+[+] markers uploaded: 8800/10048
+[+] markers uploaded: 9000/10048
+[+] markers uploaded: 9200/10048
+[+] markers uploaded: 9400/10048
+[+] markers uploaded: 9600/10048
+[+] markers uploaded: 9800/10048
+[+] markers uploaded: 10000/10048
+[+] markers uploaded: 10048/10048
+[+] markers uploaded: 10048
+[+] uploading css bundles...
+[+] css papers: 46
+[+] uploading launcher...
+[+] launcher id: 25830
+[+] prefill=4200 workers=48
+[+] prefill uploaded: 200/4200 ok=200
+[+] prefill uploaded: 400/4200 ok=400
+[+] prefill uploaded: 600/4200 ok=600
+[+] prefill uploaded: 800/4200 ok=800
+[+] prefill uploaded: 1000/4200 ok=1000

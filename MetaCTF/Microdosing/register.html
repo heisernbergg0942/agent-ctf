@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - MicroDose Analytics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e40af',
+                        secondary: '#7c3aed',
+                        accent: '#06b6d4'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hover-scale {
+            transition: transform 0.2s ease-in-out;
+        }
+        .hover-scale:hover {
+            transform: scale(1.02);
+        }
+    </style>
+    
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="gradient-bg shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <a href="/" class="text-white font-bold text-xl flex items-center">
+                            <i class="fas fa-pills mr-2"></i>
+                            MicroDose
+                        </a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    
+                        <a href="/login" class="text-white hover:text-gray-200 px-3 py-2 rounded-md text-sm font-medium">
+                            <i class="fas fa-sign-in-alt mr-1"></i>Login
+                        </a>
+                        <a href="/register" class="bg-white text-primary px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-100">
+                            <i class="fas fa-user-plus mr-1"></i>Register
+                        </a>
+                    
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    
+        
+    
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+<div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-md w-full space-y-8">
+        <div class="text-center">
+            <div class="mx-auto h-12 w-12 flex items-center justify-center rounded-full bg-secondary">
+                <i class="fas fa-user-plus text-white text-xl"></i>
+            </div>
+            <h2 class="mt-6 text-3xl font-extrabold text-gray-900">
+                Create your account
+            </h2>
+            <p class="mt-2 text-sm text-gray-600">
+                Join our research community and start exploring
+            </p>
+        </div>
+        
+        <div class="bg-white py-8 px-6 shadow-xl rounded-xl">
+            <form class="space-y-6" method="POST">
+                <div>
+                    <label for="username" class="block text-sm font-medium text-gray-700">
+                        Username
+                    </label>
+                    <div class="mt-1 relative">
+                        <input id="username" name="username" type="text" required 
+                               class="appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-secondary focus:border-secondary focus:z-10 sm:text-sm"
+                               placeholder="Choose username" maxlength="40">
+                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                            <span class="text-xs text-gray-400" id="username-count">0/40</span>
+                        </div>
+                    </div>
+                    <p class="mt-1 text-xs text-gray-500">Maximum 40 characters allowed</p>
+                </div>
+
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-700">
+                        Email
+                    </label>
+                    <div class="mt-1 relative">
+                        <input id="email" name="email" type="email" required 
+                               class="appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-secondary focus:border-secondary focus:z-10 sm:text-sm"
+                               placeholder="Enter email" maxlength="40">
+                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                            <span class="text-xs text-gray-400" id="email-count">0/40</span>
+                        </div>
+                    </div>
+                    <p class="mt-1 text-xs text-gray-500">Maximum 40 characters allowed</p>
+                </div>
+
+                <div>
+                    <label for="password" class="block text-sm font-medium text-gray-700">
+                        Password
+                    </label>
+                    <div class="mt-1 relative">
+                        <input id="password" name="password" type="password" required 
+                               class="appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-secondary focus:border-secondary focus:z-10 sm:text-sm"
+                               placeholder="Choose password" maxlength="40">
+                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                            <span class="text-xs text-gray-400" id="password-count">0/40</span>
+                        </div>
+                    </div>
+                    <p class="mt-1 text-xs text-gray-500">Maximum 40 characters allowed</p>
+                </div>
+
+                <div>
+                    <button type="submit" 
+                            class="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-secondary hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-secondary transition-colors">
+                        <span class="absolute left-0 inset-y-0 flex items-center pl-3">
+                            <i class="fas fa-user-plus text-purple-500 group-hover:text-purple-400"></i>
+                        </span>
+                        Create Account
+                    </button>
+                </div>
+
+                <div class="text-center">
+                    <p class="text-sm text-gray-600">
+                        Already have an account? 
+                        <a href="/login" class="font-medium text-secondary hover:text-purple-700">
+                            Sign in here
+                        </a>
+                    </p>
+                </div>
+            </form>
+        </div>
+
+        <!-- Platform Benefits -->
+        <div class="bg-purple-50 border border-purple-200 rounded-lg p-4">
+            <h3 class="text-sm font-medium text-purple-800 mb-2">
+                <i class="fas fa-star mr-1"></i>Platform Benefits
+            </h3>
+            <ul class="text-xs text-purple-700 space-y-1">
+                <li>• Access to research data and analytics</li>
+                <li>• Connect with research community</li>
+                <li>• Participate in studies and trials</li>
+                <li>• Advanced security and privacy</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const usernameInput = document.getElementById('username');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const usernameCount = document.getElementById('username-count');
+    const emailCount = document.getElementById('email-count');
+    const passwordCount = document.getElementById('password-count');
+
+    function updateCount(input, countElement) {
+        const length = input.value.length;
+        countElement.textContent = `${length}/40`;
+        
+        if (length > 25) {
+            countElement.classList.add('text-red-500');
+            countElement.classList.remove('text-gray-400');
+        } else {
+            countElement.classList.remove('text-red-500');
+            countElement.classList.add('text-gray-400');
+        }
+    }
+
+    usernameInput.addEventListener('input', () => updateCount(usernameInput, usernameCount));
+    emailInput.addEventListener('input', () => updateCount(emailInput, emailCount));
+    passwordInput.addEventListener('input', () => updateCount(passwordInput, passwordCount));
+});
+</script>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">MicroDose</h3>
+                    <p class="text-gray-300">Advancing medication titration research through dose optimization studies and data analytics.</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="/" class="text-gray-300 hover:text-white">Home</a></li>
+                        <li><a href="/login" class="text-gray-300 hover:text-white">Login</a></li>
+                        <li><a href="/register" class="text-gray-300 hover:text-white">Register</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Contact</h3>
+                    <p class="text-gray-300">Email: admin@microdose.local</p>
+                    <p class="text-gray-300">Phone: +1 (555) 987-6543</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-300">&copy; 2025 MicroDose. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    
+</body>
+</html> 

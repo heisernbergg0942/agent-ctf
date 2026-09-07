@@ -1,0 +1,47 @@
+HTTP/1.1 200 OK
+Date: Fri, 04 Sep 2026 07:10:56 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 1523
+Connection: keep-alive
+Referrer-Policy: no-referrer
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOSJ</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/5.1.3/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/styles.css" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>Welcome to NOSJ</h1>
+    </header>
+    <div class="container">
+        <div id="message-container"></div>
+        <div class="card">
+            <div class="card-body">
+                <p>Welcome to the home page. Navigate to register or log in.</p>
+                <a href="/register/buyer" class="btn">Register as Buyer</a>
+                <a href="/register/seller" class="btn">Register as Seller</a>
+                <a href="/login/buyer" class="btn">Buyer Login</a>
+                <a href="/login/seller" class="btn">Seller Login</a>
+            </div>
+        </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            function showMessage(type, message) {
+                $('#message-container').html(`
+                    <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+                        ${message}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                `);
+            }
+        });
+    </script>
+</body>
+</html>

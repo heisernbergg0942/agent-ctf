@@ -1,0 +1,9 @@
+HTTP/1.1 302 Found
+Date: Sat, 05 Sep 2026 09:27:11 GMT
+Content-Type: text/plain; charset=utf-8
+Content-Length: 30
+Connection: keep-alive
+Location: /post/37
+Vary: Accept
+Referrer-Policy: no-referrer
+

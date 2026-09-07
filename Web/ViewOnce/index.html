@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ViewOnce - Secure Image Sharing</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --text-primary: rgba(255, 255, 255, 0.95);
+            --text-secondary: rgba(255, 255, 255, 0.8);
+            --shadow-lg: 0 20px 40px rgba(31, 38, 135, 0.3);
+            --shadow-md: 0 10px 25px rgba(31, 38, 135, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--primary-gradient);
+            min-height: 100vh;
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated background particles */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 200, 255, 0.3) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(120deg); }
+            66% { transform: translate(-20px, 20px) rotate(240deg); }
+        }
+
+        .main-container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+        }
+
+        .btn-primary {
+            background: var(--accent-gradient);
+            border: none;
+            border-radius: 50px;
+            padding: 14px 32px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            color: white;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.6s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+            color: white;
+        }
+
+        .btn-primary:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-danger {
+            background: var(--secondary-gradient);
+            border: none;
+            border-radius: 50px;
+            padding: 12px 28px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            color: white;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.05) !important;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
+        }
+
+        .navbar-brand {
+            color: var(--text-primary) !important;
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .text-white-custom {
+            color: var(--text-primary) !important;
+        }
+
+        .text-white-secondary {
+            color: var(--text-secondary) !important;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border: none;
+            border-radius: 20px;
+            box-shadow: var(--shadow-md);
+            backdrop-filter: blur(10px);
+        }
+
+        .form-control {
+            border-radius: 12px;
+            border: 2px solid rgba(0,0,0,0.1);
+            padding: 12px 16px;
+            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.9);
+        }
+
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+            background: white;
+        }
+
+        .alert {
+            border-radius: 16px;
+            border: none;
+            backdrop-filter: blur(10px);
+        }
+
+        .alert-success {
+            background: linear-gradient(135deg, rgba(40, 167, 69, 0.1), rgba(40, 167, 69, 0.05));
+            border: 1px solid rgba(40, 167, 69, 0.2);
+            color: #155724;
+        }
+
+        .alert-danger {
+            background: linear-gradient(135deg, rgba(220, 53, 69, 0.1), rgba(220, 53, 69, 0.05));
+            border: 1px solid rgba(220, 53, 69, 0.2);
+            color: #721c24;
+        }
+
+        .alert-warning {
+            background: linear-gradient(135deg, rgba(255, 193, 7, 0.1), rgba(255, 193, 7, 0.05));
+            border: 1px solid rgba(255, 193, 7, 0.2);
+            color: #856404;
+        }
+
+        .input-group-text, .btn-outline-secondary {
+            border-radius: 12px;
+            border: 2px solid rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Modern scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.1);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.3);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255,255,255,0.5);
+        }
+
+        /* Loading spinner */
+        .spinner-border {
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-eye-slash me-2"></i>ViewOnce
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link text-white-custom" href="/">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        
+<div class="row justify-content-center fade-in">
+    <div class="col-md-8 col-lg-6">
+        <div class="main-container p-5">
+            <div class="text-center mb-5">
+                <div class="d-inline-block pulse">
+                    <i class="fas fa-eye-slash fa-4x text-white-custom mb-4" style="filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));"></i>
+                </div>
+                <h1 class="text-white-custom mb-3" style="font-weight: 700; font-size: 2.5rem; letter-spacing: 1px;">ViewOnce</h1>
+                <p class="text-white-secondary fs-5 mb-0">Share images that disappear after viewing</p>
+                <p class="text-white-secondary">Perfect for sensitive content & temporary sharing</p>
+            </div>
+
+            <div class="card">
+                <div class="card-body p-4">
+                    <form id="uploadForm" enctype="multipart/form-data">
+                        <div class="mb-4">
+                            <label for="file" class="form-label fw-semibold fs-6 mb-3">
+                                <i class="fas fa-image me-2 text-primary"></i>Choose Your Image
+                            </label>
+                            <div class="position-relative">
+                                <input type="file" class="form-control form-control-lg" id="file" name="file" accept="image/*" required>
+                                <div class="form-text mt-2">
+                                    <i class="fas fa-info-circle me-1"></i>
+                                    Supported: PNG, JPG, JPEG, GIF • Max size: 16MB
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary w-100 btn-lg" id="uploadBtn">
+                            <i class="fas fa-cloud-upload-alt me-2"></i>
+                            <span class="btn-text">Upload & Generate Link</span>
+                        </button>
+                    </form>
+
+                    <div id="result" class="mt-4" style="display: none;">
+                        <div class="alert alert-success">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="rounded-circle bg-success d-flex align-items-center justify-content-center me-3" style="width: 48px; height: 48px;">
+                                    <i class="fas fa-check text-white fs-5"></i>
+                                </div>
+                                <div>
+                                    <h5 class="mb-1 fw-bold">Upload Successful!</h5>
+                                    <p class="mb-0 text-muted">Your image is ready for one-time viewing</p>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Share this link:</label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="viewLink" readonly>
+                                    <button class="btn btn-outline-primary" type="button" onclick="copyLink()" id="copyBtn">
+                                        <i class="fas fa-copy me-1"></i>Copy
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="alert alert-warning border-0 mb-0">
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                <strong>Important:</strong> This link works only once and the image will be permanently deleted after viewing.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="error" class="mt-4" style="display: none;">
+                        <div class="alert alert-danger">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-exclamation-circle fs-4 me-3"></i>
+                                <div>
+                                    <h6 class="mb-1">Upload Failed</h6>
+                                    <span id="errorMessage"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <div class="d-inline-flex align-items-center text-white-secondary">
+                    <i class="fas fa-shield-alt me-2"></i>
+                    <small>End-to-end privacy • Automatic deletion • Zero retention</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+<script>
+$(document).ready(function() {
+    // Add file preview functionality
+    $('#file').on('change', function(e) {
+        var file = e.target.files[0];
+        if (file) {
+            // Validate file type
+            var validTypes = ['image/png', 'image/jpg', 'image/jpeg', 'image/gif'];
+            if (!validTypes.includes(file.type)) {
+                showError('Please select a valid image file (PNG, JPG, JPEG, GIF)');
+                this.value = '';
+                return;
+            }
+            
+            // Validate file size (16MB)
+            if (file.size > 16 * 1024 * 1024) {
+                showError('File size must be less than 16MB');
+                this.value = '';
+                return;
+            }
+            
+            hideError();
+        }
+    });
+
+    $('#uploadForm').on('submit', function(e) {
+        e.preventDefault();
+        
+        var formData = new FormData();
+        var fileInput = $('#file')[0];
+        
+        if (fileInput.files.length === 0) {
+            showError('Please select a file');
+            return;
+        }
+        
+        formData.append('file', fileInput.files[0]);
+        
+        // Show loading state with animation
+        setLoadingState(true);
+        $('#result, #error').fadeOut(300);
+        
+        $.ajax({
+            url: '/upload',
+            type: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function(response) {
+                if (response.success) {
+                    $('#viewLink').val(response.view_link);
+                    $('#result').fadeIn(400);
+                    $('#uploadForm')[0].reset();
+                    
+                    // Add success animation
+                    setTimeout(function() {
+                        $('#result .alert').addClass('fade-in');
+                    }, 100);
+                } else {
+                    showError(response.error || 'Upload failed');
+                }
+            },
+            error: function(xhr) {
+                var errorMsg = 'Upload failed. Please try again.';
+                if (xhr.responseJSON && xhr.responseJSON.error) {
+                    errorMsg = xhr.responseJSON.error;
+                }
+                showError(errorMsg);
+            },
+            complete: function() {
+                setLoadingState(false);
+            }
+        });
+    });
+});
+
+function setLoadingState(loading) {
+    var btn = $('#uploadBtn');
+    var btnText = $('.btn-text');
+    
+    if (loading) {
+        btn.prop('disabled', true).addClass('position-relative');
+        btnText.html('<div class="spinner-border spinner-border-sm me-2" role="status"></div>Uploading...');
+    } else {
+        btn.prop('disabled', false).removeClass('position-relative');
+        btnText.html('Upload & Generate Link');
+    }
+}
+
+function showError(message) {
+    $('#errorMessage').text(message);
+    $('#error').fadeIn(400);
+    $('#result').fadeOut(300);
+    
+    // Add shake animation
+    $('#error').addClass('animate__animated animate__headShake');
+    setTimeout(function() {
+        $('#error').removeClass('animate__animated animate__headShake');
+    }, 1000);
+}
+
+function hideError() {
+    $('#error').fadeOut(300);
+}
+
+function copyLink() {
+    var linkInput = document.getElementById('viewLink');
+    linkInput.select();
+    linkInput.setSelectionRange(0, 99999);
+    
+    // Modern clipboard API with fallback
+    if (navigator.clipboard) {
+        navigator.clipboard.writeText(linkInput.value).then(function() {
+            showCopySuccess();
+        });
+    } else {
+        // Fallback for older browsers
+        document.execCommand('copy');
+        showCopySuccess();
+    }
+}
+
+function showCopySuccess() {
+    var button = $('#copyBtn');
+    var originalHtml = button.html();
+    
+    button.html('<i class="fas fa-check me-1"></i>Copied!')
+          .removeClass('btn-outline-primary')
+          .addClass('btn-success');
+    
+    setTimeout(function() {
+        button.html(originalHtml)
+              .removeClass('btn-success')
+              .addClass('btn-outline-primary');
+    }, 2000);
+    
+    // Show toast notification
+    showToast('Link copied to clipboard!', 'success');
+}
+
+function showToast(message, type = 'info') {
+    // Create toast element
+    var toast = $(`
+        <div class="toast-notification position-fixed top-0 end-0 m-3" style="z-index: 9999;">
+            <div class="alert alert-${type} border-0 shadow-lg fade-in">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : 'info-circle'} me-2"></i>
+                    ${message}
+                </div>
+            </div>
+        </div>
+    `);
+    
+    $('body').append(toast);
+    
+    // Auto remove after 3 seconds
+    setTimeout(function() {
+        toast.fadeOut(300, function() {
+            toast.remove();
+        });
+    }, 3000);
+}
+
+// Add smooth scrolling for better UX
+$(window).on('load', function() {
+    $('body').addClass('fade-in');
+});
+</script>
+
+</body>
+</html> 

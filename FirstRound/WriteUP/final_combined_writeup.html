@@ -1,0 +1,176 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>CNCC 2026 Final Combined Writeup</title>
+<style>
+@page { margin: 16mm; }
+body { font-family: Arial, sans-serif; line-height: 1.55; max-width: 1100px; margin: 34px auto; color: #17202a; background: #fff; }
+h1, h2, h3 { color: #102a43; page-break-after: avoid; }
+h1 { border-bottom: 3px solid #102a43; padding-bottom: 10px; }
+code { background: #eef2f7; padding: 2px 5px; border-radius: 4px; }
+pre { background: #101820; color: #e6edf3; padding: 16px; border-radius: 8px; overflow: auto; white-space: pre-wrap; }
+pre code { background: transparent; color: inherit; padding: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; margin: 14px 0 24px; }
+th, td { border: 1px solid #d8dee9; padding: 8px; text-align: left; vertical-align: top; }
+th { background: #f3f6fa; }
+img { max-width: 100%; border: 1px solid #d8dee9; border-radius: 6px; margin: 8px 0 18px; }
+a { color: #005ea8; }
+li { margin: 4px 0; }
+</style>
+</head>
+<body>
+<h1>CNCC 2026 Final Combined Writeup</h1>
+<p><strong>Date:</strong> 2026-06-25<br />
+<strong>Workspace:</strong> <code>/home/kali/Documents/CNCC-2026</code><br />
+<strong>Solved challenges included:</strong> 6</p>
+<p>This document combines the solved challenge writeups and adds image evidence for fast review. Detailed per-challenge notes remain beside each challenge folder.</p>
+<h2>Solved Summary</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Challenge</th>
+<th>Category</th>
+<th>Flag</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Off the Record</td>
+<td>PWN</td>
+<td><code>MPTC{th3_1nt3rn_15_n0t_g3tt1ng_4_r41s3}</code></td>
+<td><a href="evidence/off-the-record-proof.png">off-the-record-proof.png</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td>SpeedRun</td>
+<td>PWN</td>
+<td><code>MPTC{sw34ty_p4lms_fr4m3_p3rf3ct_n3w_pb}</code></td>
+<td><a href="evidence/speedrun-proof.png">speedrun-proof.png</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Angry Employee</td>
+<td>Web</td>
+<td><code>MPTC{y0u_d3s3rve_1t_4_firing_m3}</code></td>
+<td><a href="evidence/angry-employee-proof.png">angry-employee-proof.png</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td>SivGech</td>
+<td>Forensics</td>
+<td><code>MPTC{p455w0rd_nh0m_d4k_j3ng_s3cur3_kl4ng_0rt_b0ng_b0ng}</code></td>
+<td><a href="evidence/sivgech-proof.png">sivgech-proof.png</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Can see, Can't have</td>
+<td>Web</td>
+<td><code>MPTC{1_c@n_g3t_4nyth1ng_w1th_SST1}</code></td>
+<td><a href="evidence/can-see-proof.png">can-see-proof.png</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Cake</td>
+<td>Forensics / Office Macro</td>
+<td><code>MPTC{m4cr0_l4y3r_c4k3_1ns1d3_w0rd_d0cum3nt}</code></td>
+<td><a href="evidence/cake-proof.png">cake-proof.png</a></td>
+</tr>
+</tbody>
+</table>
+<h2>Challenge Writeups</h2>
+<h3>1. Off the Record</h3>
+<ul>
+<li><strong>Category:</strong> PWN</li>
+<li><strong>Folder:</strong> <code>PWN/OfftheRecord</code></li>
+<li><strong>Core idea:</strong> The <code>tip</code> command passes user input directly to <code>printf</code>. Leaking PIE and then reading the startup flag buffer at <code>PIE + 0x42e0</code> with <code>%s</code> reveals the flag.</li>
+</ul>
+<ul>
+<li><strong>Flag:</strong></li>
+</ul>
+<pre><code class="language-text">MPTC{th3_1nt3rn_15_n0t_g3tt1ng_4_r41s3}
+</code></pre>
+<p><strong>Evidence capture:</strong></p>
+<p><img alt="Off the Record proof" src="evidence/off-the-record-proof.png" /></p>
+<h3>2. SpeedRun</h3>
+<ul>
+<li><strong>Category:</strong> PWN</li>
+<li><strong>Folder:</strong> <code>PWN/Speedrun</code></li>
+<li><strong>Core idea:</strong> The runner tag leaks a PIE code pointer and the tutorial input overflows a stack buffer. A partial return-address overwrite jumps to the hidden <code>win()</code> function.</li>
+</ul>
+<ul>
+<li><strong>Flag:</strong></li>
+</ul>
+<pre><code class="language-text">MPTC{sw34ty_p4lms_fr4m3_p3rf3ct_n3w_pb}
+</code></pre>
+<p><strong>Evidence capture:</strong></p>
+<p><img alt="SpeedRun proof" src="evidence/speedrun-proof.png" /></p>
+<h3>3. Angry Employee</h3>
+<ul>
+<li><strong>Category:</strong> Web</li>
+<li><strong>Folder:</strong> <code>Web/Chall/AngryEmployee</code></li>
+<li><strong>Core idea:</strong> The password manager has BOLA/IDOR on <code>GET /api/users/:id/credentials</code>. A normal member token can read the fired employee vault directly.</li>
+</ul>
+<ul>
+<li><strong>Flag:</strong></li>
+</ul>
+<pre><code class="language-text">MPTC{y0u_d3s3rve_1t_4_firing_m3}
+</code></pre>
+<p><strong>Evidence capture:</strong></p>
+<p><img alt="Angry Employee proof" src="evidence/angry-employee-proof.png" /></p>
+<h3>4. SivGech</h3>
+<ul>
+<li><strong>Category:</strong> Forensics</li>
+<li><strong>Folder:</strong> <code>Forensice/Chall/SivGech</code></li>
+<li><strong>Core idea:</strong> An AES zip contained an AD1 image. Files were carved from the container, SAM/SYSTEM gave an NTLM hash, the password pattern came from a Telegram screenshot, and the recovered password opened <code>salary_note.zip</code>.</li>
+</ul>
+<ul>
+<li><strong>Flag:</strong></li>
+</ul>
+<pre><code class="language-text">MPTC{p455w0rd_nh0m_d4k_j3ng_s3cur3_kl4ng_0rt_b0ng_b0ng}
+</code></pre>
+<p><strong>Evidence capture:</strong></p>
+<p><img alt="SivGech proof" src="evidence/sivgech-proof.png" /></p>
+<p>Additional visual artifact: <a href="../Forensice/Chall/SivGech/IMG_1311.PNG">IMG_1311.PNG</a>
+<img alt="IMG_1311" src="../Forensice/Chall/SivGech/IMG_1311.PNG" /></p>
+<p>Additional visual artifact: <a href="../Forensice/Chall/SivGech/beng.jpg">beng.jpg</a>
+<img alt="beng" src="../Forensice/Chall/SivGech/beng.jpg" /></p>
+<p>Additional visual artifact: <a href="../Forensice/Chall/SivGech/page-0.png">page-0.png</a>
+<img alt="page-0" src="../Forensice/Chall/SivGech/page-0.png" /></p>
+<h3>5. Can see, Can't have</h3>
+<ul>
+<li><strong>Category:</strong> Web</li>
+<li><strong>Folder:</strong> <code>Test/CNCC-Test/Can_see_Can't have</code></li>
+<li><strong>Core idea:</strong> Path traversal only listed directories, but the reflected <code>path</code> value was evaluated as a Go template with Echo context bound as <code>.</code>. Calling <code>{{.File "/flag.txt"}}</code> streamed the flag file.</li>
+</ul>
+<ul>
+<li><strong>Flag:</strong></li>
+</ul>
+<pre><code class="language-text">MPTC{1_c@n_g3t_4nyth1ng_w1th_SST1}
+</code></pre>
+<p><strong>Evidence capture:</strong></p>
+<p><img alt="Can see, Can't have proof" src="evidence/can-see-proof.png" /></p>
+<h3>6. Cake</h3>
+<ul>
+<li><strong>Category:</strong> Forensics / Office Macro</li>
+<li><strong>Folder:</strong> <code>Test/CNCC-Test/Team_Work</code></li>
+<li><strong>Core idea:</strong> <code>cake.docm</code> contained a VBA payload in <code>EvidenceLocker</code>. Decoding the macro payload through XOR, hex, binary, decimal, hex, and base64 produced the flag.</li>
+</ul>
+<ul>
+<li><strong>Flag:</strong></li>
+</ul>
+<pre><code class="language-text">MPTC{m4cr0_l4y3r_c4k3_1ns1d3_w0rd_d0cum3nt}
+</code></pre>
+<p><strong>Evidence capture:</strong></p>
+<p><img alt="Cake proof" src="evidence/cake-proof.png" /></p>
+<h2>Notes</h2>
+<ul>
+<li><code>Test/CNCC-Test/writeup.md</code> contains combined practice/test content and overlaps with <code>Can see, Can't have</code> and <code>Cake</code>; this final report lists unique solved challenges only.</li>
+<li>Remote services may not be available after the competition; proof images were generated from the recorded solve outputs stored in the repo writeups and flag artifacts.</li>
+<li>HexStrike MCP was offline during this packaging pass, so the report was assembled from local artifacts.</li>
+</ul>
+</body>
+</html>

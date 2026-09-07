@@ -1,0 +1,64 @@
+# Python/cache output
+__pycache__/
+*.py[cod]
+
+# Virtualenvs and JS deps
+.venv/
+node_modules/
+
+# Crash dumps and generated runtime files
+core
+core.*
+*.core
+
+# Logs and session tooling output
+*.log
+.playwright-cli/
+hydra.restore
+
+# Large/common local cracking artifacts
+rockyou.txt
+hashcat_run.log
+
+# Derived extraction output (original evidence stays tracked)
+extracted/
+
+# Scratch space — never commit
+tmp/
+
+# Large forensic containers kept locally, not in Git
+*.ad1
+*.mem
+FirstRound/Forensice/Chall/ClickFix/evidence1.zip
+FirstRound/Forensice/Chall/SivGech/foren1.zip
+
+# Duplicate dist bundles kept alongside extracted dist/ dirs
+dist (*).zip
+
+# Embedded standalone repo with its own history — kept out of this one
+HTB_CTF/
+
+# Agent/skill backup directories
+.skills.bak/
+
+# CTF-Dashboard local state (tracker store)
+.ctf-tracker.json
+.ctf-tracker.tmp
+.ctf-competitions.json
+.ctf-competitions.tmp
+
+# Local token/secrets — never commit
+token
+.env
+.env.*
+SECRETS_local_only.txt
+.claude/settings.local.json
+
+# Oversized files >100MB — GitLab hard per-file limit
+FinalRound/ReverseEnginner/Domain/domain
+FinalRound/Team_Work/Not my fault/sreynich_evidence.zip
+Web/first-man-standing/combined_wordlist.txt
+CTF_Challenges_Builder/ctfd-deploy/venv/
+
+# Browser cookies — never commit
+FinalRound/Team_Work/EcapeHacker/gdrive_cookies.txt

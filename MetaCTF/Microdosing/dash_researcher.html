@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - MicroDose</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e40af',
+                        secondary: '#7c3aed',
+                        accent: '#06b6d4'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hover-scale {
+            transition: transform 0.2s ease-in-out;
+        }
+        .hover-scale:hover {
+            transform: scale(1.02);
+        }
+    </style>
+    
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="gradient-bg shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <a href="/" class="text-white font-bold text-xl flex items-center">
+                            <i class="fas fa-pills mr-2"></i>
+                            MicroDose
+                        </a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    
+                        <a href="/dashboard" class="text-white hover:text-gray-200 px-3 py-2 rounded-md text-sm font-medium">
+                            <i class="fas fa-chart-line mr-1"></i>Dashboard
+                        </a>
+                        
+                        <a href="/logout" class="text-white hover:text-gray-200 px-3 py-2 rounded-md text-sm font-medium">
+                            <i class="fas fa-sign-out-alt mr-1"></i>Logout
+                        </a>
+                    
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    
+        
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+                
+                    <div class="animate-fade-in mb-4 p-4 rounded-md bg-green-100 border border-green-400 text-green-700">
+                        <div class="flex">
+                            <div class="flex-shrink-0">
+                                
+                                    <i class="fas fa-check-circle"></i>
+                                
+                            </div>
+                            <div class="ml-3">
+                                <p class="text-sm font-medium">Login successful!</p>
+                            </div>
+                        </div>
+                    </div>
+                
+            </div>
+        
+    
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+<div class="animate-fade-in">
+    <!-- Welcome Section -->
+    <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+        <div class="flex items-center justify-between">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900">
+                    Welcome back, researcher!
+                </h1>
+                <p class="text-gray-600 mt-2">
+                    Access your medication titration research data and analytics dashboard
+                </p>
+            </div>
+            <div class="text-right">
+                <div class="text-sm text-gray-500">Role</div>
+                <div class="text-lg font-semibold text-primary">User</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Section -->
+    <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+        <h2 class="text-xl font-semibold mb-4">
+            <i class="fas fa-search mr-2"></i>Search Research Data
+        </h2>
+        <div class="flex gap-4">
+            <div class="flex-1 relative">
+                <input type="text" id="searchInput" 
+                       class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                       placeholder="Search by title or researcher..." maxlength="15">
+                <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                    <span class="text-xs text-gray-400" id="search-count">0/15</span>
+                </div>
+            </div>
+            <button onclick="searchData()" 
+                    class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                <i class="fas fa-search mr-2"></i>Search
+            </button>
+        </div>
+        <p class="text-xs text-gray-500 mt-2">Maximum 15 characters allowed for search terms</p>
+    </div>
+
+    <!-- Research Data Section -->
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <div class="flex items-center justify-between mb-6">
+            <h2 class="text-xl font-semibold">
+                <i class="fas fa-chart-line mr-2"></i>Medication Titration Studies
+            </h2>
+            <div class="text-sm text-gray-500">
+                Showing <span id="resultCount">3</span> studies
+            </div>
+        </div>
+
+        <div id="researchResults" class="space-y-4">
+            
+            <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                <div class="flex items-start justify-between">
+                    <div class="flex-1">
+                        <h3 class="text-lg font-semibold text-gray-900">Levothyroxine Titration Study</h3>
+                        <p class="text-gray-600 mt-1">
+                            <i class="fas fa-user mr-1"></i>Dr. Sarah Chen
+                        </p>
+                        <div class="flex items-center mt-2">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
+                                bg-green-100 text-green-800
+                                ">
+                                Completed
+                            </span>
+                            <span class="text-gray-500 text-sm ml-4">
+                                <i class="fas fa-calendar mr-1"></i>
+                                August 13, 2026
+                            </span>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                <div class="flex items-start justify-between">
+                    <div class="flex-1">
+                        <h3 class="text-lg font-semibold text-gray-900">Warfarin Dose Optimization</h3>
+                        <p class="text-gray-600 mt-1">
+                            <i class="fas fa-user mr-1"></i>Dr. Michael Rodriguez
+                        </p>
+                        <div class="flex items-center mt-2">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
+                                bg-yellow-100 text-yellow-800
+                                ">
+                                In Progress
+                            </span>
+                            <span class="text-gray-500 text-sm ml-4">
+                                <i class="fas fa-calendar mr-1"></i>
+                                August 13, 2026
+                            </span>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                <div class="flex items-start justify-between">
+                    <div class="flex-1">
+                        <h3 class="text-lg font-semibold text-gray-900">Insulin Titration Protocol</h3>
+                        <p class="text-gray-600 mt-1">
+                            <i class="fas fa-user mr-1"></i>Dr. Emily Watson
+                        </p>
+                        <div class="flex items-center mt-2">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
+                                bg-gray-100 text-gray-800">
+                                Pending
+                            </span>
+                            <span class="text-gray-500 text-sm ml-4">
+                                <i class="fas fa-calendar mr-1"></i>
+                                August 13, 2026
+                            </span>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+
+        <!-- No Results Message -->
+        <div id="noResults" class="hidden text-center py-8">
+            <div class="text-gray-400 text-6xl mb-4">
+                <i class="fas fa-search"></i>
+            </div>
+            <h3 class="text-lg font-medium text-gray-900 mb-2">No results found</h3>
+            <p class="text-gray-500">Try adjusting your search terms</p>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('searchInput');
+    const searchCount = document.getElementById('search-count');
+
+    function updateCount() {
+        const length = searchInput.value.length;
+        searchCount.textContent = `${length}/15`;
+        
+        if (length > 10) {
+            searchCount.classList.add('text-red-500');
+            searchCount.classList.remove('text-gray-400');
+        } else {
+            searchCount.classList.remove('text-red-500');
+            searchCount.classList.add('text-gray-400');
+        }
+    }
+
+    searchInput.addEventListener('input', updateCount);
+    
+    // Allow Enter key to trigger search
+    searchInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            searchData();
+        }
+    });
+});
+
+function searchData() {
+    const searchTerm = document.getElementById('searchInput').value;
+    const resultsContainer = document.getElementById('researchResults');
+    const noResults = document.getElementById('noResults');
+    const resultCount = document.getElementById('resultCount');
+
+    if (searchTerm.length > 15) {
+        alert('Search term too long. Maximum 15 characters allowed.');
+        return;
+    }
+
+    // Show loading state
+    resultsContainer.innerHTML = '<div class="text-center py-8"><i class="fas fa-spinner fa-spin text-2xl text-gray-400"></i></div>';
+
+    fetch('/search', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: `search=${encodeURIComponent(searchTerm)}`
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.error) {
+            resultsContainer.innerHTML = `<div class="text-center py-8 text-red-600">${data.error}</div>`;
+            return;
+        }
+
+        const results = data.results;
+        resultCount.textContent = results.length;
+
+        if (results.length === 0) {
+            resultsContainer.classList.add('hidden');
+            noResults.classList.remove('hidden');
+        } else {
+            noResults.classList.add('hidden');
+            resultsContainer.classList.remove('hidden');
+            
+            resultsContainer.innerHTML = results.map(study => `
+                <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <h3 class="text-lg font-semibold text-gray-900">${study.title}</h3>
+                            <p class="text-gray-600 mt-1">
+                                <i class="fas fa-user mr-1"></i>${study.researcher}
+                            </p>
+                            <div class="flex items-center mt-2">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
+                                    ${study.status === 'completed' ? 'bg-green-100 text-green-800' : 
+                                      study.status === 'in_progress' ? 'bg-yellow-100 text-yellow-800' : 
+                                      'bg-gray-100 text-gray-800'}">
+                                    ${study.status.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase())}
+                                </span>
+                                <span class="text-gray-500 text-sm ml-4">
+                                    <i class="fas fa-calendar mr-1"></i>
+                                    ${new Date(study.created_at.$date).toLocaleDateString('en-US', { 
+                                        year: 'numeric', 
+                                        month: 'long', 
+                                        day: 'numeric' 
+                                    })}
+                                </span>
+                            </div>
+                            ${study.sensitive_data ? `
+                                <div class="mt-3 p-3 bg-red-50 border border-red-200 rounded-md">
+                                    <div class="text-sm font-medium text-red-800 mb-1">
+                                        <i class="fas fa-exclamation-triangle mr-1"></i>Sensitive Data
+                                    </div>
+                                    <p class="text-sm text-red-700">${study.sensitive_data}</p>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        resultsContainer.innerHTML = '<div class="text-center py-8 text-red-600">An error occurred while searching</div>';
+    });
+}
+</script>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">MicroDose</h3>
+                    <p class="text-gray-300">Advancing medication titration research through dose optimization studies and data analytics.</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="/" class="text-gray-300 hover:text-white">Home</a></li>
+                        <li><a href="/login" class="text-gray-300 hover:text-white">Login</a></li>
+                        <li><a href="/register" class="text-gray-300 hover:text-white">Register</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Contact</h3>
+                    <p class="text-gray-300">Email: admin@microdose.local</p>
+                    <p class="text-gray-300">Phone: +1 (555) 987-6543</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-300">&copy; 2025 MicroDose. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    
+</body>
+</html> 

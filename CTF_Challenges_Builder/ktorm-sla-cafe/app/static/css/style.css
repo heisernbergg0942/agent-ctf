@@ -1,0 +1,232 @@
+:root {
+  /* daylight courtyard palette -- bamboo, terracotta bells, wood beams,
+     sandstone walls, a slice of sky, tropical green */
+  --sky: #bfe0e6;
+  --sky-soft: #e4f1ee;
+  --sandstone: #d8b98a;
+  --sandstone-light: #f1e0bf;
+  --sandstone-dark: #a9814f;
+  --terracotta: #b5502e;
+  --terracotta-bright: #d97a4e;
+  --bamboo: #c9a35c;
+  --bamboo-dark: #8a6a34;
+  --wood: #4a2e18;
+  --wood-deep: #2b1a0f;
+  --coffee: #2b1a12;
+  --coffee-deep: #1a0f0a;
+  --gold: #d4af37;
+  --gold-bright: #f1cf6b;
+  --indigo: #232a52;
+  --indigo-deep: #141834;
+  --leaf: #4f7942;
+  --leaf-bright: #7fae5c;
+  --ink: #3a2412;
+  --ink-light: #f4e9d8;
+  --muted: #7a5c37;
+  --muted-light: #cbb897;
+  --danger: #b5502e;
+  --ok: #4f7942;
+  font-size: 16px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 15% 0%, rgba(255,255,255,0.25), transparent 35%),
+    linear-gradient(180deg,
+      var(--sky) 0%,
+      var(--sky-soft) 6%,
+      var(--sandstone-light) 16%,
+      var(--sandstone) 55%,
+      var(--bamboo-dark) 100%);
+  color: var(--ink);
+  font-family: "Trebuchet MS", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+/* bamboo-pole frieze, standing on the sky strip like a courtyard fence */
+.temple-frieze { line-height: 0; }
+.temple-frieze svg { width: 100%; height: 34px; display: block; }
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 1.1rem 2rem;
+  background: linear-gradient(180deg, var(--wood) 0%, var(--wood-deep) 100%);
+  border-bottom: 3px solid var(--terracotta);
+  box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--gold-bright);
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 0.03em;
+}
+.brand em { color: var(--terracotta-bright); font-style: normal; }
+.brand-mark { filter: drop-shadow(0 0 6px rgba(212,175,55,0.55)); }
+
+.stage-nav { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.stage-pill {
+  font-size: 0.75rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(212,175,55,0.35);
+  color: var(--muted-light);
+  background: rgba(0,0,0,0.25);
+}
+.stage-pill.active {
+  color: var(--wood-deep);
+  background: linear-gradient(135deg, var(--gold-bright), var(--terracotta-bright));
+  border-color: var(--gold);
+  font-weight: 600;
+}
+
+.content {
+  flex: 1;
+  width: min(920px, 92vw);
+  margin: 2.5rem auto;
+}
+
+.card {
+  background: linear-gradient(160deg, var(--sandstone-light) 0%, var(--sandstone) 100%);
+  border: 1px solid var(--bamboo-dark);
+  border-top: 6px solid var(--terracotta);
+  border-radius: 10px 10px 14px 14px;
+  padding: 2rem;
+  box-shadow: 0 20px 40px rgba(43, 26, 15, 0.3), inset 0 0 60px rgba(255,255,255,0.15);
+  position: relative;
+  overflow: hidden;
+}
+.card::before {
+  /* faint bamboo-slat texture */
+  content: "";
+  position: absolute; inset: 0;
+  background-image: repeating-linear-gradient(90deg, rgba(74,46,24,0.05) 0 3px, transparent 3px 26px);
+  pointer-events: none;
+}
+
+h1, h2, h3 { color: var(--wood); font-family: "Palatino Linotype", Georgia, serif; margin-top: 0; }
+h1 { font-size: 1.9rem; }
+p { line-height: 1.6; color: var(--ink); }
+.lede { color: var(--muted); }
+
+a { color: var(--terracotta); }
+a.button, button, input[type=submit] {
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 8px;
+  border: 1px solid var(--terracotta);
+  background: linear-gradient(135deg, var(--terracotta-bright), var(--terracotta));
+  color: var(--sandstone-light);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: transform 0.1s ease, box-shadow 0.15s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+a.button:hover, button:hover, input[type=submit]:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(181,80,46,0.4);
+}
+button.secondary {
+  background: transparent;
+  color: var(--wood);
+  border-color: var(--bamboo-dark);
+}
+
+label { display: block; margin: 1rem 0 0.35rem; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+input[type=text], input[type=password] {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid var(--bamboo-dark);
+  background: rgba(255,255,255,0.55);
+  color: var(--ink);
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+}
+input:focus { outline: 2px solid var(--terracotta); }
+
+.result-box {
+  margin-top: 1.2rem;
+  padding: 0.9rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--bamboo-dark);
+  background: rgba(255,255,255,0.45);
+  color: var(--ink);
+  font-family: "Cascadia Code", "Fira Code", monospace;
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+  min-height: 1.2rem;
+}
+.result-box.ok { border-color: var(--ok); background: rgba(127,174,92,0.15); color: #2e4a26; }
+.result-box.err { border-color: var(--danger); background: rgba(181,80,46,0.12); color: #6b2f18; }
+
+.hint { font-size: 0.82rem; color: var(--muted); margin-top: 0.6rem; }
+.hint code { background: rgba(74,46,24,0.08); padding: 0.1rem 0.3rem; border-radius: 4px; }
+
+.device-list { list-style: none; padding: 0; margin: 1rem 0; }
+.device-list li {
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--bamboo-dark);
+  border-left: 3px solid var(--leaf);
+  border-radius: 6px;
+  margin-bottom: 0.4rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  background: rgba(255,255,255,0.35);
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  background: rgba(181,80,46,0.12);
+  border: 1px solid var(--terracotta);
+  color: var(--terracotta);
+  font-weight: 700;
+}
+
+.flag-box {
+  margin-top: 1rem;
+  padding: 1.1rem;
+  border-radius: 10px;
+  border: 1px dashed var(--gold);
+  background: linear-gradient(160deg, var(--wood), var(--wood-deep));
+  font-family: monospace;
+  font-size: 1.1rem;
+  color: var(--gold-bright);
+}
+
+.site-footer {
+  text-align: center;
+  padding: 1.5rem;
+  background: linear-gradient(180deg, transparent, rgba(43,26,15,0.15));
+  color: var(--wood);
+  font-size: 0.8rem;
+}
+
+.digit-inputs { display: flex; gap: 0.5rem; margin-top: 0.4rem; }
+.digit-inputs input {
+  width: 2.6rem;
+  text-align: center;
+  font-size: 1.4rem;
+  padding: 0.5rem 0;
+}
+
+code, .mono { font-family: "Cascadia Code", "Fira Code", monospace; }

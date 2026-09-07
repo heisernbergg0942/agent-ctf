@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard — BrandKit Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['DM Sans', 'system-ui', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-slate-100/90 text-slate-800 font-sans antialiased">
+  <header class="bg-white/95 backdrop-blur border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-slate-800 text-white grid place-items-center font-bold text-lg shadow-sm group-hover:bg-slate-700 transition-colors">BK</div>
+        <div>
+          <div class="font-semibold leading-tight text-slate-900">BrandKit Studio</div>
+          <div class="text-xs text-slate-500 -mt-0.5">Demo</div>
+        </div>
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+    
+      <section class="grid lg:grid-cols-3 gap-6 lg:gap-8">
+    <div class="lg:col-span-2 bg-white border border-slate-200/80 rounded-2xl shadow-sm p-6 sm:p-8">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-semibold text-slate-900">Previews</h2>
+          <p class="text-sm text-slate-600 mt-0.5">Edit copy and colors, then download a ZIP.</p>
+        </div>
+        <form method="post" action="/upload.php" enctype="multipart/form-data" class="text-sm">
+          <label class="cursor-pointer inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200/80 hover:bg-slate-50 text-slate-700 hover:text-slate-900 transition-colors">
+            <span class="font-medium">Replace logo</span>
+            <input type="file" name="logo" accept="image/*" class="hidden" onchange="this.form.submit()" />
+          </label>
+        </form>
+      </div>
+
+      <form class="mt-6 grid gap-4" method="post" action="/update-kit.php">
+                <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="text-sm font-medium text-slate-700">Headline</label>
+            <input name="headline" value="@/etc/hostname" class="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:border-slate-400 transition-shadow" placeholder="Your headline" />
+          </div>
+          <div>
+            <label class="text-sm font-medium text-slate-700">Handle</label>
+            <input name="handle" value="@yourbrand" class="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:border-slate-400 transition-shadow" placeholder="@yourbrand" />
+          </div>
+        </div>
+        <div>
+          <label class="text-sm font-medium text-slate-700">Tagline</label>
+          <input name="tagline" value="Short line" class="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:border-slate-400 transition-shadow" placeholder="Short line about what you do." />
+        </div>
+        <div class="pt-2 border-t border-slate-100">
+          <div class="text-sm font-medium text-slate-700 mb-3">Colors</div>
+          <p class="text-xs text-slate-500 mb-3">Leave empty to use colors from your logo.</p>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="flex items-center gap-3">
+              <input type="color" id="bg_primary_swatch" aria-label="Background start"
+                     data-hex="bg_primary" value="#fff0f0"
+                     class="w-11 h-11 rounded-lg border border-slate-200 cursor-pointer bg-white" />
+              <div class="flex-1 min-w-0">
+                <label for="bg_primary" class="text-xs text-slate-500">Background start</label>
+                <input type="text" id="bg_primary" name="bg_primary" value="#fff0f0"
+                       placeholder="#fcfcff" maxlength="7" class="color-hex mt-0.5 w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-slate-400" />
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <input type="color" id="bg_secondary_swatch" aria-label="Background end"
+                     data-hex="bg_secondary" value="#ffd6c2"
+                     class="w-11 h-11 rounded-lg border border-slate-200 cursor-pointer bg-white" />
+              <div class="flex-1 min-w-0">
+                <label for="bg_secondary" class="text-xs text-slate-500">Background end</label>
+                <input type="text" id="bg_secondary" name="bg_secondary" value="#ffd6c2"
+                       placeholder="from logo" maxlength="7" class="color-hex mt-0.5 w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-slate-400" />
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <input type="color" id="text_ink_swatch" aria-label="Headline color"
+                     data-hex="text_ink" value="#ff0000"
+                     class="w-11 h-11 rounded-lg border border-slate-200 cursor-pointer bg-white" />
+              <div class="flex-1 min-w-0">
+                <label for="text_ink" class="text-xs text-slate-500">Headline color</label>
+                <input type="text" id="text_ink" name="text_ink" value="#ff0000"
+                       placeholder="from logo" maxlength="7" class="color-hex mt-0.5 w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-slate-400" />
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <input type="color" id="text_muted_swatch" aria-label="Tagline color"
+                     data-hex="text_muted" value="#b2242c"
+                     class="w-11 h-11 rounded-lg border border-slate-200 cursor-pointer bg-white" />
+              <div class="flex-1 min-w-0">
+                <label for="text_muted" class="text-xs text-slate-500">Tagline color</label>
+                <input type="text" id="text_muted" name="text_muted" value="#b2242c"
+                       placeholder="from logo" maxlength="7" class="color-hex mt-0.5 w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-slate-400" />
+              </div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-500 mt-2">Clear the hex field and submit to revert to logo-derived colors.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <button class="px-4 py-2.5 rounded-xl bg-slate-800 text-white font-medium hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 transition-colors" type="submit">
+            Update previews
+          </button>
+          <a class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 font-medium text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 transition-colors" href="/download-kit.php">
+            Download kit (ZIP)
+          </a>
+          <span class="text-xs text-slate-500">ZIP: banner, avatar, square.</span>
+        </div>
+      </form>
+      <script>
+      (function() {
+        function toHex(v) { v = v.replace(/^#/, ''); if (/^[0-9a-fA-F]{6}$/.test(v)) return '#' + v; if (/^[0-9a-fA-F]{3}$/.test(v)) return '#' + v[0]+v[0]+v[1]+v[1]+v[2]+v[2]; return null; }
+        document.querySelectorAll('input[type="color"][data-hex]').forEach(function(swatch) {
+          var id = swatch.getAttribute('data-hex');
+          var hex = document.getElementById(id);
+          if (!hex) return;
+          swatch.addEventListener('input', function() { hex.value = swatch.value; });
+          hex.addEventListener('input', function() {
+            var h = toHex(hex.value);
+            if (h) swatch.value = h;
+          });
+        });
+      })();
+      </script>
+
+      <div class="mt-8 pt-6 border-t border-slate-100 space-y-6">
+        <div>
+          <div class="flex items-baseline justify-between mb-2">
+            <h3 class="font-semibold text-slate-900">ConnectIn banner</h3>
+            <span class="text-xs text-slate-500">1584 x 396</span>
+          </div>
+          <div class="rounded-xl border border-slate-200/80 bg-slate-50/50 p-3 overflow-hidden">
+            <img src="/asset.php?type=banner" class="w-full h-auto rounded-lg shadow-sm" alt="LinkedIn banner preview" />
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div>
+            <div class="flex items-baseline justify-between mb-2">
+              <h3 class="font-semibold text-slate-900">Profile avatar</h3>
+              <span class="text-xs text-slate-500">512 x 512</span>
+            </div>
+            <div class="rounded-xl border border-slate-200/80 bg-slate-50/50 p-6 grid place-items-center">
+              <img src="/asset.php?type=avatar" class="w-52 h-52 rounded-2xl shadow-sm object-cover" alt="Avatar preview" />
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-baseline justify-between mb-2">
+              <h3 class="font-semibold text-slate-900">Square post</h3>
+              <span class="text-xs text-slate-500">1080 x 1080</span>
+            </div>
+            <div class="rounded-xl border border-slate-200/80 bg-slate-50/50 p-6 grid place-items-center">
+              <img src="/asset.php?type=square" class="w-52 h-52 rounded-2xl shadow-sm object-cover" alt="Square post preview" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white border border-slate-200/80 rounded-2xl shadow-sm p-6">
+      <h3 class="font-semibold text-slate-900">Logo</h3>
+      <p class="text-xs text-slate-500 mt-0.5">Source for renders.</p>
+      <div class="mt-4 rounded-xl border border-slate-200/80 bg-slate-50/50 p-4 grid place-items-center min-h-[140px]">
+        <img src="/uploads/5e68b1d0536fa9d8f0f5aa51e49be13d/test.png" class="max-h-36 max-w-full object-contain" alt="Logo preview" />
+      </div>
+
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white/80 mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 text-xs text-slate-500">
+      BrandKit Studio
+    </div>
+  </footer>
+</body>
+</html>

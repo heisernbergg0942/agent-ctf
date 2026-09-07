@@ -1,0 +1,10 @@
+services:
+  chal:
+    build:
+      context: chal
+      dockerfile: Dockerfile
+    ports:
+      - 8080:8080
+    restart: unless-stopped
+    environment:
+      - RACK_ENV=production

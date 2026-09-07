@@ -1,0 +1,661 @@
+components:
+    schemas:
+        Booking:
+            properties:
+                booking_date:
+                    format: date
+                    type: string
+                booking_time:
+                    type: string
+                hours:
+                    type: integer
+                id:
+                    type: integer
+                price_cents:
+                    type: integer
+                station_label:{ type: string }
+                status:
+                    enum:
+                        - pending
+                        - accepted
+                        - rejected
+                        - cancelled
+                    type: string
+                zone_label:
+                    type: string
+            type: object
+        Error:
+            properties:
+                error:
+                    type: string
+            type: object
+        LoginRequest:
+            properties:
+                card_number:
+                    type: string
+                email:
+                    format: email
+                    type: string
+                password:
+                    type: string
+            type: object
+        LoginResponse:
+            properties:
+                access_token:
+                    type: string
+                expires_in:
+                    example: 900
+                    type: integer
+                refresh_token:
+                    type: string
+                role:
+                    enum:
+                        - USER
+                        - CASHIER
+                        - STOREMANAGER
+                    type: string
+            type: object
+        MenuItem:
+            properties:
+                category:
+                    enum:
+                        - Food
+                        - Snacks
+                        - Drinks
+                    type: string
+                emoji:
+                    type: string
+                id:
+                    type: string
+                name:
+                    type: string
+                price_cents:
+                    type: integer
+            type: object
+        Note:
+            properties:
+                author_id:
+                    type: integer
+                author_name:
+                    type: string
+                body:
+                    type: string
+                created_at:
+                    format: date-time
+                    type: string
+                id:
+                    type: integer
+                mine:
+                    type: boolean
+            type: object
+        Package:
+            properties:
+                id:
+                    type: string
+                minutes:
+                    type: integer
+                name:
+                    type: string
+                price_cents:
+                    type: integer
+                tag:
+                    type: string
+            type: object
+        RefreshRequest:
+            properties:
+                refresh_token:
+                    type: string
+            required:
+                - refresh_token
+            type: object
+        Session:
+            properties:
+                cost_cents:
+                    type: integer
+                ended_at:
+                    format: date-time
+                    nullable: true
+                    type: string
+                id:
+                    type: integer
+                live:
+                    type: boolean
+                minutes_granted:
+                    type: integer
+                minutes_left:
+                    type: integer
+                minutes_used:
+                    type: integer
+                started_at:
+                    format: date-time
+                    type: string
+                station_label:
+                    type: string
+                status:
+                    type: string
+            type: object
+        SqlResult:
+            properties:
+                columns:
+                    items:
+                        type: string
+                    type: array
+                duration_ms:
+                    type: integer
+                error:
+                    type: string
+                row_count:
+                    type: integer
+                rows:
+                    items:
+                        type: array
+                    type: array
+            type: object
+        SupportMessage:
+            properties:
+                body:
+                    type: string
+                created_at:
+                    format: date-time
+                    type: string
+                from_role:
+                    enum:
+                        - user
+                        - staff
+                    type: string
+                id:
+                    type: integer
+                read_at:
+                    format: date-time
+                    nullable: true
+                    type: string
+            type: object
+        UpdateMeRequest:
+            properties:
+                current_password:
+                    type: string
+                email:
+                    format: email
+                    type: string
+                name:
+                    type: string
+                password:
+                    type: string
+            type: object
+        UserMe:
+            properties:
+                active_station:
+                    nullable: true
+                    type: string
+                active_station_tier:
+                    nullable: true
+                    type: string
+                email:
+                    type: string
+                id:
+                    type: integer
+                name:
+                    type: string
+                role:
+                    type: string
+                tier:
+                    type: string
+                wallet_cents:
+                    type: integer
+            type: object
+    securitySchemes:
+        bearerAuth:
+            bearerFormat: JWT
+            scheme: bearer
+            type: http
+info:
+    description: |
+        REST API for OVERCLOCK — a cyber café management platform.
+        All endpoints are under `/api/v1/`.
+
+        **Authentication**: Bearer JWT (HS256, 15-minute access tokens).
+        Obtain tokens via `POST /api/v1/auth/login`.
+    title: OVERCLOCK Cyber Café API
+    version: 1.0.0
+openapi: 3.1.0
+paths:
+    /auth/login:
+        post:
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/LoginRequest'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/LoginResponse'
+                    description: Tokens issued
+                "401":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+                    description: Invalid credentials
+            security: []
+            summary: Authenticate and obtain tokens
+    /auth/logout:
+        post:
+            responses:
+                "204":
+                    description: Logged out
+            summary: Revoke all refresh tokens for the authenticated user
+    /auth/refresh:
+        post:
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/RefreshRequest'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/LoginResponse'
+                    description: New access token
+                "401":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+                    description: Refresh token invalid or expired
+            security: []
+            summary: Refresh access token using opaque refresh token
+    /cashier/bookings:
+        get:
+            parameters:
+                - in: query
+                  name: status
+                  schema:
+                    enum:
+                        - pending
+                        - accepted
+                        - rejected
+                        - cancelled
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                properties:
+                                    bookings:
+                                        items:
+                                            $ref: '#/components/schemas/Booking'
+                                        type: array
+                                type: object
+            summary: All booking requests (optionally filtered by status)
+    /cashier/bookings/{id}:
+        patch:
+            parameters:
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: integer
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            properties:
+                                action:
+                                    enum:
+                                        - accept
+                                        - reject
+                                    type: string
+                                station_id:
+                                    description: Required when action=accept
+                                    type: integer
+                            required:
+                                - action
+                            type: object
+                required: true
+            responses:
+                "200":
+                    description: Decision recorded
+                "409":
+                    description: Already decided
+            summary: Accept or reject a booking
+    /cashier/orders:
+        post:
+            responses:
+                "201":
+                    description: Order created
+            summary: Cashier-side POS order
+    /cashier/sql:
+        post:
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            properties:
+                                query:
+                                    type: string
+                            required:
+                                - query
+                            type: object
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/SqlResult'
+            summary: |
+                Raw SQL console — intentional CTF injection surface.
+                Only SELECT and UPDATE are permitted; mid-query semicolons are rejected.
+                No parameterization. Do not sanitize inputs beyond the prefix/semicolon check.
+    /cashier/stations:
+        get:
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                properties:
+                                    zones:
+                                        type: array
+                                type: object
+            summary: Zone/station map with live session data
+    /cashier/stations/{id}:
+        patch:
+            parameters:
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: integer
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            properties:
+                                status:
+                                    enum:
+                                        - maintenance
+                                        - idle
+                                    type: string
+                            required:
+                                - status
+                            type: object
+                required: true
+            responses:
+                "200":
+                    description: Updated
+                "404":
+                    description: Station not found
+            summary: Set a station status (maintenance / idle)
+    /cashier/support:
+        get:
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                properties:
+                                    conversations:
+                                        type: array
+                                type: object
+            summary: Support inbox — all member conversations
+    /cashier/support/{cid}:
+        get:
+            parameters:
+                - in: path
+                  name: cid
+                  required: true
+                  schema:
+                    type: integer
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                properties:
+                                    messages:
+                                        items:
+                                            $ref: '#/components/schemas/SupportMessage'
+                                        type: array
+                                type: object
+            summary: Fetch one conversation and mark user messages read
+        post:
+            parameters:
+                - in: path
+                  name: cid
+                  required: true
+                  schema:
+                    type: integer
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            properties:
+                                body:
+                                    type: string
+                            required:
+                                - body
+                            type: object
+                required: true
+            responses:
+                "201":
+                    description: Reply sent
+            summary: Reply to a support conversation
+    /cashier/topup:
+        post:
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            properties:
+                                amount_cents:
+                                    type: integer
+                                currency:
+                                    enum:
+                                        - USD
+                                        - KHR
+                                    type: string
+                                user_id:
+                                    type: integer
+                            required:
+                                - user_id
+                                - amount_cents
+                            type: object
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                properties:
+                                    user_id:
+                                        type: integer
+                                    wallet_cents:
+                                        type: integer
+                                type: object
+            summary: Cashier top-up a member's wallet
+    /graphql:
+        post:
+            description: |
+                Single endpoint for all GraphQL operations. Accepts a JSON body with a
+                `query` string and optional `variables` map. Requires Bearer JWT auth
+                (same token as the REST API). Per-IP rate limit: 5 req/s, burst 10.
+                Maximum query depth: 5.
+
+                **Available Queries**
+
+                ```graphql
+                me: User
+                packages: [Package]
+                bookableZones: [Zone]
+                ```
+
+                **Available Mutations**
+
+                ```graphql
+                updateMe(name: String, password: String, currentPassword: String): User
+                ```
+
+                **Types**
+
+                ```graphql
+                type User {
+                  name: String
+                  role: String
+                  walletCents: Int
+                  activeStation: String
+                  sessions: [StationSession]
+                  bookings: [Booking]
+                }
+
+                type StationSession {
+                  id: Int
+                  stationLabel: String
+                  startedAt: String
+                  endedAt: String
+                  minutesGranted: Int
+                  minutesUsed: Int
+                  costCents: Int
+                  status: String
+                  live: Boolean
+                }
+
+                type Package {
+                  id: String
+                  name: String
+                  minutes: Int
+                  priceCents: Int
+                  tag: String
+                }
+
+                type Zone {
+                  id: Int
+                  label: String
+                  tier: String
+                  rateCents: Int
+                }
+
+                type Booking {
+                  id: Int
+                  zoneLabel: String
+                  stationLabel: String
+                  bookingDate: String
+                  bookingTime: String
+                  hours: Int
+                  priceCents: Int
+                  status: String
+                }
+                ```
+            requestBody:
+                content:
+                    application/json:
+                        examples:
+                            me:
+                                summary: Fetch authenticated user profile
+                                value:
+                                    query: '{ me { name role walletCents activeStation } }'
+                            meWithSessions:
+                                summary: Fetch profile with session history
+                                value:
+                                    query: '{ me { name walletCents sessions { id stationLabel startedAt minutesGranted status live } } }'
+                            packages:
+                                summary: List available time packages
+                                value:
+                                    query: '{ packages { id name minutes priceCents tag } }'
+                            updateName:
+                                summary: Update display name
+                                value:
+                                    query: 'mutation { updateMe(name: "New Name") { name } }'
+                        schema:
+                            properties:
+                                query:
+                                    example: '{ me { name walletCents } }'
+                                    type: string
+                                variables:
+                                    additionalProperties: true
+                                    type: object
+                            required:
+                                - query
+                            type: object
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                properties:
+                                    data:
+                                        nullable: true
+                                        type: object
+                                    errors:
+                                        items:
+                                            properties:
+                                                message:
+                                                    type: string
+                                            type: object
+                                        type: array
+                                type: object
+                    description: GraphQL response (errors may still be present in the `errors` array)
+                "400":
+                    description: Malformed request body or query depth exceeded
+                "401":
+                    description: Missing or invalid Bearer token
+                "429":
+                    description: Rate limit exceeded
+            summary: GraphQL endpoint (member-facing read/write API)
+    /notes:
+        get:
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                properties:
+                                    notes:
+                                        items:
+                                            $ref: '#/components/schemas/Note'
+                                        type: array
+                                type: object
+            summary: Shared staff memo board (CASHIER+)
+        post:
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            properties:
+                                body:
+                                    type: string
+                            required:
+                                - body
+                            type: object
+                required: true
+            responses:
+                "201":
+                    description: Note created
+            summary: Create a note
+    /notes/{id}:
+        delete:
+            parameters:
+                - in: path
+                  name: id
+                  required: true
+                  schema:
+                    type: integer
+            responses:
+                "204":
+                    description: Deleted
+                "403":
+                    description: Forbidden
+            summary: Soft-delete a note (own notes for CASHIER; any note for STOREMANAGER)
+security:
+    - bearerAuth: []
+servers:
+    - url: /api/v1

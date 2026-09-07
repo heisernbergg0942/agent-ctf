@@ -1,0 +1,65 @@
+Signature-Version: 1.0
+Created-By: 1.0 (Android)
+SHA-256-Digest-Manifest: VZRN7AXHU5bEK36DSmuITrh+CpiLmn526sqvwHLRP9M=
+X-Android-APK-Signed: 2, 3
+
+Name: AndroidManifest.xml
+SHA-256-Digest: mmNR9HqBmZOl25GUAGemzFYw+dORSzHCYXzZFp5FNe0=
+
+Name: assets/decoy_config.dat
+SHA-256-Digest: rMX0OK2QJRtnsQebRoyYZeDnzK2/VM4yaQk7V+by38M=
+
+Name: classes.dex
+SHA-256-Digest: 8O9x+N6k8gRmJfecz3lmWznRWOld0MJMK58r1K6Oqdw=
+
+Name: lib/arm64-v8a/libparental.so
+SHA-256-Digest: pPUu8TvckE1AGeaMmU0n+YzWmwEUi48T+HY4TtfzsLA=
+
+Name: lib/armeabi-v7a/libparental.so
+SHA-256-Digest: aNkauIF8E4c1nOsjmXb5fgnTdaY2uKUylQCSHSQ+tWc=
+
+Name: lib/x86/libparental.so
+SHA-256-Digest: MJgrRL414Dj7ECGyXj6rhq4MVToFGqaq8Ujo9jKlYFY=
+
+Name: lib/x86_64/libparental.so
+SHA-256-Digest: Jl48j1457rbM+5h6p/k0OpdOicthwAQF6g8dtaxlby8=
+
+Name: res/drawable/ic_bg_splash.png
+SHA-256-Digest: 2c4PO34bQ0fQGM7bmvbKSocexBFHWubuAO+13kGQfAA=
+
+Name: res/drawable/ic_launcher.png
+SHA-256-Digest: tVdwHRJHCRFDHfGHGxh7LY385muWkGxX5y9Re/MhS4I=
+
+Name: res/drawable/ic_launcher_hdpi.png
+SHA-256-Digest: QQ1NjC0DHAWDcqKWvpuMrd5Us6vICTE6D9WHS+rh6YA=
+
+Name: res/drawable/ic_launcher_mdpi.png
+SHA-256-Digest: h9cenmmGVgZFfyg9FPIhtleHpgVnRLeqT1z2UHrsD6s=
+
+Name: res/drawable/ic_launcher_round.png
+SHA-256-Digest: u726iyJ9w6MHuDz8G78kDyoAWfLX0jA8DkKl8YdmwLw=
+
+Name: res/drawable/ic_launcher_xhdpi.png
+SHA-256-Digest: qklZZentdCI/lyvID+epCirthco2+MY1VRjD8AwJEtE=
+
+Name: res/drawable/ic_launcher_xxhdpi.png
+SHA-256-Digest: hMw6D3nw1KqVrqwWOjKSpu3sriAOWmeI5mPkT0bhiRI=
+
+Name: res/drawable/ic_launcher_xxxhdpi.png
+SHA-256-Digest: yw6ZiaUsSYMbLpwKFiRhQX/IfuiL/PHHhtp1dAjMTTA=
+
+Name: res/drawable/ic_notification.png
+SHA-256-Digest: B8xXoVApAJ8q64FMYesSKjwI2zaZtQCcgUeW4FvbCMA=
+
+Name: res/layout/activity_settings.xml
+SHA-256-Digest: x1zctmTjRbyY9al7s9SFAUk2Oz9Zx//X7vn3D/siigE=
+
+Name: res/values/colors.xml
+SHA-256-Digest: YV9TTotUqiOtKlJm62alB/uztWVROCftKlr4DODLxNI=
+
+Name: res/values/dimens.xml
+SHA-256-Digest: Z3oOBz1WZj8IXfZylVzOI2X2ouG+eTsS/krshtvloM4=
+
+Name: res/values/strings.xml
+SHA-256-Digest: 8lCjOkwGl6MDYbZ8flysyfzRGpBX1p7FV0pleTIn238=
+

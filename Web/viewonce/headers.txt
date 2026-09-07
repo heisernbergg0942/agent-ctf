@@ -1,0 +1,7 @@
+HTTP/1.1 200 OK
+Date: Thu, 03 Sep 2026 09:58:00 GMT
+Content-Type: application/json
+Content-Length: 220
+Connection: keep-alive
+Referrer-Policy: no-referrer
+

@@ -1,0 +1,9 @@
+HTTP/1.1 200 OK
+Date: Sat, 05 Sep 2026 09:18:54 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 13959
+Connection: keep-alive
+Set-Cookie: sid=3c47b193cc2ea21bc492c13606b1b956; Path=/; HttpOnly; SameSite=Lax
+ETag: W/"3687-lXeBT23JQ6M0X5Ni/Gv56EEEnvc"
+Referrer-Policy: no-referrer
+

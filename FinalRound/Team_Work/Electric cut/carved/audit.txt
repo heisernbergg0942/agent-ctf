@@ -1,0 +1,23 @@
+Foremost version 1.5.7 by Jesse Kornblum, Kris Kendall, and Nick Mikus
+Audit File
+
+Foremost started at Sat Aug 15 22:00:59 2026
+Invocation: foremost -q -i extracted/logo.img -o carved 
+Output directory: /home/kali/Documents/CNCC-2026/FinalRound/Team_Work/Electric cut/carved
+Configuration file: /etc/foremost.conf
+------------------------------------------------------------------
+File: extracted/logo.img
+Start: Sat Aug 15 22:00:59 2026
+Length: 64 MB (67108864 bytes)
+ 
+Num	 Name (bs=512)	       Size	 File Offset	 Comment 
+
+0:	00004068.png 	      71 KB 	    2082816 	  (1080 x 1350)
+Finish: Sat Aug 15 22:00:59 2026
+
+1 FILES EXTRACTED
+	
+png:= 1
+------------------------------------------------------------------
+
+Foremost finished at Sat Aug 15 22:00:59 2026

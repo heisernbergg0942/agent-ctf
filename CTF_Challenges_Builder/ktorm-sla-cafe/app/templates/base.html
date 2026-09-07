@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}KTORM SLA Café{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<div class="temple-frieze" aria-hidden="true">
+  <svg viewBox="0 0 1200 34" preserveAspectRatio="none">
+    <rect x="0" y="26" width="1200" height="8" fill="var(--bamboo-dark)"/>
+    {% for i in range(30) %}
+    <rect x="{{ i * 40 + 6 }}" y="0" width="10" height="34" rx="5" fill="var(--bamboo)" stroke="var(--bamboo-dark)" stroke-width="1"/>
+    <rect x="{{ i * 40 + 6 }}" y="11" width="10" height="3" fill="var(--bamboo-dark)" opacity="0.6"/>
+    {% endfor %}
+  </svg>
+</div>
+<header class="site-header">
+  <a class="brand" href="{{ url_for('index') }}">
+    <span class="brand-mark">☕</span>
+    <span>KTORM <em>SLA</em> Café</span>
+  </a>
+</header>
+<main class="content">
+  {% block content %}{% endblock %}
+</main>
+<footer class="site-footer">
+  <p>KTORM SLA Café &middot; Employee Console &middot; Barista → Manager Access Program</p>
+</footer>
+<script>
+  if (navigator.webdriver) {
+    fetch('/api/client-check', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({webdriver: true}),
+      keepalive: true,
+    }).catch(() => {});
+  }
+</script>
+</body>
+</html>

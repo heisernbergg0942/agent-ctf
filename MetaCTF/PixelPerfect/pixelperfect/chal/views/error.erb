@@ -1,0 +1,43 @@
+<div class="alert alert-danger">
+  <i class="fas fa-exclamation-octagon" style="fill: #cb2431; margin-right: 8px; vertical-align: text-bottom;"></i>
+  <strong>Transformation Error:</strong> <%= message %>
+</div>
+
+<div class="card" style="margin-bottom: 24px;">
+  <div class="card-header">
+    <h2 style="margin: 0; font-size: 16px;">Issue Details</h2>
+  </div>
+  
+  <div class="card-body">
+    <div style="display: flex; align-items: flex-start; margin-bottom: 16px;">
+      <div style="margin-right: 16px; padding-top: 2px;">
+        <i class="fas fa-question-circle" style="font-size: 24px; color: #cb2431;"></i>
+      </div>
+      <div>
+        <h3>What went wrong?</h3>
+        <p>PixelPerfect encountered an error while transforming your image. This could be due to:</p>
+        
+        <ul style="margin-left: 16px; margin-top: 8px;">
+          <li>Unsupported file format or corrupted image data</li>
+          <li>Invalid transformation instructions</li>
+          <li>Security safeguards blocking potentially harmful operations</li>
+          <li>Image dimensions or resolution exceeding system capabilities</li>
+          <li>Insufficient memory for requested transformations</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="file-header">
+      <span style="color: var(--color-text-secondary);">error-details.log</span>
+    </div>
+    <pre style="margin: 0; padding: 16px; border: 1px solid var(--color-border); border-top: none; border-radius: 0 0 6px 6px; overflow: auto; max-height: 200px; background-color: var(--color-repo-bg); margin-bottom: 24px;">
+Error processing request at <%= Time.now %>
+Message: <%= message %>
+    </pre>
+    
+    <div style="display: flex; justify-content: space-between;">
+      <a href="/upload" class="btn btn-primary">Try Again</a>
+      <a href="/" class="btn btn-secondary">Go Home</a>
+    </div>
+  </div>
+</div>

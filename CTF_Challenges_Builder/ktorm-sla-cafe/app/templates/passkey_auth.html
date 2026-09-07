@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Authenticate — KTORM SLA Café{% endblock %}
+{% block content %}
+<div class="card">
+  <span class="badge">Passkey Sign-In</span>
+  <h1>Authenticate With Your Passkey</h1>
+  <p class="lede">
+    Confirm your identity with the passkey you just registered to finish
+    clocking in.
+  </p>
+
+  <p><button id="auth-btn">Authenticate</button></p>
+  <div id="result" class="result-box" hidden></div>
+  <p class="hint">No passkey yet? <a href="{{ url_for('passkey_register_page') }}">Register one first →</a></p>
+</div>
+
+<script src="{{ url_for('static', filename='js/webauthn-client.js') }}"></script>
+<script>
+document.getElementById('auth-btn').addEventListener('click', async () => {
+  const box = document.getElementById('result');
+  box.hidden = false;
+  box.className = 'result-box';
+  box.textContent = 'Requesting assertion challenge...';
+  try {
+    const optRes = await fetch('/api/webauthn/auth/options', {method: 'POST'});
+    const optJson = await optRes.json();
+    if (!optRes.ok) { throw new Error(JSON.stringify(optJson)); }
+
+    const publicKey = prepareRequestOptions(optJson);
+    box.textContent = 'Waiting for authenticator...';
+    const credential = await navigator.credentials.get({publicKey});
+
+    box.textContent = 'Submitting assertion...';
+    const payload = assertionCredentialToJSON(credential);
+    const verifyRes = await fetch('/api/webauthn/auth/verify', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload)
+    });
+    const verifyJson = await verifyRes.json();
+    if (verifyJson.success) {
+      box.className = 'result-box ok';
+      box.textContent = 'Authenticated as ' + verifyJson.identity + '. Redirecting...';
+      setTimeout(() => window.location.href = verifyJson.next, 700);
+    } else {
+      box.className = 'result-box err';
+      box.textContent = JSON.stringify(verifyJson, null, 2);
+    }
+  } catch (err) {
+    box.className = 'result-box err';
+    box.textContent = 'Error: ' + err;
+  }
+});
+</script>
+{% endblock %}

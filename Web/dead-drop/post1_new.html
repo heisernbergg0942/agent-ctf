@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+        test1
+    </title>
+    <style>
+        :root {
+            --panel: #10141b;
+            --panel-2: #141a23;
+            --ink: #c8d3e2;
+            --muted: #66748a;
+            --line: #222b39;
+            --amber: #f2b04e;
+            --amber-dim: #9a7532;
+            --red: #e5484d;
+            --green: #46e0a0;
+            --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+        }
+
+        html,
+        body {
+            margin: 0;
+        }
+
+        body {
+            font-family: var(--mono);
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--ink);
+            padding: 0 0 48px;
+            background:
+                radial-gradient(1000px 520px at 50% -10%, #14202c 0%, transparent 60%),
+                repeating-linear-gradient(0deg, transparent 0 2px, rgba(0, 0, 0, .2) 2px 3px),
+                linear-gradient(180deg, #0b0e13, #070809);
+        }
+
+        .st-classbar {
+            font-size: 10.5px;
+            letter-spacing: .28em;
+            font-weight: 700;
+            color: #0a0b0f;
+            text-align: center;
+            padding: 4px 8px;
+            background: repeating-linear-gradient(45deg, var(--amber) 0 14px, #0a0b0f 14px 15px, var(--amber) 15px 28px);
+        }
+
+        .st-classbar b {
+            background: var(--amber);
+            padding: 2px 12px;
+            border-radius: 2px;
+        }
+
+        .st-drop {
+            position: relative;
+            max-width: 760px;
+            margin: 34px auto 0;
+            padding: 26px 26px 28px;
+            background: linear-gradient(180deg, var(--panel), var(--panel-2));
+            border: 1px solid var(--line);
+            border-radius: 5px;
+        }
+
+        .st-drop::before,
+        .st-drop::after {
+            content: "";
+            position: absolute;
+            width: 13px;
+            height: 13px;
+        }
+
+        .st-drop::before {
+            top: 8px;
+            left: 8px;
+            border-top: 2px solid var(--amber-dim);
+            border-left: 2px solid var(--amber-dim);
+        }
+
+        .st-drop::after {
+            bottom: 8px;
+            right: 8px;
+            border-bottom: 2px solid var(--amber-dim);
+            border-right: 2px solid var(--amber-dim);
+        }
+
+        .st-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 10.5px;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--muted);
+            padding-bottom: 14px;
+            margin-bottom: 6px;
+            border-bottom: 1px dashed var(--line);
+        }
+
+        .st-idtag {
+            color: #0a0b0f;
+            background: var(--amber-dim);
+            padding: 2px 9px;
+            border-radius: 2px;
+            font-weight: 700;
+        }
+
+        .st-drop h1 {
+            margin: 12px 0 4px;
+            font-size: clamp(24px, 5vw, 34px);
+            font-weight: 800;
+            letter-spacing: .01em;
+            color: #f4f7fb;
+            line-height: 1.08;
+            text-shadow: 0 0 20px rgba(242, 176, 78, .14);
+        }
+
+        .st-msg {
+            margin: 16px 0 8px;
+            padding: 16px;
+            color: var(--ink);
+            background: #0a0d12;
+            border: 1px dashed var(--line);
+            border-radius: 3px;
+        }
+
+        .st-msg :where(a) {
+            color: var(--amber);
+        }
+
+        .st-actions {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px dashed var(--line);
+        }
+
+        .st-actions button {
+            appearance: none;
+            cursor: pointer;
+            font-family: var(--mono);
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: var(--red);
+            background: transparent;
+            border: 2px solid var(--red);
+            border-radius: 4px;
+            padding: 10px 20px;
+        }
+
+        .st-actions button:hover {
+            background: var(--red);
+            color: #0a0b0f;
+        }
+
+        .st-foot {
+            max-width: 760px;
+            margin: 16px auto 0;
+            font-size: 10.5px;
+            letter-spacing: .1em;
+            color: var(--muted);
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .st-foot .redact {
+            background: #000;
+            color: #000;
+            border-radius: 2px;
+            padding: 0 7px;
+            box-shadow: inset 0 0 0 1px #1c1c1c;
+        }
+    </style>
+    <style>
+        body{background:red}
+    </style>
+</head>
+
+<body>
+    <div class="st-classbar"><b>TOP SECRET // COURIER EYES ONLY</b></div>
+
+    
+
+            <main class="st-drop">
+                <div class="st-head">
+                    <span class="st-idtag">DD-1</span>
+                    <span>Recovered drop · read-only</span>
+                </div>
+                <h1>
+                    test1
+                </h1>
+                <div class="st-msg"><b>hello</b> </div>
+                <div class="st-actions">
+                    <form method="post" action="/report">
+                        <input type="hidden" name="id" value="1">
+                        <button>&#9873; Flag for a courier</button>
+                    </form>
+                </div>
+            </main>
+
+            <div class="st-foot">
+                <span>PICKUP BEACON ACTIVE</span>
+                <span>FILE <span class="redact">████-████</span></span>
+            </div>
+
+            <img src="/px/1" width="1" height="1" alt="">
+</body>
+
+</html>

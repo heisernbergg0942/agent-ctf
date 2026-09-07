@@ -1,0 +1,17 @@
+HTTP/1.1 302 Found
+Date: Sat, 05 Sep 2026 09:19:03 GMT
+Content-Type: text/plain; charset=utf-8
+Content-Length: 29
+Connection: keep-alive
+Location: /post/1
+Vary: Accept
+Referrer-Policy: no-referrer
+
+HTTP/1.1 404 Not Found
+Date: Sat, 05 Sep 2026 09:19:03 GMT
+Content-Type: text/plain; charset=utf-8
+Content-Length: 9
+Connection: keep-alive
+ETag: W/"9-CUt2O0z8wLBeXQQFgc1RPDyggGc"
+Referrer-Policy: no-referrer
+
