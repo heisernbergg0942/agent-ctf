@@ -594,6 +594,75 @@ print(f"FLAG: CSCV2026{{b1rd5_4r3nt_r34l_th3y_ch4rg3_0n_p0w3r_l1n3s}}")
 
 ---
 
+## 9. Lacuna Research Vault — Crypto (LPN / Syndrome Decoding)
+
+**Category:** Crypto, remote TCP (`crypt02-*:1337`, TLS)
+**Flag:** `CSCV2026{7He_mi55ing_Bi75_leFt_a_syndR0M3}`
+
+### The problem
+`chall.py` builds a **fresh instance on every connection**:
+
+```python
+DOMAIN = b"lacuna/matrix/v1\x00"
+stream = hashlib.shake_256(DOMAIN + seed).digest(SAMPLES * KEY_BYTES)   # 512 x 256
+rows   = [int.from_bytes(stream[i:i+32], "little") for i in range(0, len(stream), 32)]
+labels = Σ (((row & key).bit_count() & 1) << i) ^ noise                  # noise weight 36
+```
+
+The archive hands out `seed` and `labels`, i.e. `A` (512×256) and `b = A·x + e`
+where `x` is the 256-bit master key and `e` is a **weight-36** error vector.
+It is **Learning Parity with Noise / Syndrome Decoding** for `(n,k,w) = (512,256,36)`,
+with no structure to exploit — `A` is raw SHAKE256 output and the service rerolls
+the seed until `rank(rows) == 256`. The archive is *rereadable but not resamplable*,
+and the key is per-connection, so the connection must stay open through the solve.
+
+### The thinking
+Any **left-null-space** vector `h` of `A` (`h·A = 0`) annihilates `x`:
+`h·(A·x + e) = h·e`, so `h·b = h·e`. Build `H` = left null space of `A` (256×512) by
+GF(2) elimination on `[A | I]` (keep rows whose `A`-part reduces to zero), then
+`s = H·b`. The task collapses to: **find a weight-36 `e` with `H·e = s`.**
+
+Costing the attack: Prange needs ≈2^38 info-set iterations (~−37.9 log2 success),
+Lee–Brickell (p≥1) is worse, and the optimum is Stern / May–Ozerov at ≈2^48.7
+bit-ops (per `CryptographicEstimators`: permutations ≈2^22.7, lists ≈2^13,
+r=6, p=2, l=13). Sage's `LeeBrickellISDAlgorithm` actually loses to Prange on these
+parameters, so the solve uses the optimized C++ `FloydZ/decoding` library.
+
+### The steps
+1. Capture one live archive; compute `H` and `s` from `seed`/`labels`.
+2. Emit a header `n=512, k=256, w=36, h=<256×512 bitstring>, s=<256-bit string>` and a
+   GTest runner with `ConfigISD{.n=512,.k=256,.q=2,.w=36,.p=2,.l=13,.c=0,.threads=1}`,
+   `ConfigStern{config, 16}`.
+3. The library's RNG is a fixed-seed `xorshf96` and its permutation path consumes
+   `fastrandombytes_uint64()` — so seed each worker distinctly (`random_seed(sd)`) and
+   run 8 of them; identical seeding would make all workers redo the same search.
+4. First worker to print `CORRECT=1` / `SOL=<512 bits>` gives `e`; verify `H·e == s`
+   and `wt(e) == 36`.
+5. Solve `A·x = b ⊕ e` over GF(2) by reducing `[A | b⊕e]` to RREF (A has full column
+   rank, so `x` is unique).
+6. Submit `2` + the 64-hex little-endian key on the **same open socket** → `Vault opened!`
+
+The flag text confirms the intended path exactly: *"The missing bits left a syndrome."*
+
+### Reproduce
+```bash
+python3 solve.py --instance instance.json          # offline from a captured archive
+python3 solve.py --host HOST --port 1337 --tls --np 8
+```
+
+`solve.py` implements `matrix`, `left_null_space`, `solve_linear`, the ISD driver
+(`isd_solve`, which writes the header, builds, and launches the parallel searches),
+the TLS `Conn` client, and the submit step.
+
+### Pitfalls seen
+- The `crypt02-*` / `pwn02-*` hostnames kept recycling to a Go ingress
+  (`400 Bad Request` on every SNI) — the instance simply had no TCP backend attached;
+  the final flag was confirmed by the team's submission rather than a fresh remote rerun.
+- A naive single-pass RREF in `solve_linear` returns wrong keys; the pivot columns must
+  be cleared high→low.
+
+---
+
 ## Summary table
 
 | # | Challenge | Category | Core technique |
@@ -606,3 +675,4 @@ print(f"FLAG: CSCV2026{{b1rd5_4r3nt_r34l_th3y_ch4rg3_0n_p0w3r_l1n3s}}")
 | 6 | LLM Security Lab | Web/LLM | 10 distinct attack classes, each replayed identically pre/post its specific defense |
 | 7 | Inoffice (News) | Web | SSRF used to satisfy an IP allowlist from "inside" + pickle blocklist bypass |
 | 8 | Weirdo | Misc/Forensics | CRC-repairable decoy data with an explicit red herring; real answer needs visualization, not text parsing |
+| 9 | Lacuna Research Vault | Crypto | LPN → syndrome decoding (left null space), Stern ISD with per-worker RNG seeding, GF(2) RREF key recovery |

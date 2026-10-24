@@ -16,19 +16,12 @@ core.*
 .playwright-cli/
 hydra.restore
 
-# Large/common local cracking artifacts
-rockyou.txt
-hashcat_run.log
-
 # Derived extraction output (original evidence stays tracked)
 extracted/
 
 # Scratch space — never commit
 tmp/
 
-# Large forensic containers kept locally, not in Git
-*.ad1
-*.mem
 FirstRound/Forensice/Chall/ClickFix/evidence1.zip
 FirstRound/Forensice/Chall/SivGech/foren1.zip
 
@@ -62,3 +55,51 @@ CTF_Challenges_Builder/ctfd-deploy/venv/
 
 # Browser cookies — never commit
 FinalRound/Team_Work/EcapeHacker/gdrive_cookies.txt
+
+# ---- Maintenance hardening (added 2026-10-07) ----
+# Generic large-evidence patterns. These bloated .git to 20G before being
+# ignored case-by-case; match by extension so new challenges are covered
+# automatically. Original small artifacts stay tracked.
+*.mem
+*.dmp
+*.raw
+*.E01
+*.e01
+*.ad1
+*.7z.[0-9][0-9][0-9]
+*.vmem
+*.vmdk
+*.sav
+
+# Editor/vault scratch stubs (Obsidian canvases, empty bases)
+Untitled*
+*.canvas
+*.base
+
+# Agent/tool scratch output
+agent.pyc
+_tmp_opencode_*
+*.pyc
+
+# Python virtualenvs anywhere (not just the one path)
+**/venv/
+**/.venv/
+
+# Wordlists are regenerable and huge
+wordlists/
+*combined_wordlist.txt
+wordlist_*.txt
+
+# Exceptions: small genuine challenge artifacts caught by the broad
+# patterns above. Ignore rules don't untrack, but these negations keep
+# intent explicit so a future `git add` still picks them up.
+!FinalRound/Web/Chall/CyberCafe/index.raw
+
+# dsh web prep (local sandbox workarounds: npx cache + DSH_HOME)
+.npm-cache/
+.dsh-prep/
+
+# ShowDowntime local toolchain (large / regenerable)
+ShowDowntime/.venv/
+ShowDowntime/tools/sigma/
+ShowDowntime/tools/chainsaw/
