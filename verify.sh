@@ -17,6 +17,15 @@ run() {
 }
 
 # 1. Syntax-check every solver script
+#
+# Redirect bytecode out of the tree: a few challenge dirs contain root-owned
+# __pycache__/ left behind by an earlier sudo run, which makes py_compile fail
+# with EACCES even though the source is perfectly valid. PYTHONPYCACHEPREFIX
+# sends all .pyc writes to a scratch dir, so the check tests syntax only.
+PYCACHE_DIR="$(mktemp -d "${TMPDIR:-/tmp}/ctf-verify-pycache.XXXXXX")"
+trap 'rm -rf "$PYCACHE_DIR"' EXIT
+export PYTHONPYCACHEPREFIX="$PYCACHE_DIR"
+
 echo "--- Syntax check (py_compile) ---"
 while IFS= read -r f; do
     run python3 -m py_compile "$f"

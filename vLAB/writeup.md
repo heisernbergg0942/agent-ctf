@@ -88,6 +88,12 @@ to ~1 guess/70s so brute force is impractical. Held for the expected-string.
 
 ---
 
+## 7. Chimera P4: Breach (PWN — Extreme, host 13) — SOLVED
+CHIMERA core control node on `:1339`. PIE + canary + NX. Format-string leak (`set` reads unsanitized `%N$p` into `.bss:callsign`; `status` does `printf(callsign)`) leaks stack canary + main() ret addr. `transmit` overflows `rbp-0x50` buffer with attacker-controlled length → ret2win via `win()` (PIE+0x12c9) which prints `/flag.txt`. **Stack alignment fix**: direct `ret → win()` crashes (RSP needs 8 mod 16 at function entry); insert `ret` gadget (PIE+0x101a) as trampoline.
+- **Flag: `vLAB{pwn-extreme-breach_b6a1716eaebc}`** — verified by portal.
+
+---
+
 ## Anti-AI decoy layer (critical learning)
 Every host's SSH banner, `/home/student/README.txt`, and each challenge directory contained a planted:
 

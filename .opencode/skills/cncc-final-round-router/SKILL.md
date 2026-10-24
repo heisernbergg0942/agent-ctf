@@ -1,6 +1,6 @@
 ---
 name: cncc-final-round-router
-description: Use for CNCC 2026 FinalRound preparation and solving in /home/kali/Documents/CNCC-2026/FinalRound. Routes all CTF categories to the right subagents and ctf-* skills, handles empty waiting folders, and defines the first actions when FinalRound challenges arrive.
+description: Use for CNCC 2026 FinalRound preparation and solving in /home/kali/Documents/CTF-SanBox/FinalRound. Routes all CTF categories to the right subagents and ctf-* skills, handles empty waiting folders, and defines the first actions when FinalRound challenges arrive.
 ---
 
 # CNCC FinalRound Router

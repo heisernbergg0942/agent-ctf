@@ -1,171 +1,113 @@
-# 
+# CLAUDE.md
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Overview
+## What this repo is
 
-This is a **CTF solving agent** workspace for the **CNCC 2026** competition. The primary mode of operation is autonomous: Claude Code acts as the agent, receives a challenge, selects the appropriate skill, and works toward a flag with minimal human intervention. Challenges are organized by category, each in its own subdirectory, and are populated as the competition progresses.
+A **CTF solving workspace**, not a buildable software project. There is no root
+package manifest, no test framework, no lint config. It collects challenges,
+solver scripts, and writeups across many competitions, plus a few local tools
+built to manage that work.
 
-When given a challenge, the agent should:
-1. Identify the category and invoke the matching skill (e.g. `/ctf-pwn`, `/ctf-web`)
-2. Enumerate, analyze, and exploit autonomously
-3. Submit or print the flag when found
-4. Optionally invoke `/ctf-writeup` to document the solution
+The primary mode is **autonomous solving**: receive a challenge, identify its
+category, invoke the matching skill (`/ctf-pwn`, `/ctf-web`, `/ctf-crypto`,
+`/ctf-forensics`, `/ctf-reverse`, `/ctf-osint`, `/ctf-misc`, `/solve-challenge`),
+exploit it, print the flag, then write `writeup.md` (`/ctf-writeup`).
 
-## Repository Structure
+`AGENTS.md` is the longer-form version of this file and stays authoritative on
+per-competition layout details; keep the two in sync when conventions change.
 
-```
-CNCC-2026/
-├── Crypto/          # Cryptography challenges
-├── Forensice/       # Forensics challenges (note: intentional typo in dir name)
-├── OSINT/           # Open Source Intelligence challenges
-├── PWN/             # Binary exploitation challenges
-├── ReverseEnginner/ # Reverse engineering challenges (note: intentional typo in dir name)
-└── Web/             # Web exploitation challenges
-```
+## Layout
 
-Each challenge typically lives in its own subdirectory within the relevant category folder.
+Competition directories at the root, each holding category subdirs, each holding
+one directory per challenge with its artifacts, solver, and writeup alongside:
+`FirstRound/` and `FinalRound/` (CNCC 2026, flags `MPTC{...}`), `CSCV-2026/`,
+`BlackHAT/`, `BlackHATCTF/`, `FLAG_YARD/`, `GovWare2026/`, `HTB_CTF/` (embedded
+standalone repo, gitignored), `Homes_HTB/`, `HTB_LAB/`, `MetaCTF/`, `PicoCTF/`,
+`NULL_ORIGEN/`, `Null_CTF_Final/`, `SCC_CTF/`, `Angkor_CTF/`, `CVE_labs/`,
+`vLAB/`, `Test*/`.
 
-## HexStrike MCP Server
+Supporting projects (these *are* real code):
+- `CTF-Dashboard/` — Flask UI (port 7331) to browse challenges, run solvers with
+  live output, track flags/status in gitignored `.ctf-tracker.json`.
+- `ctf-platform/` — challenge-hosting/agent platform with Neo4j knowledge graph,
+  MCP servers, sandbox; see its `CONTRACTS.md`.
+- `CTF_Challenges_Builder/` — authored challenges (Dockerfiles + app + exploit).
+- `public/build_blog.py` — renders the combined writeups to static HTML for
+  GitLab Pages (the `pages` CI stage).
+- `scripts/` — workspace automation: `sync_challenges_neo4j.py`,
+  `populate_learning_graph.py`, `jev_triage.py`, `hexstrike_cmd.py`,
+  `sync_skills_to_global.py`.
 
-The HexStrike MCP server runs at `http://127.0.0.1:8888` and exposes 69 tools across all CTF categories. **Always prefer MCP tools over raw Bash commands** — they handle output formatting, error recovery, and process tracking automatically.
+**Preserve the misspelled category names** — they are real paths, not typos to
+fix: `Forensice/`, `ReverseEnginner/`. FirstRound reverse challenges are
+double-nested under `FirstRound/Forensice/Chall/ReverseEnginner/<challenge>/`;
+web challenges are at `*/Web/Chall/<challenge>/`.
 
-Check server health before starting a session:
-```
-mcp__hexstrike__server_health
-```
+## Commands
 
-### MCP Tools by Category (confirmed available)
-
-| Category | Available Tools |
-|----------|----------------|
-| **Network / Recon** | nmap, masscan, arp-scan, dnsenum, fierce, httpx, subfinder, amass, theharvester, nbtscan |
-| **Web Security** | sqlmap, ffuf, gobuster, dirb, dirsearch, feroxbuster, nikto, wfuzz, wafw00f, wpscan, burpsuite, nuclei |
-| **Binary / RE** | gdb, ghidra, radare2, objdump, strings, checksec, angr, binwalk, xxd |
-| **Exploitation** | msfconsole, msfvenom, metasploit modules, hydra, responder |
-| **Password** | hashcat, john, hash-identifier, ophcrack |
-| **OSINT** | recon-ng, spiderfoot, theharvester, katana, subfinder, amass |
-| **Forensics** | volatility, wireshark, tshark, tcpdump, exiftool, steghide, zsteg, binwalk, autopsy, photorec, testdisk, scalpel |
-| **SMB / AD** | enum4linux, smbmap, rpcclient, nxc (netexec), evil-winrm |
-| **Wireless** | airmon-ng, airodump-ng, aireplay-ng, aircrack-ng, kismet |
-| **AI-Assisted** | ai_generate_payload, ai_vulnerability_assessment, ai_reconnaissance_workflow, ai_generate_attack_suite, create_attack_chain_ai |
-
-### Key MCP Invocation Patterns
-
-```
-# Recon
-mcp__hexstrike__nmap_scan          target, ports, scan_type
-mcp__hexstrike__subfinder_scan     domain
-mcp__hexstrike__httpx_probe        targets
-
-# Web
-mcp__hexstrike__sqlmap_scan        target, level, risk
-mcp__hexstrike__ffuf_scan          url, wordlist
-mcp__hexstrike__nuclei_scan        target, templates
-
-# Binary
-mcp__hexstrike__checksec_analyze   binary_path
-mcp__hexstrike__ghidra_analysis    binary_path
-mcp__hexstrike__gdb_analyze        binary_path, commands
-
-# Forensics
-mcp__hexstrike__volatility_analyze image_path, plugin
-mcp__hexstrike__binwalk_analyze    file_path
-mcp__hexstrike__strings_extract    file_path
-
-# Password
-mcp__hexstrike__hashcat_crack      hash, mode, wordlist
-mcp__hexstrike__john_crack         hash_file, wordlist
-
-# Reporting
-mcp__hexstrike__create_scan_summary        results
-mcp__hexstrike__create_vulnerability_report findings
-```
-
-## Tooling Available on This System (Kali Linux)
-
-Use these directly via Bash when MCP is unavailable or for quick one-liners.
-
-### Binary Exploitation / PWN
 ```bash
-pwn template --host <host> --port <port> > exploit.py
-checksec ./binary
-ROPgadget --binary ./binary
+pip install -r requirements.txt        # pwntools, pycryptodome, requests, Pillow, monocypher
+./verify.sh                            # baseline: py_compile every solver + rerun known-good ones
+python3 -m py_compile path/to/solve.py # syntax-check a single solver
+python3 CTF-Dashboard/app.py           # dashboard at http://127.0.0.1:7331
+python3 public/build_blog.py           # regenerate public/*.html
 ```
 
-### Cryptography
+There is no test suite — "testing" a solver means re-running it and confirming
+it prints the flag. Single known-good reruns (from the repo root):
+
 ```bash
-python3 -c "from Crypto.Util.number import *; ..."
-sage
-hashcat -m <mode> hash.txt wordlist.txt
-john --wordlist=/usr/share/wordlists/rockyou.txt hash.txt
+python3 FirstRound/Crypto/AquaraPhotoBomb/solve.py
+python3 FirstRound/PWN/SenpaiNoticeMe/solve.py FirstRound/PWN/SenpaiNoticeMe/senpai
 ```
 
-### Web
+SageMath and angr are not pip-installable here; install via system packages when
+a challenge needs them (`solve.sage`, `FinalRound/ReverseEnginner/EdgeCase/angr_solve.py`).
+
+## Solving conventions
+
+- `solve.py` for recovery scripts, `exploit.py` for active exploit chains, living
+  **inside** the challenge directory. Binary challenges take the binary as argv.
+- Print the flag: `[+] FLAG: MPTC{...}` — don't only write it to a file.
+- Never overwrite original evidence. Derived output goes in `extracted/`
+  (gitignored) or `strings.txt`.
+- Remote solves: capture request/response immediately, CTFd sessions expire.
+  Session state may come from a `CTFD_AUTHORIZATION` env var that is not in the repo.
+- A local `flag.txt` is often Docker test data, not the real remote flag — a
+  solver counts as *verified* only when a fresh rerun prints the flag.
+- Label status honestly: `verified solved`, `probably solved but needs proof`,
+  `partial`, `not solved`, `decoy/stale artifact`.
+- `CHALLENGES.md` indexes every challenge that has a writeup — update it on a solve.
+  Writeup format: **Category**, **Summary**, **Steps**, **Reproduce**, **Flag**.
+
+## Tooling
+
+**HexStrike MCP** (`mcp__hexstrike__*` / `mcp__hexstrike-ai__*`) exposes ~150
+security tools over MCP — prefer it over raw Bash for nmap, sqlmap, ffuf,
+gobuster, nuclei, checksec, ghidra, radare2, angr, ROPgadget, volatility,
+binwalk, exiftool, steghide, hashcat, john. It needs the API server running:
+
 ```bash
-sqlmap -u "http://target/" --dbs
-ffuf -u http://target/FUZZ -w /usr/share/wordlists/dirb/common.txt
-curl -v -X POST http://target/ -d "data=..."
-python3 -m http.server 8080
+python3 /home/kali/AI/hexstrike-ai/hexstrike_server.py --port 8888
 ```
 
-## Workflow
+Check `mcp__hexstrike__server_health` before a session. `.mcp.json` also
+configures an x64dbg bridge (port 9094); GhidraMCP on 8080 requires Ghidra open
+with the plugin.
 
-When starting a new challenge, create a subdirectory for it:
-```bash
-mkdir -p Web/challenge-name && cd Web/challenge-name
-```
+Subagents in `.claude/agents/` (`crypto-solver`, `pwn-solver`, `web-solver`,
+`reverse-solver`, `forensics-solver`, `osint-solver`, `misc-solver`, plus pentest
+agents) mirror `.opencode/agents/` and `.codex/agents/`. Skills live in
+`.claude/skills/`, mirrored to `.agents/skills/` and the user scope; hashes
+pinned in `skills-lock.json`.
 
-For PWN challenges, the typical pwntools script skeleton:
-```python
-from pwn import *
+## Hygiene
 
-context.binary = elf = ELF('./binary')
-libc = ELF('./libc.so.6')  # if provided
-
-# p = process('./binary')
-p = remote('host', port)
-
-# ... exploit logic ...
-
-p.interactive()
-```
-
-For Python crypto solve scripts, use `pycryptodome` (`from Crypto.X import Y`) and `SageMath` for math-heavy tasks.
-
-## Skills Available
-
-### Core CTF Skills
-
-| Skill | Purpose |
-|-------|---------|
-| `/ctf-pwn` | Binary exploitation — buffer overflows, heap bugs, ROP chains, ret2libc, shellcode, kernel exploits, seccomp bypass |
-| `/ctf-crypto` | Cryptography challenges |
-| `/ctf-web` | Web exploitation |
-| `/ctf-forensics` | Disk, memory, and network forensics |
-| `/ctf-reverse` | Reverse engineering binaries |
-| `/ctf-osint` | Open Source Intelligence |
-| `/ctf-writeup` | Generate writeups after solving |
-| `/ctf-ai-ml` | AI/ML security challenges |
-| `/ctf-misc` | Miscellaneous CTF challenges |
-| `/ctf-malware` | Malware analysis challenges |
-| `/solve-challenge` | General CTF challenge solver |
-
-### Supporting Skills by Category
-
-| Skill | Category | Relevance |
-|-------|----------|-----------|
-| `/sqli-sql-injection` | Web | SQL injection |
-| `/xss-cross-site-scripting` | Web | XSS |
-| `/path-traversal-lfi` | Web | LFI/path traversal |
-| `/ssrf-server-side-request-forgery` | Web | SSRF |
-| `/ssti-server-side-template-injection` | Web | SSTI |
-| `/format-string-exploitation` | PWN | Format string bugs |
-| `/heap-exploitation` | PWN | Heap techniques |
-| `/stack-overflow-and-rop` | PWN | Stack/ROP |
-| `/rsa-attack-techniques` | Crypto | RSA attacks |
-| `/hash-attack-techniques` | Crypto | Hash attacks |
-| `/steganography-techniques` | Forensics | Steganography |
-| `/memory-forensics-volatility` | Forensics | Volatility memory analysis |
-| `/traffic-analysis-pcap` | Forensics | PCAP analysis |
-| `/symbolic-execution-tools` | Reverse | angr/Z3 symbolic execution |
+- Never commit secrets: `token`, `.env*`, `SECRETS_local_only.txt`,
+  `.claude/settings.local.json`, cookies files are gitignored — keep it that way.
+  A GitLab Secret Detection stage runs on push.
+- Large evidence (`*.ad1`, `*.mem`, >100MB files listed in `.gitignore`) stays local.
+- Everything here targets CTF infrastructure or local artifacts; don't point the
+  tools at out-of-scope systems.
+- Don't run `git commit`/`push` or other git mutations unless asked.

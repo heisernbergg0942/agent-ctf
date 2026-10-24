@@ -1,6 +1,6 @@
 ---
 name: cncc-challenge-workflow
-description: Use for CNCC 2026 challenge solving in /home/kali/Documents/CNCC-2026 when triaging, exploiting, verifying, or writing up FirstRound, FinalRound, PicoCTF, or HTB_CTF challenges. Enforces repo path quirks, proof hygiene, solver artifact conventions, and verified/partial status labeling.
+description: Use for CNCC 2026 challenge solving in /home/kali/Documents/CTF-SanBox when triaging, exploiting, verifying, or writing up FirstRound, FinalRound, PicoCTF, or HTB_CTF challenges. Enforces repo path quirks, proof hygiene, solver artifact conventions, and verified/partial status labeling.
 ---
 
 # CNCC Challenge Workflow
@@ -87,6 +87,39 @@ Every solved challenge should have `writeup.md` with:
 Include concrete commands and only necessary output. For remote web or pwn
 challenges, capture request/response or exploit output immediately because
 sessions and services expire.
+
+## Delegation Discipline (learned 2026-10-16: 5 parallel subagents, 4/23 flags, 2 stalled >1hr, 1 dead instance)
+
+Subagents are a scout for the abstract remainder, not a substitute for solving. Cold-starting
+a fresh agent on a whole challenge directory wastes its first N calls rediscovering context
+you already read, and it has no sense of a live clock.
+
+1. **Recon it yourself first.** Open every file in the challenge root, run the low-cost
+   triage commands above, and identify the concrete sub-question (which oracle, which byte
+   offset, which math primitive) before dispatching anything. Never hand a cold directory
+   and "solve this" to a subagent as step one — that is how REV01 spent 115 calls on Ghidra
+   setup and CRYPT02 looped for 75 minutes with nothing to show.
+2. **Live/remote instances die faster than agents finish.** rCTF/FlagYard-style instances
+   expire in 10–45 minutes; a background subagent call can run 60–120 minutes uninterrupted.
+   If the target is a live URL/socket with a TTL, solve the live interaction yourself
+   (get the leak, forge the cookie, pop the shell) and delegate only the offline piece
+   (crypto derivation, static RE, firmware parsing) that survives instance expiry.
+3. **Give every dispatch an explicit budget in the goal text**, e.g. "stop and report
+   after ~20 tool calls or 15 minutes even if incomplete; do not loop indefinitely on
+   brute force." Agents without a stated budget default to grinding until the harness
+   kills them, and you get `status=interrupted` with zero summary instead of a usable
+   partial result.
+4. **One sub-question per dispatch, not "solve the whole challenge."** Fan-out works when
+   each task is independent and scoped (e.g. "derive the IV for this known plaintext"),
+   not when five agents each restart full recon on five different challenge trees in
+   parallel — that multiplies the cold-start cost instead of parallelizing real work.
+5. **Treat every returned summary as unverified until you reproduce it.** A subagent
+   claiming "exploit chain fully functional" while the live instance expired mid-run is a
+   real thing that happened (WEB01) — it's not lying, but its confidence is not proof.
+   Re-run the solver against the current instance yourself before reporting a flag found.
+6. **If an agent reports `status=interrupted` with no summary, don't re-dispatch the
+   identical task** — read its last partial output (or the transcript path it gives you)
+   first and either continue from that checkpoint or switch to doing it directly.
 
 ## Delegation Map
 

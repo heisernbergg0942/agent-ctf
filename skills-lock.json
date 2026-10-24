@@ -13,7 +13,7 @@
       "skillPath": "ctf-crypto/SKILL.md",
       "computedHash": "ab5658d757d08c88ad6cc79f4457560ed9fdbfe9632aec18d7f7280df00a3348"
     },
-    "ctf-forensics": {                                                                                                                                                                                                                                                                                            
+    "ctf-forensics": {
       "source": "ljagiello/ctf-skills",
       "sourceType": "github",
       "skillPath": "ctf-forensics/SKILL.md",
@@ -60,6 +60,18 @@
       "sourceType": "github",
       "skillPath": "ctf-writeup/SKILL.md",
       "computedHash": "5a412a583dcfddf93378191529dafcbe64512cd1ec7bffc0bd5cf2f9aaf30f81"
+    },
+    "ego-browser": {
+      "source": "citrolabs/ego-lite",
+      "sourceType": "github",
+      "skillPath": "skills/ego-browser/SKILL.md",
+      "computedHash": "23a8fee0136d0498d8bc72c9d182023795ebf01470f7778e6556c83306e871a0"
+    },
+    "reverse-engineer-anything": {
+      "source": "morluto/rea",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/reverse-engineer-anything/SKILL.md",
+      "computedHash": "a1d2e420247cbe958888b53a9472a3112584d611169d20e47af40c05c6e9fb6b"
     },
     "solve-challenge": {
       "source": "ljagiello/ctf-skills",

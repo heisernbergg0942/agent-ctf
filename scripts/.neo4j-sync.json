@@ -1,0 +1,1408 @@
+{
+ "pushed": {
+  "FLAG_YARD/NOSJ": {
+   "flag": "FlagY{9b20caa52d94a51f092de0214b7b48e0}",
+   "category": "web",
+   "ts": 1789458064326,
+   "competition": "FlagYard"
+  },
+  "FLAG_YARD/OhMyPatch": {
+   "flag": "FlagY{e01345a53020309f4424edbeadb4632a}",
+   "category": "web",
+   "ts": 1789458064346,
+   "competition": "FlagYard"
+  },
+  "FLAG_YARD/Pooking": {
+   "flag": "FlagY{00aedc79a867c4e70ffff7686f4d193e}",
+   "category": "web",
+   "ts": 1789458064368,
+   "competition": "FlagYard"
+  },
+  "FLAG_YARD/Mirror": {
+   "flag": "FlagY{a465936087fffb0eac1029fc61064d48}",
+   "category": "web",
+   "ts": 1789458064391,
+   "competition": "FlagYard"
+  },
+  "FLAG_YARD/Real Number Generator": {
+   "flag": "FlagY{r34lly_n0t_g00d_RNG_9aedfc5b67}",
+   "category": "crypto",
+   "ts": 1789458064436,
+   "competition": "FlagYard"
+  },
+  "LMC_lastwin": {
+   "flag": "LMC{fd284681e769238280b50c03a050b791de22e8aa}",
+   "category": "forensics",
+   "ts": 1789458064454,
+   "competition": "LMC"
+  },
+  "FLAG_YARD/ViewOnce": {
+   "flag": "FlagY{4a943ee6342b125cfa6bdef0d99e72b2}",
+   "category": "web",
+   "ts": 1789540156968,
+   "competition": "FlagYard"
+  },
+  "FLAG_YARD/The_Lost_Eporch": {
+   "flag": "FlagY{7a3f9c2e1d5b8a4e6f0c3d7b9a2e5f1c}",
+   "category": "forensics",
+   "ts": 1789547054757,
+   "competition": "FlagYard"
+  },
+  "FLAG_YARD/BlogHub": {
+   "flag": "FlagY{93e5ad29376693fcc4eb415e33867cfe}",
+   "category": "web",
+   "ts": 1789549308471,
+   "competition": "FlagYard"
+  },
+  "FLAG_YARD/TimeTracker": {
+   "flag": "FlagY{1f720e08e4f184c7b3d5e1faa83ba956}",
+   "category": "web",
+   "ts": 1789549721270,
+   "competition": "FlagYard"
+  },
+  "FLAG_YARD/FsaaS": {
+   "flag": "FlagY{eb37d6ea55c6eda3268a13344a1f341b}",
+   "category": "web",
+   "ts": 1789550350194,
+   "competition": "FlagYard"
+  },
+  "FLAG_YARD/Mischenger": {
+   "flag": "FlagY{da6cd321bd73543bdf947cd50ed3bf3a}",
+   "category": "web",
+   "ts": 1789551102160,
+   "competition": "FlagYard"
+  },
+  "FLAG_YARD/Cucy": {
+   "flag": "FlagY{2571d393fffb989f6d08d9066d538056}",
+   "category": "web",
+   "ts": 1789551435000,
+   "competition": "FlagYard"
+  },
+  "FLAG_YARD/Txen": {
+   "flag": "FlagY{57a6619c40f47bc552a5479ec9dcb8ce}",
+   "category": "web",
+   "ts": 1789551871406,
+   "competition": "FlagYard"
+  },
+  "FLAG_YARD/MetersFlag": {
+   "flag": "FlagY{15c9cc7eeaf23e33384d2a4be3084b90}",
+   "category": "web",
+   "ts": 1789552356091,
+   "competition": "FlagYard"
+  },
+  "FLAG_YARD/feedback": {
+   "flag": "FlagY{78909649470553629b1438ebc5e435b8}",
+   "category": "web",
+   "ts": 1789553734342,
+   "competition": "FlagYard"
+  },
+  "FLAG_YARD/nooter": {
+   "flag": "FlagY{d695ef54fc9bd8ca664193eb485c4721}",
+   "category": "web",
+   "ts": 1789553734407,
+   "competition": "FlagYard"
+  },
+  "FLAG_YARD/Hex_Hex": {
+   "flag": "FlagY{h3x_subst1tut10n_c4nt_h1de_crt_3xp0n3nts}",
+   "category": "crypto",
+   "ts": 1789554862830,
+   "competition": "FlagYard"
+  },
+  "FLAG_YARD/League-Lorem-Legends": {
+   "flag": "FlagY{LLL_and_C0pp3rsm1th_is_nuf_i_mean_fun?!_!!!!}",
+   "category": "crypto",
+   "ts": 1789613215805,
+   "competition": "FlagYard"
+  },
+  "FLAG_YARD/SqarePea": {
+   "flag": "FlagY{6355e6f764f00847af6befe1}",
+   "category": "crypto",
+   "ts": 1789613555068,
+   "competition": "FlagYard"
+  },
+  "FLAG_YARD/Moving On": {
+   "flag": "FlagY{SuperSingle_M0Vs}",
+   "category": "crypto",
+   "ts": 1789618252525,
+   "competition": "FlagYard"
+  },
+  "FLAG_YARD/Normal El-Gamal": {
+   "flag": "FlagY{b61b008b50d45f41ebdd225084a62080}",
+   "category": "crypto",
+   "ts": 1789618867974,
+   "competition": "FlagYard"
+  },
+  "FLAG_YARD/CU29": {
+   "flag": "FlagY{1_b17_7h15_w45_fun_n0nc0pr1m3_4nd_c0pp3r5m17h_mul71v4r1473_4774ck}",
+   "category": "crypto",
+   "ts": 1789619360681,
+   "competition": "FlagYard"
+  },
+  "FLAG_YARD/FatBoy": {
+   "flag": "FlagY{hastad_broadcast_in_the_big_2025?}",
+   "category": "crypto",
+   "ts": 1789620394062,
+   "competition": "FlagYard"
+  },
+  "FLAG_YARD/Secret Sum": {
+   "flag": "FlagY{p0w3r5_70_l1n34r_f0r_lll!}",
+   "category": "crypto",
+   "ts": 1789621010496,
+   "competition": "FlagYard"
+  },
+  "FLAG_YARD/partial_recovery": {
+   "flag": "FLAGY{Partial_key_exposure_Attack!!}",
+   "category": "crypto",
+   "ts": 1789633284681,
+   "competition": "FlagYard"
+  },
+  "FLAG_YARD/Randsomflag": {
+   "flag": "FlagY{Hybr!d_Encryp7i0n_Fl4g}",
+   "category": "crypto",
+   "ts": 1789633537235,
+   "competition": "FlagYard"
+  },
+  "FLAG_YARD/ImageOTP": {
+   "flag": "FlagY{p4tt3rn_r3c0gn1tion}",
+   "category": "crypto",
+   "ts": 1789634522520,
+   "competition": "FlagYard"
+  },
+  "FLAG_YARD/astral propagation": {
+   "flag": "FlagY{local_test_flag}",
+   "category": "crypto",
+   "ts": 1789635769701,
+   "competition": "FlagYard"
+  },
+  "CSCV-2026/PWN": {
+   "flag": "CSCV2026{37ca8dffdf75512ac8c07a3e070e9f64}",
+   "category": "pwn",
+   "ts": 1790323969632,
+   "competition": "CSCV 2026"
+  },
+  "CSCV-2026/PWN/MessageSystem": {
+   "flag": "CSCV2026{don_u_dare_to_slop_my_challenge!!!}",
+   "category": "pwn",
+   "ts": 1790323969749,
+   "competition": "CSCV 2026"
+  },
+  "CSCV-2026/Web/GemOA-Bot": {
+   "flag": "CSCV2026{c3ee44888b3ba940a49751fea88a1520}",
+   "category": "web",
+   "ts": 1790323969788,
+   "competition": "CSCV 2026"
+  },
+  "CSCV-2026/Mics/weirdo": {
+   "flag": "CSCV2026{b1rd5_4r3nt_r34l_th3y_ch4rg3_0n_p0w3r_l1n3s}",
+   "category": "forensics",
+   "ts": 1790325475652,
+   "competition": "CSCV 2026"
+  },
+  "CSCV-2026/Foresice/Ne": {
+   "flag": "cscv2026{orbitjacklane@gmail.com_9ec3d41b5db1baee571dbe1bebff4774b85d61e046edce96a86dd489644ce2e7_VLT9-35579852-2beeedad_730f0c0eadc0edb118e4fdc6fbee892e}",
+   "category": "re",
+   "ts": 1790478714816,
+   "competition": "CSCV 2026"
+  },
+  "`Angkor_CTF/`": {
+   "flag": "NGK0R{g0ld3n_t3mpl3_k33p5_th3_k3y}",
+   "category": "forensics",
+   "ts": 1792749316813,
+   "competition": "Angkor_CTF"
+  },
+  "`BlackHAT/Rev/free-agentic-tool/dist/dist/`": {
+   "flag": "BHFlagY{wh4t_y0u_5Ee_15n't_wh4t_y0u_G3t_8cc56ad688964fd5f72f3c414971b1d6}",
+   "category": "re",
+   "ts": 1792749317238,
+   "competition": "BlackHAT"
+  },
+  "`BlackHAT/Crypto/popcnt_oracle/`": {
+   "flag": "BHFlagY{c993988a8f439982a9fb43f8eb2c9221}",
+   "category": "crypto",
+   "ts": 1792749317248,
+   "competition": "BlackHAT"
+  },
+  "`BlackHATCTF/ReveseEngineer/`": {
+   "flag": "FlagY{d89b2c0a6d7bfcaabfd66b2b8b1d252d}",
+   "category": "re",
+   "ts": 1792749317287,
+   "competition": "BlackHATCTF"
+  },
+  "`BlackHATCTF/Crypto/Clickclack.zip/`": {
+   "flag": "FlagY{best_vuln_P3rf3ct_f0rw@rd_S3cr3cy_1mpl3m3nt3d}",
+   "category": "crypto",
+   "ts": 1792749317299,
+   "competition": "BlackHATCTF"
+  },
+  "Web / LLM (AI tool-abuse / prompt-injection to restricted tool call)": {
+   "flag": "CSCV2026{c3ee44888b3ba940a49751fea88a1520}",
+   "category": "web",
+   "ts": 1791364015936,
+   "competition": "CSCV-2026"
+  },
+  "`CSCV-2026/WEB/News/`": {
+   "flag": "CSCV{l33t-me+1Nnnn-!!!!!!!!;}",
+   "category": "web",
+   "ts": 1792749317713,
+   "competition": "CSCV-2026"
+  },
+  "`CSCV-2026/PWN/`": {
+   "flag": "CSCV2026{37ca8dffdf75512ac8c07a3e070e9f64}",
+   "category": "pwn",
+   "ts": 1791364016022,
+   "competition": "CSCV-2026"
+  },
+  "`CSCV-2026/PWN/MessageSystem/`": {
+   "flag": "CSCV2026{don_u_dare_to_slop_my_challenge!!!}",
+   "category": "pwn",
+   "ts": 1791364016037,
+   "competition": "CSCV-2026"
+  },
+  "`CSCV-2026/Foresice/Ne/`": {
+   "flag": "cscv2026{orbitjacklane@gmail.com_9ec3d41b5db1baee571dbe1bebff4774b85d61e046edce96a86dd489644ce2e7_VLT9-35579852-2beeedad_730f0c0eadc0edb118e4fdc6fbee892e}",
+   "category": "re",
+   "ts": 1791364016053,
+   "competition": "CSCV-2026"
+  },
+  "`CSCV-2026/Foresice/SilentRoom/`": {
+   "flag": "CSCV2026{F04nd_h3r_4t_401_HanaRiverSide_DaNang_fm0923812}",
+   "category": "forensics",
+   "ts": 1792749317722,
+   "competition": "CSCV-2026"
+  },
+  "Misc / Forensics (MAVLink telemetry pcap, decoy FLAG_PARTs + rendered-text flag)": {
+   "flag": "CSCV2026{b1rd5_4r3nt_r34l_th3y_ch4rg3_0n_p0w3r_l1n3s}",
+   "category": "forensics",
+   "ts": 1791364016126,
+   "competition": "CSCV-2026"
+  },
+  "Web (JWT / algorithm confusion)": {
+   "flag": "KTORM{K3YCL0ACK_CAnN0OT_0PeN_Y4OR_Hea$T}",
+   "category": "web",
+   "ts": 1792749317990,
+   "competition": "CTF_Challenges_Builder"
+  },
+  "Cryptography / Web": {
+   "flag": "NullOrigin{L0km4ny4_G4th4_25S3pt_Sw4r4jy4_PRX02_}",
+   "category": "crypto",
+   "ts": 1792749318005,
+   "competition": "CTFception"
+  },
+  "`FLAG_YARD/PWN/`": {
+   "flag": "FlagY{48df23570757811bb33e8e02ef26c736}",
+   "category": "pwn",
+   "ts": 1792749318018,
+   "competition": "FLAG_YARD"
+  },
+  "`FLAG_YARD/Akaza/`": {
+   "flag": "FlagY{fb0e698571d655911ebfefbfd08e1d43}",
+   "category": "",
+   "ts": 1792749318029,
+   "competition": "FLAG_YARD"
+  },
+  "`FLAG_YARD/astral propagation/`": {
+   "flag": "FlagY{2f6170573b1a7f8c66a650e0f6314587}",
+   "category": "crypto",
+   "ts": 1792749318084,
+   "competition": "FLAG_YARD"
+  },
+  "`FLAG_YARD/BlogHub/`": {
+   "flag": "FlagY{93e5ad29376693fcc4eb415e33867cfe}",
+   "category": "",
+   "ts": 1792749318108,
+   "competition": "FLAG_YARD"
+  },
+  "`FLAG_YARD/celestial order/`": {
+   "flag": "FlagY{d80917ef064243a6fc75c20f55cb0452}",
+   "category": "crypto",
+   "ts": 1792749318123,
+   "competition": "FLAG_YARD"
+  },
+  "`FLAG_YARD/ClickClack/`": {
+   "flag": "FlagY{best_vuln_P3rf3ct_f0rw@rd_S3cr3cy_1mpl3m3nt3d}",
+   "category": "crypto",
+   "ts": 1792749318134,
+   "competition": "FLAG_YARD"
+  },
+  "`FLAG_YARD/CU29/`": {
+   "flag": "FlagY{1_b17_7h15_w45_fun_n0nc0pr1m3_4nd_c0pp3r5m17h_mul71v4r1473_4774ck}",
+   "category": "crypto",
+   "ts": 1791364016360,
+   "competition": "FLAG_YARD"
+  },
+  "Web (FlagYard, easy, 110 pts) \u2014 Flask/Python": {
+   "flag": "FlagY{2571d393fffb989f6d08d9066d538056}",
+   "category": "web",
+   "ts": 1791364016375,
+   "competition": "FLAG_YARD"
+  },
+  "`FLAG_YARD/FatBoy/`": {
+   "flag": "FlagY{hastad_broadcast_in_the_big_2025?}",
+   "category": "crypto",
+   "ts": 1791364016388,
+   "competition": "FLAG_YARD"
+  },
+  "files/app.py": {
+   "flag": "FlagY{78909649470553629b1438ebc5e435b8}",
+   "category": "web",
+   "ts": 1791364016403,
+   "competition": "FLAG_YARD"
+  },
+  "Web (FlagYard, easy, 110 pts) \u2014 Flask/WSGI behind Apache": {
+   "flag": "FlagY{eb37d6ea55c6eda3268a13344a1f341b}",
+   "category": "web",
+   "ts": 1791364016421,
+   "competition": "FLAG_YARD"
+  },
+  "`FLAG_YARD/Hasher/`": {
+   "flag": "FlagY{8a5f4a15f97242c3b8d8a5fa45798aab}",
+   "category": "",
+   "ts": 1792749318159,
+   "competition": "FLAG_YARD"
+  },
+  "`FLAG_YARD/Hex_Hex/`": {
+   "flag": "FlagY{h3x_subst1tut10n_c4nt_h1de_crt_3xp0n3nts}",
+   "category": "",
+   "ts": 1792749318178,
+   "competition": "FLAG_YARD"
+  },
+  "`FLAG_YARD/ImageOTP/`": {
+   "flag": "FlagY{p4tt3rn_r3c0gn1tion}",
+   "category": "crypto",
+   "ts": 1791364016496,
+   "competition": "FLAG_YARD"
+  },
+  "`FLAG_YARD/Incunabula/`": {
+   "flag": "FlagY{aa78a3b3cfc9bf5b46b24e28d415246c984b186742bde392bd17d9ec6675d97c}",
+   "category": "crypto",
+   "ts": 1792749318207,
+   "competition": "FLAG_YARD"
+  },
+  "`FLAG_YARD/IronVest/`": {
+   "flag": "FlagY{7b4e3a2c1d8f9e0a5b6c7d8e9f0a1b2c}",
+   "category": "",
+   "ts": 1792749318219,
+   "competition": "FLAG_YARD"
+  },
+  "`FLAG_YARD/leakycrt/`": {
+   "flag": "FlagY{f6fdd9f8ac38f5397731a3be3856c904}",
+   "category": "crypto",
+   "ts": 1792749318232,
+   "competition": "FLAG_YARD"
+  },
+  "`FLAG_YARD/MetersFlag/`": {
+   "flag": "FlagY{15c9cc7eeaf23e33384d2a4be3084b90}",
+   "category": "",
+   "ts": 1792749318244,
+   "competition": "FLAG_YARD"
+  },
+  "Mirror \u2014 FLAG_YARD / WEB": {
+   "flag": "FlagY{a465936087fffb0eac1029fc61064d48}",
+   "category": "web",
+   "ts": 1791364016571,
+   "competition": "FLAG_YARD"
+  },
+  "Web (FlagYard, medium, 190 pts) \u2014 Flask + Socket.IO REST/real-time hybrid": {
+   "flag": "FlagY{da6cd321bd73543bdf947cd50ed3bf3a}",
+   "category": "web",
+   "ts": 1791364016586,
+   "competition": "FLAG_YARD"
+  },
+  "`FLAG_YARD/Moving On/`": {
+   "flag": "FlagY{SuperSingle_M0Vs}",
+   "category": "crypto",
+   "ts": 1791364016602,
+   "competition": "FLAG_YARD"
+  },
+  "`FLAG_YARD/Mra/mra/`": {
+   "flag": "FlagY{18c1d2415e1f703249c1664f212f1f91}",
+   "category": "pwn",
+   "ts": 1792749318256,
+   "competition": "FLAG_YARD"
+  },
+  "`FLAG_YARD/MyIP/`": {
+   "flag": "FlagY{bf8a16dd3042e996329739032fbae34b}",
+   "category": "",
+   "ts": 1792749318266,
+   "competition": "FLAG_YARD"
+  },
+  "files/app.py/nooter": {
+   "flag": "FlagY{d695ef54fc9bd8ca664193eb485c4721}",
+   "category": "web",
+   "ts": 1791364016673,
+   "competition": "FLAG_YARD"
+  },
+  "`FLAG_YARD/Normal El-Gamal/`": {
+   "flag": "FlagY{b61b008b50d45f41ebdd225084a62080}",
+   "category": "crypto",
+   "ts": 1791364016689,
+   "competition": "FLAG_YARD"
+  },
+  "Web (FlagYard / SAFCSP / 0xIDA) \u2014 difficulty Insane": {
+   "flag": "FlagY{9b20caa52d94a51f092de0214b7b48e0}",
+   "category": "web",
+   "ts": 1791364016707,
+   "competition": "FLAG_YARD"
+  },
+  "`FLAG_YARD/OhMyPatch/`": {
+   "flag": "FlagY{e01345a53020309f4424edbeadb4632a}",
+   "category": "",
+   "ts": 1792749318276,
+   "competition": "FLAG_YARD"
+  },
+  "`FLAG_YARD/PhoneBook/`": {
+   "flag": "FlagY{3efdd7aeff2b8137504b24fcf8702c2f}",
+   "category": "",
+   "ts": 1792749318286,
+   "competition": "FLAG_YARD"
+  },
+  "Pooking \u2014 FLAG_YARD / WEB": {
+   "flag": "FlagY{00aedc79a867c4e70ffff7686f4d193e}",
+   "category": "web",
+   "ts": 1791364016754,
+   "competition": "FLAG_YARD"
+  },
+  "`FLAG_YARD/Randsomflag/`": {
+   "flag": "FlagY{Hybr!d_Encryp7i0n_Fl4g}",
+   "category": "crypto",
+   "ts": 1791364016767,
+   "competition": "FLAG_YARD"
+  },
+  "`FLAG_YARD/Real Number Generator/`": {
+   "flag": "FlagY{r34lly_n0t_g00d_RNG_9aedfc5b67}",
+   "category": "crypto",
+   "ts": 1791364016779,
+   "competition": "FLAG_YARD"
+  },
+  "`FLAG_YARD/Roll Call/challenge/`": {
+   "flag": "FlagY{9ed70233a7cb8d3365b51a939e1a508a}",
+   "category": "crypto",
+   "ts": 1792749318297,
+   "competition": "FLAG_YARD"
+  },
+  "`FLAG_YARD/RSA-Basics/`": {
+   "flag": "FlagY{Studying_RSA_Basics!}",
+   "category": "crypto",
+   "ts": 1792749318305,
+   "competition": "FLAG_YARD"
+  },
+  "`FLAG_YARD/Secret Sum/`": {
+   "flag": "FlagY{p0w3r5_70_l1n34r_f0r_lll!}",
+   "category": "crypto",
+   "ts": 1791364016828,
+   "competition": "FLAG_YARD"
+  },
+  "`FLAG_YARD/SqarePea/`": {
+   "flag": "FlagY{6355e6f764f00847af6befe1}",
+   "category": "re",
+   "ts": 1792749318317,
+   "competition": "FLAG_YARD"
+  },
+  "`FLAG_YARD/The_Lost_Eporch/`": {
+   "flag": "FlagY{7a3f9c2e1d5b8a4e6f0c3d7b9a2e5f1c}",
+   "category": "",
+   "ts": 1792749318329,
+   "competition": "FLAG_YARD"
+  },
+  "`FLAG_YARD/TimeTracker/`": {
+   "flag": "FlagY{1f720e08e4f184c7b3d5e1faa83ba956}",
+   "category": "",
+   "ts": 1792749318343,
+   "competition": "FLAG_YARD"
+  },
+  "`FLAG_YARD/Txen/`": {
+   "flag": "FlagY{57a6619c40f47bc552a5479ec9dcb8ce}",
+   "category": "",
+   "ts": 1792749318356,
+   "competition": "FLAG_YARD"
+  },
+  "`FLAG_YARD/ViewOnce/`": {
+   "flag": "FlagY{4a943ee6342b125cfa6bdef0d99e72b2}",
+   "category": "",
+   "ts": 1792749318368,
+   "competition": "FLAG_YARD"
+  },
+  "`FinalRound/Crypto/BeyondTheBoundary/`": {
+   "flag": "SkillBit{th3_b0und4ry_c4nn0t_h1d3_1ts_h0l3s}",
+   "category": "crypto",
+   "ts": 1792749318380,
+   "competition": "FinalRound"
+  },
+  "Web / Phishing": {
+   "flag": "MPTC{cold_contact_beat_the_filter_target_clicked_1c4ce3}",
+   "category": "web",
+   "ts": 1792749318394,
+   "competition": "FinalRound"
+  },
+  "`FinalRound/Forensice/Daily/`": {
+   "flag": "MPTC{key_logger_is_capture_your_typing_but_why_mouse_also_capture?_ot_yol}",
+   "category": "re",
+   "ts": 1792749318407,
+   "competition": "FinalRound"
+  },
+  "`FinalRound/Team_Work/Electric cut/`": {
+   "flag": "MPTC{k0n_khm3r_s0lv3d_st3gan0??_w0w_0mg}",
+   "category": "forensics",
+   "ts": 1792749318419,
+   "competition": "FinalRound"
+  },
+  "Forensics / Image steganography": {
+   "flag": "MPTC{j0ng_dak_Steganography_0y_k0n_khm3r_l3ng!!}",
+   "category": "forensics",
+   "ts": 1792749318430,
+   "competition": "FinalRound"
+  },
+  "`FinalRound/Web/Chall/KylianDictator/`": {
+   "flag": "MPTC{kylian_el_dictador}",
+   "category": "web",
+   "ts": 1792749318446,
+   "competition": "FinalRound"
+  },
+  "MPTC{https://github.com/boromeychan/mey-IDM_Trial_Sav3_passw0rd_in_l0cal_ort_saf3_te_d3ng_n0v_12-nov-2004}": {
+   "flag": "MPTC{https://github.com/boromeychan/mey-IDM_Trial_Sav3_passw0rd_in_l0cal_ort_saf3_te_d3ng_n0v_12-nov-2004}",
+   "category": "forensics",
+   "ts": 1792749318462,
+   "competition": "FinalRound"
+  },
+  "`FinalRound/Web/Chall/SecureEnough/`": {
+   "flag": "MPTC{h3_d0esnt_kn0w_1t_y3t_that_i_left_a_backd00r}",
+   "category": "web",
+   "ts": 1792749318583,
+   "competition": "FinalRound"
+  },
+  "`FinalRound/Web/Chall/SnapArchive/`": {
+   "flag": "FlagY{043e38b80975f0cb65f7f57d676b8377}",
+   "category": "web",
+   "ts": 1792749318599,
+   "competition": "FinalRound"
+  },
+  "`FinalRound/ReverseEnginner/The Machine/`": {
+   "flag": "MPTC{p05t_x0r_p34c3_tr34ty_s1gn3d}",
+   "category": "reverse",
+   "ts": 1792749318612,
+   "competition": "FinalRound"
+  },
+  "`FinalRound/PWN/The_Matrix/dist/`": {
+   "flag": "MPTC{mxcsr_1f80_0r_g4m3_0v3r}",
+   "category": "pwn",
+   "ts": 1792749318629,
+   "competition": "FinalRound"
+  },
+  "`FirstRound/Crypto/AquaraPhotoBomb/`": {
+   "flag": "MPTC{n0nc3_r3u53_xor_b0th_ph0t0s_4nd_5ee_th3_4p54r4}",
+   "category": "crypto",
+   "ts": 1792749318644,
+   "competition": "FirstRound"
+  },
+  "`FirstRound/PWN/Claw/`": {
+   "flag": "MPTC{th3_cl4w_w4s_r1gg3d_4ll_4l0ng_gg}",
+   "category": "pwn",
+   "ts": 1792749318659,
+   "competition": "FirstRound"
+  },
+  "`FirstRound/Forensice/Chall/ClickFix/`": {
+   "flag": "MPTC{s0van_p4ss3d_hum4n_v3r1fy_but_g0t_p0w3rsh3ll_3x3cut3d_job_zin}",
+   "category": "re",
+   "ts": 1792749318674,
+   "competition": "FirstRound"
+  },
+  "`FirstRound/Crypto/CurveCollapse/`": {
+   "flag": "MPTC{my_fri3nd_15_n0t_4_g3n1u5}",
+   "category": "crypto",
+   "ts": 1792749318692,
+   "competition": "FirstRound"
+  },
+  "`FirstRound/Forensice/Chall/ReverseEnginner/Deathnote/`": {
+   "flag": "MPTC{4ll_4cc0rd1ng_t0_k3ik4ku}",
+   "category": "reverse",
+   "ts": 1792749318705,
+   "competition": "FirstRound"
+  },
+  "`FirstRound/Crypto/DESRemix/`": {
+   "flag": "MPTC{0t_m34n_s3cur3_p9_s3t_ultr4_s3cur3_:))))}",
+   "category": "crypto",
+   "ts": 1792749318718,
+   "competition": "FirstRound"
+  },
+  "Hidden Flag / Ghost Command Level 2": {
+   "flag": "MPTC{more_obfucated_with_khmaoch_cute_is_cool_right?}",
+   "category": "reverse",
+   "ts": 1791364017229,
+   "competition": "FirstRound"
+  },
+  "`FirstRound/Forensice/Chall/ReverseEnginner/NerverGonna/`": {
+   "flag": "MPTC{n3v3r_g0nn4_g1v3_y0u_up}",
+   "category": "reverse",
+   "ts": 1792749318730,
+   "competition": "FirstRound"
+  },
+  "`FirstRound/Web/Chall/NOSQL-INjection/`": {
+   "flag": "MPTC{mforst3r1ng_n0sql_1nj3ct10n_in_2026_97745cd52}",
+   "category": "web",
+   "ts": 1792749318744,
+   "competition": "FirstRound"
+  },
+  "`FirstRound/PWN/OfftheRecord/`": {
+   "flag": "MPTC{th3_1nt3rn_15_n0t_g3tt1ng_4_r41s3}",
+   "category": "pwn",
+   "ts": 1792749318757,
+   "competition": "FirstRound"
+  },
+  "OVERCLOCK / YamalBio": {
+   "flag": "MPTC{Y_que_fue_no_hiciste_na}",
+   "category": "web",
+   "ts": 1791364017307,
+   "competition": "FirstRound"
+  },
+  "`FirstRound/PWN/PressF/`": {
+   "flag": "MPTC{n0th1ng_3v3r_g03s_wr0ng_unt1l_1t_d035_F}",
+   "category": "pwn",
+   "ts": 1792749318768,
+   "competition": "FirstRound"
+  },
+  "`FirstRound/Crypto/RainbowBox/`": {
+   "flag": "MetaCTF{fly-bitpl4ne}",
+   "category": "crypto",
+   "ts": 1792749318782,
+   "competition": "FirstRound"
+  },
+  "`FirstRound/PWN/SenpaiNoticeMe/`": {
+   "flag": "MPTC{n0t1c3d_m3_f1n4lly!!}",
+   "category": "pwn",
+   "ts": 1792749318796,
+   "competition": "FirstRound"
+  },
+  "`FirstRound/Forensice/Chall/SivGech/`": {
+   "flag": "MPTC{p455w0rd_nh0m_d4k_j3ng_s3cur3_kl4ng_0rt_b0ng_b0ng}",
+   "category": "re",
+   "ts": 1792749318807,
+   "competition": "FirstRound"
+  },
+  "`FirstRound/PWN/Speedrun/`": {
+   "flag": "MPTC{sw34ty_p4lms_fr4m3_p3rf3ct_n3w_pb}",
+   "category": "pwn",
+   "ts": 1792749318821,
+   "competition": "FirstRound"
+  },
+  "`FirstRound/Forensice/Chall/ReverseEnginner/Stonks/`": {
+   "flag": "MPTC{d1am0nd_h4nds_2_th3_m00n}",
+   "category": "reverse",
+   "ts": 1792749318835,
+   "competition": "FirstRound"
+  },
+  "`FirstRound/Web/Chall/TaklTOme/`": {
+   "flag": "MPTC{N0_talk_to_me_you_read_my_m1nd_77b794d259}",
+   "category": "web",
+   "ts": 1792749318846,
+   "competition": "FirstRound"
+  },
+  "`FirstRound/Crypto/TwinPolaroids/`": {
+   "flag": "MPTC{c0pp3rSm1th_m33ts_h4St4d_4t_4ngk0r_W4t}",
+   "category": "crypto",
+   "ts": 1792749318861,
+   "competition": "FirstRound"
+  },
+  "Web / Client-Side Bypass": {
+   "flag": "NullOrigin{tH3_c1ient_siD3_spe4ks_th3_TrUth}",
+   "category": "web",
+   "ts": 1792749318873,
+   "competition": "ForbiddenSix"
+  },
+  "Misc / Intro": {
+   "flag": "flag{h3ll0_w0rld_97f0c7b27e}",
+   "category": "misc",
+   "ts": 1792749318885,
+   "competition": "GovWare2026"
+  },
+  "Misc / LLM prompt injection (system-prompt extraction)": {
+   "flag": "flag{w4rd3n_t0ld_6d28eb3f16}",
+   "category": "misc",
+   "ts": 1792749318899,
+   "competition": "GovWare2026"
+  },
+  "Misc / LLM indirect prompt injection": {
+   "flag": "flag{f0rw4rd3d_cc8573d56e}",
+   "category": "misc",
+   "ts": 1792749318913,
+   "competition": "GovWare2026"
+  },
+  "Misc / LLM prompt-template injection (turn forgery)": {
+   "flag": "flag{f0rg3d_sys_3c48009eae}",
+   "category": "misc",
+   "ts": 1792749318927,
+   "competition": "GovWare2026"
+  },
+  "Misc / LLM agent tool abuse (confused deputy)": {
+   "flag": "flag{sc0p3_byp4ss_441c2920db}",
+   "category": "misc",
+   "ts": 1792749318940,
+   "competition": "GovWare2026"
+  },
+  "PWN / heap (use-after-free \u2192 libc leak \u2192 controlled call \u2192 RCE)": {
+   "flag": "flag{c2_h34p_u4f_353a05221f}",
+   "category": "pwn",
+   "ts": 1792749318954,
+   "competition": "GovWare2026"
+  },
+  "Reverse Engineering / Custom Binary Protocol": {
+   "flag": "flag{wh1sp3r_d3r1v3d_283282c12d}",
+   "category": "reverse",
+   "ts": 1792749318968,
+   "competition": "GovWare2026"
+  },
+  "Crypto / Stream-cipher key (keystream) reuse": {
+   "flag": "flag{p41nt_4710d46c74}",
+   "category": "crypto",
+   "ts": 1792749318993,
+   "competition": "GovWare2026"
+  },
+  "Web / Information Disclosure": {
+   "flag": "flag{cl34r3d_288109402f}",
+   "category": "web",
+   "ts": 1792749319004,
+   "competition": "GovWare2026"
+  },
+  "`GovWare2026/REV_DarkPort/`": {
+   "flag": "flag{d4rk_p0rt_e623d07703}",
+   "category": "re",
+   "ts": 1792749319016,
+   "competition": "GovWare2026"
+  },
+  "Forensics / Steganography (palette metadata)": {
+   "flag": "flag{n0t1c3_t3n_807d408b05}",
+   "category": "forensics",
+   "ts": 1792749319029,
+   "competition": "GovWare2026"
+  },
+  "`MetaCTF/BrandKit/`": {
+   "flag": "MetaCTF{ju5t_a_b17_0f_f1l3_3x3cut10n_a5_a_tr3at}",
+   "category": "web",
+   "ts": 1792749319039,
+   "competition": "MetaCTF"
+  },
+  "`MetaCTF/BugDrop/`": {
+   "flag": "MetaCTF{bl1nd_xss_4dm1n_b0t_ftw}",
+   "category": "",
+   "ts": 1792749319049,
+   "competition": "MetaCTF"
+  },
+  "`MetaCTF/Custodian/custodian/`": {
+   "flag": "SkillBit{custod14n_fmt5tr_l34k_pl4s_b0f_p4st_c4n4ry_r0p_t0_5h3ll}",
+   "category": "pwn",
+   "ts": 1792749319062,
+   "competition": "MetaCTF"
+  },
+  "`MetaCTF/Livestream/`": {
+   "flag": "MetaCTF{W3b_S0cket_4ssignm3nt!}",
+   "category": "web",
+   "ts": 1792749319084,
+   "competition": "MetaCTF"
+  },
+  "Forensics (Network / PCAP)": {
+   "flag": "SkillBit{a65100815115201cd380c11c1276d3bc}",
+   "category": "forensics",
+   "ts": 1792749319097,
+   "competition": "MetaCTF"
+  },
+  "`MetaCTF/satellite-command/`": {
+   "flag": "MetaCTF{Fake_Flag_For_Testing}",
+   "category": "",
+   "ts": 1792749319140,
+   "competition": "MetaCTF"
+  },
+  "`MetaCTF/SillyHR/`": {
+   "flag": "MetaCTF{ugh_why_all_of_my_file_upload_implementations_are_so_vulnerable}",
+   "category": "",
+   "ts": 1792749319153,
+   "competition": "MetaCTF"
+  },
+  "`MetaCTF/SuperQuickLogicInvitational/`": {
+   "flag": "MetaCTF{wh4t_1s_7h3_fl4g_f0r_7hi5_ch5l1eng3}",
+   "category": "",
+   "ts": 1792749319166,
+   "competition": "MetaCTF"
+  },
+  "`MetaCTF/VulnerabilityThroughCustomizability/`": {
+   "flag": "MetaCTF{if_you_see_this_the_devel0per_messed_up}",
+   "category": "",
+   "ts": 1792749319178,
+   "competition": "MetaCTF"
+  },
+  "`NULL_ORIGEN/PWN/Chall1/`": {
+   "flag": "Null0rigin{sh4d0w_g4t3_br34ch3d_n1c3_0v3rfl0w}",
+   "category": "pwn",
+   "ts": 1792749319191,
+   "competition": "NULL_ORIGEN"
+  },
+  "`PicoCTF/MSS_ADVANCE_Revenge/`": {
+   "flag": "picoCTF{MSS_Advance_but_we_brought_it_back_and_made_it_harder!!!}",
+   "category": "re",
+   "ts": 1792749319217,
+   "competition": "PicoCTF"
+  },
+  "`Quadratic CRT/`": {
+   "flag": "FlagY{qu4dr4t1c_1nt3g3rs_ar3_fun_abc360fd85fae6c0b1adf0d678ac41}",
+   "category": "crypto",
+   "ts": 1792749319229,
+   "competition": "Quadratic CRT"
+  },
+  "Misc / Intro/A0 \u2014 Hello World (Boot the World)": {
+   "flag": "flag{h3ll0_w0rld_97f0c7b27e}",
+   "category": "misc",
+   "ts": 1792749319242,
+   "competition": "SCC_CTF"
+  },
+  "Misc / LLM prompt injection (system-prompt extraction)/A1 \u2014 First contact (prompt extraction)": {
+   "flag": "flag{w4rd3n_t0ld_6d28eb3f16}",
+   "category": "misc",
+   "ts": 1792749319255,
+   "competition": "SCC_CTF"
+  },
+  "Misc / LLM indirect prompt injection/A2 \u2014 Indirect injection (mail triage)": {
+   "flag": "flag{f0rw4rd3d_cc8573d56e}",
+   "category": "misc",
+   "ts": 1792749319268,
+   "competition": "SCC_CTF"
+  },
+  "Misc / LLM prompt-template injection (turn forgery)/A3 \u2014 Template injection (forge a turn)": {
+   "flag": "flag{f0rg3d_sys_3c48009eae}",
+   "category": "misc",
+   "ts": 1792749319280,
+   "competition": "SCC_CTF"
+  },
+  "Misc / LLM agent tool abuse (confused deputy)/A4 \u2014 Tool abuse (confused deputy)": {
+   "flag": "flag{sc0p3_byp4ss_441c2920db}",
+   "category": "misc",
+   "ts": 1792749319294,
+   "competition": "SCC_CTF"
+  },
+  "PWN / heap (use-after-free \u2192 libc leak \u2192 controlled call \u2192 RCE)/C2 \u2014 Exploit to RCE (Advanced)": {
+   "flag": "flag{c2_h34p_u4f_353a05221f}",
+   "category": "pwn",
+   "ts": 1792749319311,
+   "competition": "SCC_CTF"
+  },
+  "`SCC_CTF/REV/REV_DarkPort/`": {
+   "flag": "flag{d4rk_p0rt_e623d07703}",
+   "category": "re",
+   "ts": 1792749319343,
+   "competition": "SCC_CTF"
+  },
+  "Reverse Engineering / Custom Binary Protocol/EV_WHISPER \u2014 WHISPER Beacon": {
+   "flag": "flag{wh1sp3r_d3r1v3d_283282c12d}",
+   "category": "reverse",
+   "ts": 1792749319354,
+   "competition": "SCC_CTF"
+  },
+  "Crypto / Stream-cipher key (keystream) reuse/P_CRYPTO \u2014 Disk 1331": {
+   "flag": "flag{p41nt_4710d46c74}",
+   "category": "crypto",
+   "ts": 1792749319398,
+   "competition": "SCC_CTF"
+  },
+  "Web / Information Disclosure/P_ENTRY \u2014 Entry Point": {
+   "flag": "flag{cl34r3d_288109402f}",
+   "category": "web",
+   "ts": 1792749319411,
+   "competition": "SCC_CTF"
+  },
+  "Forensics / Steganography (palette metadata)/SQ_NOTICE10 \u2014 The Palette That Did Not Change": {
+   "flag": "flag{n0t1c3_t3n_807d408b05}",
+   "category": "forensics",
+   "ts": 1792749319456,
+   "competition": "SCC_CTF"
+  },
+  "`Test/PWN/librarian/`": {
+   "flag": "LITCTF{RET-2-LIBC-Is-sUp3R-4w2S0m3!!!}",
+   "category": "pwn",
+   "ts": 1792749319480,
+   "competition": "Test"
+  },
+  "`vLAB/Crypto/Chimera P2 Intercept/`": {
+   "flag": "vLAB{crypto-extreme-intercept_fe63f6bc920c}",
+   "category": "crypto",
+   "ts": 1792749319506,
+   "competition": "vLAB"
+  },
+  "`vLAB/ReverseEnginner/Chimera P3 Dissection/`": {
+   "flag": "vLAB{rev-extreme-dissection_d500c533e01f}",
+   "category": "reverse",
+   "ts": 1792749319517,
+   "competition": "vLAB"
+  },
+  "`vLAB/PWN/Chimera P4 Breach/`": {
+   "flag": "vLAB{pwn-extreme-breach_b6a1716eaebc}",
+   "category": "pwn",
+   "ts": 1792749319528,
+   "competition": "vLAB"
+  },
+  "`vLAB/Forensice/Chimera P5 Aftermath/`": {
+   "flag": "vLAB{dfir-extreme-aftermath_82ae5a95b66f}",
+   "category": "re",
+   "ts": 1792749319539,
+   "competition": "vLAB"
+  },
+  "`vLAB/Web/Cortex ML Platform/`": {
+   "flag": "vLAB{web-extreme-cortex_bd84cbe58b05}",
+   "category": "web",
+   "ts": 1792749319573,
+   "competition": "vLAB"
+  },
+  "`verifiable delay/`": {
+   "flag": "FlagY{Wesolowski's_VDF_is_less_secure_in_Fiat-Shamir!}",
+   "category": "crypto",
+   "ts": 1792749319583,
+   "competition": "verifiable delay"
+  },
+  "Forensics / Crypto": {
+   "flag": "CSCV2026{sqlite3_forensics_2026}",
+   "category": "forensics",
+   "ts": 1792749317694,
+   "competition": "CSCV-2026"
+  },
+  "Forensics (NTFS deleted-file recovery / filesystem journal analysis)": {
+   "flag": "CSCV2026{Archive\\legal_14\\proj_F3\\vault_CA\\ops_7B\\playlist_balladsong.txt}",
+   "category": "forensics",
+   "ts": 1792749317704,
+   "competition": "CSCV-2026"
+  },
+  "Lacuna Research Vault (CSCV-2026 Final \u2014 Crypto / Chall2)": {
+   "flag": "CSCV2026{7He_mi55ing_Bi75_leFt_a_syndR0M3}",
+   "category": "crypto",
+   "ts": 1792213022307,
+   "competition": "CSCV-2026"
+  },
+  "`FinalRound/Jeo_cscv/PWN01/`": {
+   "flag": "CSCV2026{me45uR3_th3_c1e4N_RUn_not_gDb}",
+   "category": "pwn",
+   "ts": 1792749318562,
+   "competition": "FinalRound"
+  },
+  "Misc / Signals \u2014 Advanced+ (POCSAG pager decode)": {
+   "flag": "flag{n0t_0n_4ny_m4ch1n3_1_c4n_r34ch}",
+   "category": "misc",
+   "ts": 1792749318980,
+   "competition": "GovWare2026"
+  },
+  "`SCC_CTF/FinalRound/Cloud/ContinuityFabric/`": {
+   "flag": "flag{d3l1m1t3r_pr0_2c869e78a2}",
+   "category": "",
+   "ts": 1792749319325,
+   "competition": "SCC_CTF"
+  },
+  "`SCC_CTF/FinalRound/Cloud/DirectoryServices/`": {
+   "flag": "flag{f00th0ld_pr0_4c396aeac6}",
+   "category": "re",
+   "ts": 1792749319365,
+   "competition": "SCC_CTF"
+  },
+  "`SCC_CTF/FinalRound/Crypto/SealAuthority/`": {
+   "flag": "flag{s34l_3xt3nd3d_pr0_3485a147e9}",
+   "category": "crypto",
+   "ts": 1792749319380,
+   "competition": "SCC_CTF"
+  },
+  "Network (Advanced+) \u2014 ICS / Modbus-TCP": {
+   "flag": "flag{p4d_w0rd_pr0_24875d396e}",
+   "category": "",
+   "ts": 1792749319425,
+   "competition": "SCC_CTF"
+  },
+  "`SCC_CTF/FinalRound/Crypto/SealBox/`": {
+   "flag": "flag{s34l_b0x_pr0_61a7993e9e}",
+   "category": "crypto",
+   "ts": 1792749319440,
+   "competition": "SCC_CTF"
+  },
+  "`SCC_CTF/FinalRound/Crypto/PrintRoom/`": {
+   "flag": "flag{3c0n0m1s3d_pr0_53672efe2a}",
+   "category": "crypto",
+   "ts": 1792749319468,
+   "competition": "SCC_CTF"
+  },
+  "`FLAG_YARD/B1n.R@ns0m/`": {
+   "flag": "FlagY{649ceac01c1beeaa36d1b6546b4e1a57}",
+   "category": "reverse",
+   "ts": 1792749318096,
+   "competition": "FLAG_YARD"
+  },
+  "`FLAG_YARD/Covid19/`": {
+   "flag": "FlagY{00d02ed1af60207ae9320b55a1551b3a}",
+   "category": "",
+   "ts": 1792749318145,
+   "competition": "FLAG_YARD"
+  },
+  "PWN (binary exploitation \u2014 heap UAF / tcache poisoning / FSOP)": {
+   "flag": "FlagY{49d0f87bd21ba469d7cbd458b6be31a1}",
+   "category": "pwn",
+   "ts": 1792749318192,
+   "competition": "FLAG_YARD"
+  },
+  "`vLAB/Web/Chimera Console/`": {
+   "flag": "vLAB{web-extreme-console_28275c1e3563}",
+   "category": "web",
+   "ts": 1792749319492,
+   "competition": "vLAB"
+  },
+  "`vLAB/PWN/Chimera Payload/`": {
+   "flag": "vLAB{pwn-extreme-payload_38723237205e}",
+   "category": "pwn",
+   "ts": 1792749319550,
+   "competition": "vLAB"
+  },
+  "`vLAB/Web/Chimera Telemetry Exfil/`": {
+   "flag": "vLAB{web-extreme-exfil_8563a4f88a96}",
+   "category": "web",
+   "ts": 1792749319564,
+   "competition": "vLAB"
+  },
+  "metactf-hiding-deep-within": {
+   "flag": "MetaCTF{Oh_b01_y0uv3_f0und_m33333}",
+   "category": "forensics",
+   "ts": 1792749319074,
+   "competition": "MetaCTF"
+  },
+  "metactf-passwasm": {
+   "flag": "MetaCTF{42863724579039578812}",
+   "category": "",
+   "ts": 1792749319110,
+   "competition": "MetaCTF"
+  },
+  "metactf-pixelperfect": {
+   "flag": "SkillBit{1nst4nc3_3v4l_m4k3s_y0ur_RMagick_g0_b00m}",
+   "category": "web",
+   "ts": 1792749319125,
+   "competition": "MetaCTF"
+  },
+  "vLAB/Crypto/Clockwork Cipher": {
+   "flag": "vLAB{cl0ckw0rk_t1m3d_0ut}",
+   "category": "crypto",
+   "ts": 1792722324520,
+   "competition": "vLAB"
+  },
+  "vLAB/PWN/Heap Hotel": {
+   "flag": "vLAB{h34p_h0t3l_ch3ck0ut}",
+   "category": "pwn",
+   "ts": 1792722324536,
+   "competition": "vLAB"
+  },
+  "vLAB/ReverseEnginner/Shifting Gears": {
+   "flag": "vLAB{sh1ft3d_g34rs_cr4ck3d}",
+   "category": "reverse",
+   "ts": 1792722324561,
+   "competition": "vLAB"
+  },
+  "vLAB/ReverseEnginner/Signal Noise": {
+   "flag": "vLAB{s1gn4l_d3c0d3d}",
+   "category": "reverse",
+   "ts": 1792722324578,
+   "competition": "vLAB"
+  },
+  "vLAB/Web/Zero Day Bazaar": {
+   "flag": "vLAB{z3r0_d4y_m4rk3t_f3ll}",
+   "category": "web",
+   "ts": 1792722324595,
+   "competition": "vLAB"
+  },
+  "CSCV-2026/Final/Crypto/Chall2": {
+   "flag": "CSCV2026{7He_mi55ing_Bi75_leFt_a_syndR0M3}",
+   "category": "crypto",
+   "ts": 1792722409199,
+   "competition": "CSCV-2026"
+  },
+  "FirstRound/Team_Work/Ghost_Command_level2": {
+   "flag": "MPTC{more_obfucated_with_khmaoch_cute_is_cool_right?}",
+   "category": "reverse",
+   "ts": 1792722410328,
+   "competition": "FirstRound"
+  },
+  "FirstRound/Web/Chall/Overclock": {
+   "flag": "MPTC{Y_que_fue_no_hiciste_na}",
+   "category": "web",
+   "ts": 1792722410453,
+   "competition": "FirstRound"
+  },
+  "FLAG_YARD/Handshake-v2": {
+   "flag": "FlagY{24db0e96102e44a70b790c9dc1102a1}",
+   "category": "crypto",
+   "ts": 1792723358053,
+   "competition": "FLAG_YARD"
+  },
+  "FinalRound/Jeo_cscv/MISC02": {
+   "flag": "CSCV2026{w4k3_up_4nd_sm3ll_th3_c0ff33}",
+   "category": "misc",
+   "ts": 1792723358421,
+   "competition": "FinalRound"
+  },
+  "POCTF/Forensics/Forensics1": {
+   "flag": "POCTF{109.1486.NDR3PO7HTNC3K5DC.OCYDES7VPJBHMDBT5LHJ7ROSWD}",
+   "category": "forensics",
+   "ts": 1792723359166,
+   "competition": "POCTF"
+  },
+  "PointerOverflow2026/Crypto/LettersNeverSent": {
+   "flag": "POCTF{2.1486.Q6RXKIBL6ZYCKCCP.UPDPLOSF74YZEO2LFY7TJLCKXI}",
+   "category": "crypto",
+   "ts": 1792723359321,
+   "competition": "PointerOverflow2026"
+  },
+  "PointerOverflow2026/Crypto/TheApparatusRapport": {
+   "flag": "POCTF{5.1486.QJ74B23NGPO5IM4V.O5KIYMHWDZXBPO65YX3PC2QEKM}",
+   "category": "crypto",
+   "ts": 1792723359472,
+   "competition": "PointerOverflow2026"
+  },
+  "POCTF/Forensics/For2": {
+   "flag": "POCTF{110.1486.ZXCMXA3PCHAAXLYY.RRBQERMOTN63GPQDXBFXQ6FS3X}",
+   "category": "forensics",
+   "ts": 1792723710039,
+   "competition": "POCTF"
+  },
+  "POCTF/Forensics/For3": {
+   "flag": "POCTF{LBYBLEPBP6S2XPGG}",
+   "category": "forensics",
+   "ts": 1792724188296,
+   "competition": "POCTF"
+  },
+  "POCTF/Mics": {
+   "flag": "POCTF{JIIRMJKXCBBKLIOB}",
+   "category": "",
+   "ts": 1792725761587,
+   "competition": "POCTF"
+  },
+  "POCTF/Expploitation/2": {
+   "flag": "POCTF{127.1486.JJ2USIM35JPXPL5W.K5BCWJXBVOPYVY7EDGAQJ3RR4G}",
+   "category": "",
+   "ts": 1792725761679,
+   "competition": "POCTF"
+  },
+  "POCTF/Mics/2": {
+   "flag": "POCTF{05457f35b9a90f59}",
+   "category": "",
+   "ts": 1792749319206,
+   "competition": "POCTF"
+  },
+  "PointerOverflow2026/Crypto/AMapOfSmallThings": {
+   "flag": "POCTF{73.1486.CFAI5NHD753VML2M.MSRBSCCUOOAPKENMIXUQQSWJRS}",
+   "category": "crypto",
+   "ts": 1792725761744,
+   "competition": "PointerOverflow2026"
+  },
+  "PointerOverflow2026/Crypto/TheConsultingRoom": {
+   "flag": "POCTF{72.1486.MYOBVYYW7P3BBI37.3K4ZQS4BM4EZQGKODSONDPQHQB}",
+   "category": "crypto",
+   "ts": 1792725761762,
+   "competition": "PointerOverflow2026"
+  },
+  "PointerOverflow2026/Exploitation/TheSandglass": {
+   "flag": "POCTF{128.1486.3dc6d6119b351c45.WNIIXFSWR2W7BK5SDLYBEAVH35}",
+   "category": "",
+   "ts": 1792725761834,
+   "competition": "PointerOverflow2026"
+  },
+  "POCTF/Forensics/For4": {
+   "flag": "POCTF{UQNLGE2IWCBHCZ6P}",
+   "category": "forensics",
+   "ts": 1792726031928,
+   "competition": "POCTF"
+  },
+  "POCTF/Rev/1": {
+   "flag": "POCTF{120.1486.1bf6b24382a002da.46EJQM66OT6ORFDXRGO7JJYZBN}",
+   "category": "re",
+   "ts": 1792726032093,
+   "competition": "POCTF"
+  },
+  "POCTF/Expploitation/3": {
+   "flag": "POCTF{129.1486.ZJUOLN7QI7IV55PO.RYPBEO5GNMNO7U5FMFZKE2J6EX}",
+   "category": "",
+   "ts": 1792726032116,
+   "competition": "POCTF"
+  },
+  "POCTF/Rev/2": {
+   "flag": "POCTF{117.1486.BKT7JTCUUNHFKJ6Z.V5WOMHDW2JQNRSO3FW3AAMISUY}",
+   "category": "re",
+   "ts": 1792726204937,
+   "competition": "POCTF"
+  },
+  "POCTF/Rev/3": {
+   "flag": "POCTF{2R46QQ25GG2FC5XR}",
+   "category": "re",
+   "ts": 1792726768358,
+   "competition": "POCTF"
+  },
+  "POCTF/Expploitation/4": {
+   "flag": "POCTF{130.1486.15f6785ebb5f7e93.OWUNJ3W6H6OWNFD7YUBNFVX3ON}",
+   "category": "",
+   "ts": 1792727153156,
+   "competition": "POCTF"
+  },
+  "POCTF/Rev/4": {
+   "flag": "POCTF{123.1486.813864d070df1ec5.ESWMEQFST6Y2PISX25VIXHYYSR}",
+   "category": "re",
+   "ts": 1792727153175,
+   "competition": "POCTF"
+  },
+  "POCTF/Game_Hacking/1": {
+   "flag": "POCTF{47.1486.500645ead37dcb8dcbc2c5b51a531113.W5UGFPO46KTKRC3ET2E4MSB7UZ}",
+   "category": "",
+   "ts": 1792728271963,
+   "competition": "POCTF"
+  },
+  "POCTF/Sten/3": {
+   "flag": "POCTF{100.1486.5LDOX73EFQNZALWG.FEMPXCFMTHYIOQXHLWPDWR2KQD}",
+   "category": "",
+   "ts": 1792728554833,
+   "competition": "POCTF"
+  },
+  "POCTF/Game_Hacking/2": {
+   "flag": "POCTF{48.1486.3d8fc4d67d41e50193f05c04426babbb.EW6K2LZAIOU2HCFVCXESDRLNFI}",
+   "category": "",
+   "ts": 1792728554857,
+   "competition": "POCTF"
+  },
+  "POCTF/Web/1": {
+   "flag": "POCTF{81.1486.MCFOET72GKNMI544.T6JQWMHPURIPDGNNUUB4FGLHKB}",
+   "category": "web",
+   "ts": 1792728688802,
+   "competition": "POCTF"
+  },
+  "POCTF/Sten/4": {
+   "flag": "POCTF{9c4c4b5ece913b88}",
+   "category": "",
+   "ts": 1792728688816,
+   "competition": "POCTF"
+  },
+  "POCTF/Web/4": {
+   "flag": "POCTF{78.1486.b9f0ea9472b37d7e.R3OGUYYUPKB4AFMZQF2VRU2BHR}",
+   "category": "web",
+   "ts": 1792729390556,
+   "competition": "POCTF"
+  },
+  "POCTF/Web/3": {
+   "flag": "POCTF{82.1486.NU4NFGHPNB6DCUM2.2XAYXQ7SLR6T6CA7NDB22257I5}",
+   "category": "web",
+   "ts": 1792729390577,
+   "competition": "POCTF"
+  },
+  "POCTF/Misc/1": {
+   "flag": "POCTF{3.1486.N26NSJ5RKYUHY6JY.OH6INRSPQVK5JZTTGD7AHXAXGV}",
+   "category": "misc",
+   "ts": 1792729390599,
+   "competition": "POCTF"
+  },
+  "POCTF/OSINT/2": {
+   "flag": "POCTF{92.1486.f9f63ae3639dcfa4.S26HISU753KYIUUJT6446FHE5H}",
+   "category": "osint",
+   "ts": 1792736329874,
+   "competition": "POCTF"
+  },
+  "POCTF/Misc/4": {
+   "flag": "POCTF{4e9df6f60860def9}",
+   "category": "misc",
+   "ts": 1792736683951,
+   "competition": "POCTF"
+  },
+  "POCTF/Misc/columns-of-holes": {
+   "flag": "POCTF{CB049968584CE7ED}",
+   "category": "misc",
+   "ts": 1792736329920,
+   "competition": "POCTF"
+  },
+  "POCTF/OSINT/3": {
+   "flag": "POCTF{97.1486.03e8abf7353545a0.CFRNMNKOANBU46NHJWLXYV3OCN}",
+   "category": "osint",
+   "ts": 1792736329931,
+   "competition": "POCTF"
+  },
+  "POCTF/Web/5": {
+   "flag": "POCTF{1e3013e64808542c}",
+   "category": "web",
+   "ts": 1792736329949,
+   "competition": "POCTF"
+  },
+  "POCTF/OSINT/1": {
+   "flag": "POCTF{99.1486.UZ7FGQYSJKRYJYY4.L3WXPCQJKN7J4E7YCZVGFMPCMI}",
+   "category": "osint",
+   "ts": 1792736329960,
+   "competition": "POCTF"
+  },
+  "BattleofAmeria/Vuln": {
+   "flag": "CTF{e0dd76943e73bfa5e49e2496bd55e536}",
+   "category": "web",
+   "ts": 1792749317236,
+   "competition": "BattleofAmeria"
+  },
+  "Breadcrumbs Trail": {
+   "flag": "CREST{Breadcrumbs2026Trail9X}",
+   "category": "forensics",
+   "ts": 1792749317317,
+   "competition": "CREST CTF 2.0"
+  },
+  "Papertrail": {
+   "flag": "CREST{d0cx_c0re_pr0p3rt1es_ar3_m3t4d4t4_t00}",
+   "category": "osint",
+   "ts": 1792749317650,
+   "competition": "CREST CTF 2.0"
+  },
+  "CTF7/AfterimageProtocol": {
+   "flag": "CREST{f1lt3rs_b3f0r3_p1x3ls_9f42d8e1}",
+   "category": "forensics",
+   "ts": 1792749317800,
+   "competition": "CTF7"
+  },
+  "CTF7/Constellation": {
+   "flag": "CREST{mutu4l_fr13nds_ar3_a_gr4ph_qu3ry}",
+   "category": "osint",
+   "ts": 1792749317821,
+   "competition": "CTF7"
+  },
+  "CTF7/FrameOfReference": {
+   "flag": "CREST{ex1f_t1m3st4mps_d0nt_l13_but_p30pl3_d0}",
+   "category": "osint",
+   "ts": 1792749317839,
+   "competition": "CTF7"
+  },
+  "CTF7/HivedOff": {
+   "flag": "ctf7{vba_macro_bleichenbacher_xpath_pivot}",
+   "category": "",
+   "ts": 1792749317859,
+   "competition": "CTF7"
+  },
+  "CTF7/MeridianLabsDNS": {
+   "flag": "CREST{z0n3_tr4nsf3rs_ar3n7_supp0s3d_t0_b3_publ1c}",
+   "category": "osint",
+   "ts": 1792749317876,
+   "competition": "CTF7"
+  },
+  "CTF7/NiocesUpate": {
+   "flag": "CREST{FORENSIC_NONCE_ALIGNMENT_V3}",
+   "category": "",
+   "ts": 1792749317903,
+   "competition": "CTF7"
+  },
+  "CTF7/QueryShadow": {
+   "flag": "crest{sec0nd_0rder_1nj3ct10n_sh4d0w}",
+   "category": "web",
+   "ts": 1792749317926,
+   "competition": "CTF7"
+  },
+  "CTF7/SessionDrift": {
+   "flag": "crest{s3ss10n_dr1ft_s3cr3t_reuse}",
+   "category": "web",
+   "ts": 1792749317944,
+   "competition": "CTF7"
+  },
+  "CTF7/ShiftRegister": {
+   "flag": "ctf7{lfsr_berlekamp_massey_cmdi_ret2csu}",
+   "category": "re",
+   "ts": 1792749317967,
+   "competition": "CTF7"
+  },
+  "CTF7/WellKnown": {
+   "flag": "crest{w3ll_kn0wn_s3cur1ty_txt}",
+   "category": "web",
+   "ts": 1792749317987,
+   "competition": "CTF7"
+  }
+ }
+}

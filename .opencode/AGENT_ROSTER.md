@@ -8,6 +8,7 @@ This file maps the repo-local subagents and skills to CNCC challenge work.
 |---|---|---|
 | `deepseek-ctf` | `.opencode/agents/deepseek-ctf.md` | Default reasoning-heavy CTF agent. |
 | `ctf-solver` | `.opencode/agents/ctf-solver.md` | General triage, planning, delegation, solve/writeup loop. |
+| `hermes-agent` | `.opencode/agents/hermes-agent.md` | Local Ollama Hermes 3 agent for the five Hermes CTF archetypes. |
 | `general` | `.opencode/agents/general.md` | Miscellaneous challenges, glue work, and unusual formats. |
 
 ## Category Subagents
@@ -20,11 +21,28 @@ This file maps the repo-local subagents and skills to CNCC challenge work.
 | Reverse | `reverse-solver` | `cncc-challenge-workflow`, `ctf-reverse`, `reverse-pwn`, `vm-and-bytecode-reverse`, `code-obfuscation-deobfuscation` |
 | Forensics | `forensics-solver` | `cncc-challenge-workflow`, `ctf-forensics`, `forensics`, `traffic-analysis-pcap`, `memory-forensics-volatility`, `steganography-techniques` |
 | OSINT | `osint-solver` | `cncc-challenge-workflow`, `ctf-osint`, `recon-and-methodology` |
+| Hermes | `hermes-agent` | `cncc-challenge-workflow`, `ctf-web`, `ctf-crypto`, `api-sec`, `file-access-vuln` |
 | Mobile | `mobile-pentest-agent` | `cncc-challenge-workflow`, `android-pentesting-tricks`, `ios-pentesting-tricks`, `mobile-ssl-pinning-bypass` |
 | Cloud/API | `cloud-pentest-agent`, `api-pentest-agent` | `cncc-challenge-workflow`, `api-sec`, `api-recon-and-docs`, `api-authorization-and-bola` |
 | Network/Windows | `network-pentest-agent`, `windows-pentest-agent` | `cncc-challenge-workflow`, `network-protocol-attacks`, `active-directory-*`, `windows-*` |
 
-## Repo Skills
+## MCP Tools
+
+| Tool | Where | Use |
+|---|---|---|
+| `ctf-neo4j` (`cypher_query`, `list_challenges`, `similar_challenges`, `technique_recommendations`, `graph_health`) | `scripts/neo4j_mcp_server.py`, registered in `.opencode/opencode.json` and `~/.codex/config.toml` | Query the 158-challenge knowledge graph BEFORE cold-solving — call `similar_challenges` or `technique_recommendations` first per the retrieve-first doctrine. If `graph_health` errors, run `docker restart ctf-platform-fastapi-1` (known boot race, see `ctf-platform-neo4j-sync` skill). |
+
+## CLI Tools (installed 2026-09-22, not in hexstrike's inventory)
+
+| Tool | Path | Use |
+|---|---|---|
+| `angr` (Python) | `python3.13 -c "import angr"` — fixed via `pip install --user --break-system-packages cffi` | Symbolic execution; the `angr` CLI already worked, the Python import needed `_cffi_backend` |
+| `libc-database` | `~/tools/libc-database/{get,find,identify,download}` | Identify leaked libc from symbol offsets — `./find printf abc...` or `./identify libc.so.6` |
+| `jwt_tool` | `~/.local/bin/jwt_tool` (symlink to `~/tools/jwt_tool/jwt_tool.py`) | Automated JWT alg-confusion/weak-secret/claim-tampering attacks |
+| `dalfox` | `~/.local/bin/dalfox` (v3.2.3 static binary) | Fast XSS scanning/param mining — `dalfox url <target>` |
+| `volatility3` | `vol` / `volshell` (pipx-installed) | Already present — prefer over vol2/`volatility` for modern memory dumps |
+
+
 
 | Skill | Path | Use |
 |---|---|---|

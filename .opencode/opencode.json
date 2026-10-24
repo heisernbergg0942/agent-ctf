@@ -1,8 +1,27 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "default_agent": "deepseek-ctf",
-  "model": "deepseek/deepseek-v4-pro",
-  "small_model": "deepseek/deepseek-v4-flash",
+  "model": "opencode-go/deepseek-v4-pro",
+  "small_model": "opencode-go/deepseek-v4-flash",
+  "provider": {
+    "ollama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama (local)",
+      "options": {
+        "baseURL": "http://127.0.0.1:11434/v1",
+        "apiKey": "ollama"
+      },
+      "models": {
+        "hermes3": {
+          "name": "Hermes 3",
+          "limit": {
+            "context": 32768,
+            "output": 8192
+          }
+        }
+      }
+    }
+  },
   "permission": {
     "bash": "allow",
     "write": "allow",
@@ -15,6 +34,12 @@
     "reserved": 8000
   },
   "mcp": {
+    "ctf-neo4j": {
+      "type": "local",
+      "command": ["python3", "/home/kali/Documents/CTF-SanBox/scripts/neo4j_mcp_server.py"],
+      "timeout": 60,
+      "enabled": true
+    },
     "hexstrike-ai": {
       "type": "local",
       "command": ["python3", "/home/kali/AI/hexstrike-ai/hexstrike_mcp.py", "--server", "http://127.0.0.1:8888"],
