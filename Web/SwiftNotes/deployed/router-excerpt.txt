@@ -1,0 +1,34 @@
+Excerpt from /app/router.js (recovered via RCE, 2026-10-24). Full file is ~9 KB;
+this header documents the deployment's per-player process isolation, which is why
+the exploit must keep one swiftnotes_pid cookie for the whole chain.
+
+#!/usr/bin/env node
+/*
+ * SwiftNotes per-player router.
+ *
+ * The prototype-pollution bug in server.js (see solution/SOLUTION.md)
+ * corrupts Object.prototype for the whole OS process it runs in - with
+ * `view cache: false`, every subsequent res.render() in that process
+ * re-executes the injected payload, including for players who did
+ * nothing. A single shared server.js process means one player's
+ * exploit poisons the page for everyone else sharing it.
+ *
+ * Object.prototype is scoped per V8 isolate, i.e. per OS process, and
+ * can never leak across separate processes. The app's "database"
+ * (users = {}) is a plain in-memory object with no persistence, so
+ * there's no cross-process state to keep in sync either - giving each
+ * player their own `node server.js` child process is enough to fully
+ * contain the pollution, no need for a separate container or
+ * filesystem per player.
+ *
+ * This file replaces server.js as the container's entrypoint target
+ * (see Dockerfile): it owns the real listening port itself, lazily
+ * spawns one child `node server.js` per player - identified by a
+ * server-issued `swiftnotes_pid` cookie - and proxies each request to
+ * that player's own child. ...
+ *
+ * That "no match -> spawn a new one" path is itself rate-limited per
+ * source IP (see spawnRateLimited()): a request that never carries a
+ * valid cookie ... would otherwise force a brand new child on
+ * every single request, forever, from one source. ...
+ */

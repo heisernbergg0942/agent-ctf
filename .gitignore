@@ -34,6 +34,10 @@ HTB_CTF/
 # Agent/skill backup directories
 .skills.bak/
 
+# Upstream CTF reference repositories are shallow local mirrors. They are
+# consumed by repo-local wrapper skills and can be refreshed from their remotes.
+.opencode/ctf-sources/
+
 # CTF-Dashboard local state (tracker store)
 .ctf-tracker.json
 .ctf-tracker.tmp
@@ -48,6 +52,11 @@ SECRETS_local_only.txt
 .claude/settings.local.json
 
 # Oversized files >100MB — GitLab hard per-file limit
+# (GitHub also rejects blobs >100MB, so these stay local-only)
+AICACTF2026/forensics/kouprey-fragments/Kouprey_Fragments.7z
+AICACTF2026/forensics/kouprey-fragments/pcap*.pcapng
+CTF-mekonglance/teamwork/moon_memdump1.zip
+CTF-mekonglance/osint/cnn.mp4
 FinalRound/ReverseEnginner/Domain/domain
 FinalRound/Team_Work/Not my fault/sreynich_evidence.zip
 Web/first-man-standing/combined_wordlist.txt

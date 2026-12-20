@@ -7,7 +7,7 @@ Regenerate with:
 python3 scripts/gen_challenges_index.py
 ```
 
-**227 challenges** with a `writeup.md` · **200 verified solved**.
+**277 challenges** with a `writeup.md` · **240 verified solved**.
 
 Status is derived from each writeup's `## Flag` section. Full technical notes live in each challenge's own `writeup.md`.
 
@@ -19,6 +19,20 @@ Status is derived from each writeup's `## Flag` section. Full technical notes li
 | Null0rigin Crypto Chain | `NULL_ORIGEN/Crypto/STATUS.md` | per-stage writeups live in regenerable `extracted/` |
 | Legacy curated notes (pre-2026-10-07) | `docs/CHALLENGES_legacy_2026-10-07.md` | prose archive of the old hand-maintained index |
 
+## AICACTF2026
+
+_3/7 verified solved._
+
+| Challenge | Category | Status | Flag | Path |
+|---|---|---|---|---|
+| apsara-dance | Pwn (heap / binary exploitation) — AICACTF 2026, by BotNas | not solved | — | `AICACTF2026/pwn/apsara/apsara-dance/` |
+| crema | Cryptography — AES-GCM nonce reuse / one-block GHASH forgery | verified solved | `AICA{n0nc3_r3us3_m4k3s_y0ur_0wn_t4g_6410b3706b}` | `AICACTF2026/crema/` |
+| dead-air | Web | unknown | — | `AICACTF2026/dead-air/` |
+| floor-plan | Web | unknown | — | `AICACTF2026/floor-plan/` |
+| mfa-fatigue | Forensics | verified solved | `AICA{m4nu4l_0r_AI_sk1lls}` | `AICACTF2026/forensics/` |
+| stolen-session | Forensics (network / pcap) | verified solved | `AICA{b34r_c2_0v3r_cv3_2026_1731_60a989de87}` | `AICACTF2026/forensics/chall2/` |
+| vinaigrette (AICA CTF 2026) | Cryptography — multivariate / UOV signature forgery | unknown | — | `AICACTF2026/vinaigrette/` |
+
 ## Angkor_CTF
 
 _1/1 verified solved._
@@ -27,12 +41,29 @@ _1/1 verified solved._
 |---|---|---|---|---|
 | AngkorChat — Operation Golden Temple | Forensics | verified solved | `4NGK0R{g0ld3n_t3mpl3_k33p5_th3_k3y}` | `Angkor_CTF/` |
 
-## BattleofAmeria
+## Armstrongctf
 
-_1/1 verified solved._
+_9/9 verified solved._
 
 | Challenge | Category | Status | Flag | Path |
 |---|---|---|---|---|
+| Beacon in the Dark | Network Forensics / OT custom protocol reassembly | verified solved | `AJCCBC{un3ncrypt3d_s3ns0r_chunk_str34m-69513bd5ab12f45abee69696c162b6e9}` | `Armstrongctf/network/` |
+| Chimera Gate | Steganography / File-format polyglot | verified solved | `AJCCBC{p0lygl0t_tr41l3r-331c8cea864a8b3fd46202c4b4137a15}` | `Armstrongctf/Steganography/1/` |
+| Chronos Anomaly | Forensics / NTFS MFT (timestomping and alternate data streams) | verified solved | `AJCCBC{mft_t1m3st0mp_4ds_hunt-faed7d39aa0e6c7222ce39fa48ef7f2f}` | `Armstrongctf/forensics/2/` |
+| Covert Pixel Dispatcher | Steganography — PRNG-permuted, dynamic-channel PNG LSB | verified solved | `AJCCBC{prng_p1x3l_m4tr1x-aa502a8afd103b526bf8d3f8a8a8f663}` | `Armstrongctf/Steganography/2/` |
+| Echo KEM | Cryptography — biased LWE / lattice CVP | verified solved | `AJCCBC{lll_sh0rt_v3ct0r_lwe_brk-5a5c640312c6ee24db460c9dab89f99a}` | `Armstrongctf/crypto/3/` |
+| SCADA Pulse | OT / ICS Forensics and Cryptography | verified solved | `AJCCBC{lc_prng_st4t3_r3c0v3ry-7d006fe85184fdb00350647e604acd3a}` | `Armstrongctf/crypto/1/` |
+| Silent Resonance | Steganography / Ultrasonic binary FSK | verified solved | `AJCCBC{ultr4s0n1c_c0v3rt_str34m-7b946b9a3e02bc26d15e3d8e51b28257}` | `Armstrongctf/Steganography/3/` |
+| Sticky Fingers | Forensics / Windows registry triage (RecentDocs, USBSTOR, ShellBags) | verified solved | `AJCCBC{usb_sn1ff_sh3llb4g-8e74997a1e763169d9d30fdf08f2f778}` | `Armstrongctf/forensics/1/` |
+| Ticket Sentinel | Cryptography — AES-GCM nonce reuse / GHASH forgery | verified solved | `AJCCBC{gcm_f0rb1dd3n_gh4sh_k3y-c0df528bedafd8af5cb5a6e7cb78231b}` | `Armstrongctf/crypto/2/` |
+
+## BattleofAmeria
+
+_2/2 verified solved._
+
+| Challenge | Category | Status | Flag | Path |
+|---|---|---|---|---|
+| VULN#003 — DNS response inspection service (c-ares CAA parser) | PWN / memory-safety vulnerability reproduction (OSS-Fuzz regression) | verified solved | `CTF{7be3ffc6c7dd708e925627551706e233}` | `BattleofAmeria/Vuln003/` |
 | VULN#005 — Acme Gateway (GoAhead) | Web / embedded server exploitation (Battle of Ameria — VULN#005, 30 pts) | verified solved | `CTF{e0dd76943e73bfa5e49e2496bd55e536}` | `BattleofAmeria/Vuln/` |
 
 ## BlackHAT
@@ -83,6 +114,34 @@ _11/14 verified solved._
 | sinkhole — V8 Maglev JIT challenge (CSCV-2026 / SVATTT, PWN) | PWN / Browser (V8 JIT exploitation) | unknown | — | `CSCV-2026/PWN/Last/` |
 | Weirdo | Misc / Forensics (MAVLink telemetry pcap, decoy FLAG_PARTs + rendered-text flag) | verified solved | `CSCV2026{b1rd5_4r3nt_r34l_th3y_ch4rg3_0n_p0w3r_l1n3s}` | `CSCV-2026/Mics/weirdo/` |
 
+## CTF-african
+
+_2/2 verified solved._
+
+| Challenge | Category | Status | Flag | Path |
+|---|---|---|---|---|
+| EchoGate | Web (reverse-proxy path-filter bypass → request smuggling/pipelining + trusted-header spoofing) | verified solved | `CTF{12de61a5e5def6eb9d565836bd461566}` | `CTF-african/web-echogate/` |
+| PWN#Epsilon — "vault" | Pwn (RISC-V 64 stack overflow → ret2system) | verified solved | `CTF{d45cfcb9f43f7d1a28b2f678b0b5c72f}` | `CTF-african/pwn-2/` |
+
+## CTF-mekonglance
+
+_10/12 verified solved._
+
+| Challenge | Category | Status | Flag | Path |
+|---|---|---|---|---|
+| Broken Screen | Forensics (X11 framebuffer / web-terminal pivot) | verified solved | `LMC{xwd_r00t_w1nd0w}` | `CTF-mekonglance/forensics/2/` |
+| cast_away — Export the Restricted Survey | PWN (heap: FILE-struct libc leak, safe-linked tcache poisoning, C++ object corruption → setcontext → RCE) | verified solved | `LMC{cast_to_the_wrong_type_at_the_desk}` | `CTF-mekonglance/pwn/2/` |
+| Challenge Name | OSINT | verified solved | `LMC{...}` | `CTF-mekonglance/osint/_templates/` |
+| Challenge Name | PWN | verified solved | `LMC{...}` | `CTF-mekonglance/pwn/_templates/` |
+| last_flush — The Nightly Cleanup | PWN (heap: off-by-null → House of Einherjar → safe-linked tcache poison → stdio FILE `_fileno` hijack) | verified solved | `LMC{the_nightly_cleanup_flushed_too_late}` | `CTF-mekonglance/pwn/5/` |
+| moon_memdump1 | Forensics (Windows memory analysis) | verified solved | `LMC{GechIsn0tFailinLove@@@}` | `CTF-mekonglance/teamwork/moon_memdump1/` |
+| pier_pressure — "The pier passed inspection. The inspector did not." | PWN (remote TCP service, stack overflow) | verified solved | `LMC{inspection_notes_overflowed_the_pier}` | `CTF-mekonglance/pwn/4/` |
+| Silt Beneath The Seal ("Silt Happens") | Crypto | verified solved | `LMC{...}` | `CTF-mekonglance/crypto/3/` |
+| Siltware | Reverse Engineering (Android APK / JNI) | not solved | — | `CTF-mekonglance/reverse/Siltware/` |
+| Spillway to Heaven — Emergency Channel | PWN (stack leak → canary + PIE, `leave;ret` pivot to `.bss`, seccomp-gate bypass via raw-syscall body, ORW) | verified solved | `LMC{the_spillway_opened_to_heaven}` | `CTF-mekonglance/pwn/3/` |
+| Treasury Leak — Unauthorized Escrow | Forensics / Office and Windows-artifact analysis | not solved | — | `CTF-mekonglance/forensics/1/` |
+| Wrap Battle | PWN (HTTP request smuggling / BSS overflow → FSOP → RCE) | verified solved | `LMC{content_length_lied_to_the_relay}` | `CTF-mekonglance/pwn/1/` |
+
 ## CTF7
 
 _10/10 verified solved._
@@ -111,6 +170,20 @@ _1/5 verified solved._
 | Organizer Writeup — KTORM SLA Café | — | unknown | — | `CTF_Challenges_Builder/ktorm-sla-cafe/` |
 | Organizer Writeup — Malware InJect 2 Heart | — | unknown | — | `CTF_Challenges_Builder/malware-inject-2-heart/` |
 | Organizer Writeup — The Human Firewall | — | unknown | — | `CTF_Challenges_Builder/human-firewall/` |
+
+## CTF_Pawn
+
+_7/7 verified solved._
+
+| Challenge | Category | Status | Flag | Path |
+|---|---|---|---|---|
+| CTF Pawn PWN #001 — vault | Pwn — stack canary leak, ROP, seccomp-aware ORW (open/read/write) | verified solved | `CTF{ee6c8e12d8a68dcd220ebe010e2cfa4b}` | `CTF_Pawn/PWN001/` |
+| CTF Pawn PWN #002 — Deep Vault Terminal | Pwn — PIE leak, stack-canary leak, seccomp-aware ORW (open/read/write), `pext`-based `rdi` setter | verified solved | `CTF{e0a79830f06dca87a52f8be6d895deae}` | `CTF_Pawn/PWN002/` |
+| CTF Pawn PWN #003 — Notes Vault | Pwn — custom bump allocator, use-after-free, mangled-freelist poisoning, arbitrary read, GOT leak, ret2libc via function-pointer call | verified solved | `CTF{0b1578aa1b39f4c6ab9a857a657ee71aKABO....!}` | `CTF_Pawn/PWN003/` |
+| CTF Pawn PWN #004 — pets | Pwn — C++ virtual dispatch, custom safe-linked heap allocator, arbitrary read | verified solved | `CTF{cd8831a9ea1fa9b3ab39da0ad921964aABIVaaaaaaaaa}` | `CTF_Pawn/PWN004/` |
+| CTF Pawn PWN #Alpha — vault (32-bit little-endian ARM / Thumb) | Pwn — cross-architecture (32-bit LE ARM/Thumb, PIE), stack-canary leak via `%s`, return-to-`mprotect` stub + stack shellcode, `execve("/bin/sh")` | verified solved | `CTF{3183b60e20b34af6528ff443e52b0445COBE}` | `CTF_Pawn/PWN004_alpha/` |
+| CTF Pawn PWN #Beta — vault (32-bit little-endian MIPS) | Pwn — cross-architecture (32-bit little-endian MIPS), statically-linked libc, stack-canary leak via `%s`, two-stage epilogue, `s8`+`jalr` gadget, ret2`do_system` | verified solved | `CTF{9d1468794bdeef6cc5325201ef334c89}` | `CTF_Pawn/PWN004_beta/` |
+| CTF Pawn PWN #Delta — Vault Terminal (PowerPC) | Pwn — cross-architecture (32-bit big-endian PowerPC), stack-canary leak via `%s`, single-gadget ret2libc/`system("/bin/sh")` | verified solved | `CTF{c9a9816576849a4aae690a65c1fba37d}` | `CTF_Pawn/PWN004_delta/` |
 
 ## CTFception
 
@@ -182,7 +255,7 @@ _45/45 verified solved._
 
 ## FinalRound
 
-_14/21 verified solved._
+_18/27 verified solved._
 
 | Challenge | Category | Status | Flag | Path |
 |---|---|---|---|---|
@@ -196,16 +269,22 @@ _14/21 verified solved._
 | Domain Expansion | Reverse Engineering | verified solved | `MPTC{…}` | `FinalRound/ReverseEnginner/Domain/` |
 | Electric cut | Forensics | verified solved | `MPTC{k0n_khm3r_s0lv3d_st3gan0??_w0w_0mg}` | `FinalRound/Team_Work/Electric cut/` |
 | Fatcat | Forensics / Image steganography | verified solved | `MPTC{j0ng_dak_Steganography_0y_k0n_khm3r_l3ng!!}` | `FinalRound/Forensice/Fatcat/` |
+| Forged Alliance | Crypto | verified solved | `LMC{take_a_number_it_will_not_help}` | `FinalRound/Crypto/ForgedAlliance/` |
+| Gate gate gate | Pwn (format string / custom-hash password gate) | unknown | — | `FinalRound/PWN/GateGateGate/` |
 | Kylian Dictator | Web (CNCC 2026 — Final Round) | verified solved | `MPTC{kylian_el_dictador}` | `FinalRound/Web/Chall/KylianDictator/` |
 | MISC02 — I NEED coffee (CSCV 2026 Jeopardy Finals) | Misc / Encoding (Unicode tag-character steganography + Caesar) | verified solved | `CSCV2026{w4k3_up_4nd_sm3ll_th3_c0ff33}` | `FinalRound/Jeo_cscv/MISC02/` |
+| Nonce Leakage | Crypto (secp256k1 ECDSA partial nonce leakage) | verified solved | `NVR{partial_nonce_leakage_breaks_ecdsa}` | `FinalRound/Crypto/NonceLeakage/` |
 | Not my fault | Team Work / Forensics + Malware + OSINT | verified solved | `MPTC{https://github.com/boromeychan/mey-IDM_Trial_Sav3_passw0rd_in_l0cal_ort_saf3_te_d3ng_n0v_12-nov-2004}` | `FinalRound/Team_Work/Not my fault/` |
 | OVERCLOCK — Cyber Café | — | unknown | — | `FinalRound/Web/Chall/OVERCLOCK/` |
 | PWN01 — mirage | Binary Exploitation (pwn) | verified solved | `CSCV2026{me45uR3_th3_c1e4N_RUn_not_gDb}` | `FinalRound/Jeo_cscv/PWN01/` |
+| Roman | Crypto — Caesar cipher | verified solved | `NVR{good_job_son}` | `FinalRound/Crypto/Roman/` |
 | Secure Enough | Web | verified solved | `MPTC{h3_d0esnt_kn0w_1t_y3t_that_i_left_a_backd00r}` | `FinalRound/Web/Chall/SecureEnough/` |
 | SnapArchive | Web | verified solved | `FlagY{043e38b80975f0cb65f7f57d676b8377}` | `FinalRound/Web/Chall/SnapArchive/` |
 | The Great Pivot — concise pwn notes | — | unknown | — | `FinalRound/PWN/NEw/dist/` |
+| THE LATTICE SECRET | Crypto — low-density subset sum / LLL | verified solved | `NVR{LLL_finds_the_short_vector}` | `FinalRound/Crypto/TheLatticeSecret/` |
 | The Machine | Reverse Engineering | verified solved | `MPTC{p05t_x0r_p34c3_tr34ty_s1gn3d}` | `FinalRound/ReverseEnginner/The Machine/` |
 | The Matrix | — | verified solved | `MPTC{mxcsr_1f80_0r_g4m3_0v3r}` | `FinalRound/PWN/The_Matrix/dist/` |
+| The War Story | Crypto / classical cipher | not solved | — | `FinalRound/Crypto/TheWarStory/` |
 | YamalBio / News Challenge Writeup | — | unknown | — | `FinalRound/Web/Chall/YamalBio/` |
 
 ## FirstRound
@@ -301,6 +380,15 @@ _1/1 verified solved._
 |---|---|---|---|---|
 | Shadow Gate | PWN (Binary Exploitation — ret2win) | verified solved | `Null0rigin{sh4d0w_g4t3_br34ch3d_n1c3_0v3rfl0w}` | `NULL_ORIGEN/PWN/Chall1/` |
 
+## OT
+
+_2/2 verified solved._
+
+| Challenge | Category | Status | Flag | Path |
+|---|---|---|---|---|
+| OT#001 — WTP-1 Dosing Station (Water-Treatment-Modbus) | OT / ICS — Modbus/TCP (unauthenticated industrial control) | verified solved | `CTF{a95d4db0158d93bbe8d3290b503e7437}` | `OT/ot001/` |
+| OT#002 — Breaker 52 (Substation-Breaker) | OT / ICS — custom binary TCP protocol (black-box reverse engineering + Aurora generator test) | verified solved | `CTF{604dfaa5b5ec40f71a4d1b6690b6f433}` | `OT/ot002/` |
+
 ## POCTF
 
 _25/27 verified solved._
@@ -392,11 +480,21 @@ _17/18 verified solved._
 
 ## Test
 
-_1/1 verified solved._
+_1/2 verified solved._
 
 | Challenge | Category | Status | Flag | Path |
 |---|---|---|---|---|
 | Librarian | PWN | verified solved | `LITCTF{RET-2-LIBC-Is-sUp3R-4w2S0m3!!!}` | `Test/PWN/librarian/` |
+| WireVault | Web | unknown | — | `Test/Web/WireVault/` |
+
+## Web
+
+_2/2 verified solved._
+
+| Challenge | Category | Status | Flag | Path |
+|---|---|---|---|---|
+| SwiftNotes | Web | verified solved | `CTF{5e038be14a277c1bf8b912e06de7d943}` | `Web/SwiftNotes/` |
+| TicketVault | Web — NoSQL injection (MongoDB operator injection / auth bypass) | verified solved | `CTF{a1428a3ae5db7d74d6c6d1eab1c6296f}` | `Web/TicketVault/` |
 
 ## ctf-platform
 
@@ -405,6 +503,14 @@ _0/1 verified solved._
 | Challenge | Category | Status | Flag | Path |
 |---|---|---|---|---|
 | CTF Platform — Advanced & Learning Module Implementation | Platform code (misc / engineering task, no CTF flag) | not solved | — | `ctf-platform/` |
+
+## solves
+
+_0/1 verified solved._
+
+| Challenge | Category | Status | Flag | Path |
+|---|---|---|---|---|
+| Baramey Seller Protal — web credential extraction from `logo.png` | Web / Forensics (PNG metadata) — credential discovery sub-task | not solved | — | `solves/baramey/` |
 
 ## vLAB
 

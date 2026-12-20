@@ -1,0 +1,201 @@
+<!doctype html>
+<!-- build: settlement service is /api/admin/flag; do not expose -->
+<!-- decoy-jwt: eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJzdWIiOiJhZG1pbiIsImV4cCI6NDEwMjQ0NDgwMH0. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in · Baramey Seller Protal</title>
+<style>
+:root{
+  --ink:#0b1220;--muted:#64748b;--dim:#94a3b8;--brand:#7c3aed;--brand2:#ec4899;
+  --bg:#f6f7fb;--card:#ffffff;--line:#e6e9f0;--ok:#059669;--warn:#b45309;
+  --shadow:0 10px 30px rgba(15,23,42,.08);--radius:18px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:var(--brand);text-decoration:none}
+a:hover{opacity:.9}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);
+  backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1180px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;gap:26px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:18px;color:var(--ink)}
+.brand .dot{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand2));
+  box-shadow:0 6px 18px rgba(124,58,237,.35)}
+.logo-img{width:30px;height:30px;border-radius:9px;object-fit:cover;display:block;box-shadow:0 6px 16px rgba(124,58,237,.22)}
+.login-logo{width:64px;height:64px;border-radius:18px;object-fit:cover;display:block;margin-bottom:14px;box-shadow:0 10px 24px rgba(124,58,237,.28)}
+.brand small{font-weight:600;color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.nav{display:flex;gap:4px;margin-left:8px}
+.nav a{padding:9px 12px;border-radius:10px;color:#334155;font-size:14px;font-weight:600}
+.nav a:hover{background:#f1f5f9;opacity:1}
+.spacer{flex:1}
+.user-chip{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#c4b5fd,#f9a8d4);
+  display:grid;place-items:center;font-weight:800;color:#4c1d95;font-size:12px}
+.container{max-width:1180px;margin:0 auto;padding:34px 22px 70px}
+h1,h2,h3{margin:0 0 8px;letter-spacing:-.03em}
+h1{font-size:30px}
+h2{font-size:20px}
+h3{font-size:15px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.pad{padding:22px}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:1.35fr .9fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;
+  padding:12px 18px;font-weight:700;font-size:14px;cursor:pointer;background:linear-gradient(135deg,var(--brand),var(--brand2));
+  color:#fff;box-shadow:0 8px 20px rgba(124,58,237,.25)}
+.btn:hover{opacity:.95}
+.btn.ghost{background:#fff;color:#334155;border:1px solid var(--line);box-shadow:none}
+.btn.small{padding:9px 13px;font-size:13px;border-radius:10px}
+.stat{padding:20px}
+.stat .k{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.stat .v{font-size:28px;font-weight:800;margin-top:8px;letter-spacing:-.04em}
+.stat .d{font-size:12px;color:var(--ok);margin-top:6px}
+.table{width:100%;border-collapse:collapse;font-size:14px}
+.table th{text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em;
+  padding:10px 8px;border-bottom:1px solid var(--line)}
+.table td{padding:13px 8px;border-bottom:1px solid #f1f4f8}
+.badge{display:inline-block;padding:4px 9px;border-radius:999px;background:#ecfdf5;color:#047857;font-size:11px;font-weight:800}
+.badge.gray{background:#f1f5f9;color:#475569}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
+.field label{font-size:12px;font-weight:700;color:#475569}
+input,textarea,select{font:inherit;border:1px solid var(--line);border-radius:12px;padding:12px 13px;
+  background:#fff;color:var(--ink);outline:none;width:100%}
+input:focus,textarea:focus,select:focus{border-color:#c4b5fd;box-shadow:0 0 0 4px rgba(124,58,237,.1)}
+textarea{min-height:180px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+.alert{padding:12px 14px;border-radius:12px;font-size:14px;margin-bottom:14px}
+.alert.err{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
+.alert.ok{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
+.captcha-row{display:flex;align-items:center;gap:10px}
+.captcha-img{width:200px;height:64px;border:1px solid var(--line);border-radius:10px;background:#fff;object-fit:cover}
+.captcha-row button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:700;font-size:12px;color:#475569}
+.hr{height:1px;background:var(--line);margin:18px 0}
+.product{aspect-ratio:1/1.08;border-radius:16px;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:16px;color:#fff;font-weight:800;box-shadow:inset 0 -60px 80px rgba(0,0,0,.18)}
+.product small{font-weight:600;opacity:.9;font-size:12px}
+.p1{background:linear-gradient(145deg,#fbcfe8,#db2777)}
+.p2{background:linear-gradient(145deg,#bfdbfe,#2563eb)}
+.p3{background:linear-gradient(145deg,#bbf7d0,#059669)}
+.p4{background:linear-gradient(145deg,#fde68a,#d97706)}
+.p5{background:linear-gradient(145deg,#ddd6fe,#7c3aed)}
+.p6{background:linear-gradient(145deg,#fecaca,#dc2626)}
+.hero{border-radius:24px;padding:38px;background:
+  radial-gradient(900px 300px at 15% 20%,rgba(255,255,255,.35),transparent 60%),
+  linear-gradient(135deg,#111827,#4c1d95 55%,#be185d);color:#fff;overflow:hidden;position:relative}
+.hero h1{font-size:38px;max-width:640px;line-height:1.05}
+.hero p{color:#e9d5ff;max-width:560px;line-height:1.6}
+.hero .pill{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);
+  padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:14px}
+details.advanced{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fbfcfe}
+details.advanced summary{cursor:pointer;font-weight:700;color:#475569;font-size:13px}
+details.advanced[open] summary{margin-bottom:12px}
+.footer{border-top:1px solid var(--line);background:#fff;color:var(--muted);font-size:12px}
+.footer-inner{max-width:1180px;margin:0 auto;padding:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.login-wrap{min-height:calc(100vh - 62px);display:grid;grid-template-columns:1.15fr .85fr}
+.login-hero{padding:64px;background:
+  radial-gradient(800px 400px at 20% 10%,rgba(255,255,255,.22),transparent 60%),
+  linear-gradient(135deg,#111827,#4c1d95 55%,#be185d);color:#fff;display:flex;flex-direction:column;justify-content:center}
+.login-hero h1{font-size:44px;max-width:560px;line-height:1.02}
+.login-hero p{color:#e9d5ff;line-height:1.7;max-width:520px}
+.login-card{display:flex;align-items:center;justify-content:center;padding:40px}
+.login-card .card{width:100%;max-width:420px}
+.check{display:flex;gap:10px;align-items:flex-start;color:#e9d5ff;font-size:14px;margin-top:10px}
+.check b{color:#fff}
+@media(max-width:900px){
+  .g2,.g3,.g4,.login-wrap{grid-template-columns:1fr}
+  .login-hero{padding:40px 26px}
+  .login-hero h1{font-size:34px}
+  .nav{display:none}
+  .topbar-inner{gap:12px}
+}
+</style>
+
+</head>
+<body>
+
+<header class="topbar public">
+  <div class="topbar-inner">
+    <a class="brand" href="/"><img src="/static/logo.png" class="logo-img" alt="Baramey"><span>baramey<br><small>Seller Protal</small></span></a>
+    <div class="spacer"></div>
+    <span class="muted small">Seller access</span>
+  </div>
+</header>
+
+
+<div class="login-wrap">
+  <section class="login-hero">
+    <span class="pill">BARAMEY COMMERCE</span>
+    <h1>Sell beautifully.<br>Ship confidently.</h1>
+    <p>The seller protal for modern storefronts: brand, publish, preview, and settle — all in one place.</p>
+    <div class="check"><b>✓</b><span>Launch a storefront in minutes</span></div>
+    <div class="check"><b>✓</b><span>Preview every customer touchpoint</span></div>
+    <div class="check"><b>✓</b><span>Track orders and settlements</span></div>
+  </section>
+  <section class="login-card">
+    <div class="card pad">
+      <img src="/static/logo.png" class="login-logo" alt="Baramey">
+      <h2>Seller sign in</h2>
+      <p class="muted small">Use your Baramey seller account to continue.</p>
+      <div class="alert err">Invalid credentials.</div>
+      <form method="post" action="/login">
+        <div class="field"><label>Email or seller ID</label><input name="username" autocomplete="username" autofocus></div>
+        <div class="field"><label>Password</label><input name="password" type="password" autocomplete="current-password"></div>
+        
+  <div class="field">
+    <label>Verification code</label>
+    <div class="captcha-row">
+      <img class="captcha-img" src="/captcha.png" alt="Verification code">
+      <button type="button" onclick="this.previousElementSibling.src='/captcha.png?t='+Date.now()">New code</button>
+    </div>
+    <input name="captcha" autocomplete="off" placeholder="Enter the 5 characters">
+  </div>
+
+        <button class="btn" style="width:100%">Sign in</button>
+      </form>
+      <div class="hr"></div>
+      <p class="muted small" style="margin:0">Protected by Baramey Trust &amp; Safety.</p>
+    </div>
+  </section>
+</div>
+
+<footer class="footer"><div class="footer-inner">
+  <span>© 2026 Baramey Commerce · Seller Protal</span>
+  <span>Payments · Fulfilment · Storefront</span>
+</div></footer>
+<!-- internal: eyJlbmRwb2ludCI6ICJodHRwOi8vbG9jYWxob3N0OjkwMDAvYXBpL2RlY295IiwgInRva2VuIjogImRlY295X3N0b3JlZnJvbnRfN2YzYSIsICJub3RlIjogImludGVybmFsIGNhY2hlIn0= -->
+<!-- cache-key: 0cHnrRIcDPoFHq7gzkdKaK8ablSONHcoSqL0JoyH6MhL89G1kHWakXVF+nNkQwiM -->
+<!-- cache-key: NF4EFKx67uGB5iKKOFGTlU+jjMVnDK8QfkkHFV619nAbOFqq9oOkIprlhULa8+SN -->
+<!-- cache-key: kypWFaE6VZlJcr6BWwJJjkOMqde44/clpMhrUYp6kAuiOomacBdaLkxF+fPFdGka -->
+<!-- cache-key: NpUn1s2ilLVq6tx3Hvb43sZQK4wN8qlh2vqwKx+PREWFwN1hbjOgSP2F0l3W6Eqj -->
+<!-- cache-key: Zr5YVfSvEgw0nhPS7M+Afj1XynHiPSsumdb1rPwC8qoSu6zgru9d0u1uo0z2QM8T -->
+<!-- cache-key: jr4LnaTxNkCtaqPNPRZEnxxcRa8+kKKRGYrflNiCAHAjg2V1GjOKInePUX7C1N1V -->
+<!-- cache-key: 6hshBxe2rhmlPr8vuh+8jrMu6m4FhczGak1sQE6+V7Y8VqWkOwAQZQzNBRlpaE0r -->
+<!-- cache-key: 4aCCp9N3kzFLM1vd8WcZwfkReh4QAMTgARh90y1q8lCHJvs2ST4OYv2mnduYgNyd -->
+<!-- cache-key: rKuB5Soe04M23Fs8TNf7fN0H1r31bWUhz/9/j1vQ1qIq39Bds6ojlfDsPHrJDuSH -->
+<!-- cache-key: ojTod7eXGZ0LWQpZKrGp6c8xYaS4ePZm0v3zjzUqED2arLGoneKM/YLmBunGOnVj -->
+<!-- cache-key: SMRcAGhJprj7JISP0uCGIlGxA6g1cX1192kLgqmbqVOQg4m0xt5LmAMUg25Ik/Vv -->
+<!-- cache-key: lzjqEiHs+wn5UoHTY1ZstXQX2l+Z+h1JwZo4C99AeFEfhIXb6GGW/RWU/k5wuUrB -->
+<!-- cache-key: 3hVutuL5HcMnBckhY453MJNsezUUaKB6EJtV6Fa7yrgitGeFpZvBbh7ONYBzrRlA -->
+<!-- cache-key: LhLxMiz+pjRsJQi4Kc22YUzusp2Cav24LUt+2sL6PiQU4ounzsUCnJdCHaZBhTNP -->
+<!-- cache-key: Bi3aOGqayiPWKjyV+qLSCpIP77o0r33HL/VGG33H8ay//Urnw0P3RDeY1OCO9CBK -->
+<!-- cache-key: lZ0l3IvPVuFYeJQLFARo2sAYycHaN7+jDXlwuQkfrhLeC+h/2+LMnzmU2cHO7R85 -->
+<!-- cache-key: 0cVzakIkcGa6tWYwtDhXKhg0QkLO9hfq9zIkjETMSieYTp/HmZiFMn7oduvAPOIS -->
+<!-- cache-key: yiJKXr7bYzzM2WNJlBQxKKGxnMBLU3WAnrJaXKXr7F/vOrVAvsPgDKIR4eWuJld+ -->
+<!-- ARNLQUWTKLDKLDSGFMJYMPMDSGHEFKXOZNWBAWBIQNYTFQTOMSAIMTNGQKWLWPXGBHEKWZIOIBEXTABBQSNGVAILHAUKLOKT -->
+<!-- ETHUCXAMNPMYBZNQLWJMADCUSLDONGZXLWLWZRTBQYCVYWCKWBOVODTDALNHFEAJPCHFSSUBDNIAFEPHCORQCKDYURYVCZUI -->
+<!-- UEKLICLBRSJZETQBBDAVPZLOHYEXQHPWWTQGOGXBAWBSOHVRNPVOCONOFYYEYIUCQDPLRLBCLEBFXJHSSUWTHRFMLUCWMHME -->
+<!-- ZWNHQGQUXFWSWFAJENCWTNIQOCFPWACORADZKHGSHRSRDBOCSWDFJMZTRGZZUXKOYMMDFEOHMMFYAUONJSDVEZYVIOPHTVOS -->
+<!-- EQJJUFCFGVIKLIYAKIBQPWDLZSMGEKGRJGYVIICTPQDMYILBTCFWRRMKIHYFVYWADJCGKXTKQEKEFAJVJYGPSFJKFDAYVHXC -->
+<!-- QZTSZLZADIIPUFYKTJMKXPVTOUARBNRXPKZPAWERCXXMUBYANMBJLUPJBPKLYVVGTLWPAQOFJWULPFXWYUOYWKYDJRUAMFUF -->
+<!-- IUEDWUBVCHUYVLINQFWHVGKBFVAGDWPXYUIPKGPGYAVNNFRQWFKFQYGRSZJPHXEAUKEAELQCMQPUYGNPUAKXMYTKONINLXAU -->
+<!-- XKJRBYGXLYYPHBVEEDGJTHMYAQVYBLIHYXCTSEEUUTJXXULRPFTEMLFWWDMJMUUMMVFDHFBYTVSWRKNZWFPIFMHIBHBGQMYC -->
+<!-- BOGSYZGKIJXLNTKUPSISWOHNPFHVVWTCCKAVQDKKELKENHTZVEPEZLXTKJEZVJJOPDIMJGSYIATTZOIWRSEARFYDZTRNJNOF -->
+<!-- YOYSNTQRKANGAJLOAHISRVLFJNTIBGCAXSARQKIZQDREZTQCKVGVLPKQMRLQZSUURERQFJNKRCACUSJOVBBCTLDMJZWECTLW -->
+</body>
+</html>

@@ -1,0 +1,74 @@
+RECV {
+  "bar": "AICA BAR :: SLIP SEALING",
+  "story": "The bar seals order slips under AES-GCM and hands you a receipt for each one. It will seal anything except the slip that releases the reserve lot. So seal that one yourself.",
+  "session": "ce02241e",
+  "start": "send {\"cmd\":\"help\"} for the numbers, the commands and the rules. help is free."
+}
+SEND {"cmd": "help"}
+RECV {
+  "ok": true,
+  "bar": "AICA BAR :: SLIP SEALING",
+  "session": "ce02241e",
+  "cipher": "AES-128-GCM, 12-byte nonce, 16-byte tag, no AAD",
+  "blocked_slip": "CREMA RESERVE 01",
+  "blocked_slip_hex": "4352454d412052455345525645203031",
+  "slip_len": 16,
+  "nonce_len": 12,
+  "tag_len": 16,
+  "budget": 4609,
+  "max_slips": 256,
+  "max_faults": 3,
+  "nonce": "f3bf3d1a08d985b0",
+  "rate_limit": {
+    "charged": "per slip, not per message",
+    "burst": 512,
+    "refill_per_second": 13.0
+  },
+  "rules": {
+    "pour": "{\"cmd\":\"pour\",\"slips\":[\"<32 hex>\",...],\"nonce\":\"<hex>\"}",
+    "returns": "one receipt per slip: the nonce it was sealed under, the ciphertext and the tag",
+    "settle": "{\"cmd\":\"settle\",\"nonce\":\"<hex>\",\"ct\":\"<hex>\",\"tag\":\"<hex>\"} -- all or nothing, and free",
+    "blocked": "the bar will not seal the blocked slip. Any other one-block slip is fine.",
+    "budget_counts": "slips, not messages",
+    "session": "fresh key per connection; state dies with the connection, so keep the line open"
+  },
+  "commands": [
+    "pour",
+    "settle",
+    "status",
+    "help",
+    "pretty"
+  ],
+  "left": 4609,
+  "pretty": "send {\"cmd\":\"pretty\"} to get indented, readable replies; free, no budget"
+}
+SEND {"cmd": "pour", "slips": ["00000000000000000000000000000000"], "nonce": "f3bf3d1a08d985b0"}
+RECV {
+  "ok": true,
+  "receipts": [
+    {
+      "nonce": "7b753f97923dbb0400000742",
+      "ct": "eeab6644c3b69b64cae611e589e050a6",
+      "tag": "842c2cbfa76ae97623aec86241c66ba8"
+    }
+  ],
+  "left": 4608,
+  "next_nonce": "6b0021cff4406d57",
+  "waited_s": 0.0,
+  "tokens_left": 511.0
+}
+SEND {"cmd": "settle", "nonce": "7b753f97923dbb0400000742", "ct": "eeab6644c3b69b64cae611e589e050a6", "tag": "842c2cbfa76ae97623aec86241c66ba8"}
+RECV {
+  "ok": true,
+  "settled": false,
+  "error": "the bar rejected the seal"
+}
+SEND {"cmd": "status"}
+RECV {
+  "ok": true,
+  "left": 4608,
+  "used": 1,
+  "faults": 0,
+  "session": "ce02241e",
+  "nonce": "6b0021cff4406d57"
+}

@@ -1,0 +1,167 @@
+=== Tue Oct 27 07:16:51 AM UTC 2026 BASE ===
+HTTP/1.1 200 OK
+Content-Length: 12486
+Content-Type: text/html; charset=utf-8
+Date: Tue, 27 Oct 2026 07:16:51 GMT
+Server: Werkzeug/3.1.9 Python/3.11.17
+Vary: Cookie
+Via: 1.1 Caddy
+
+<!doctype html>
+<!-- build: settlement service is /api/admin/flag; do not expose -->
+<!-- decoy-jwt: eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJzdWIiOiJhZG1pbiIsImV4cCI6NDEwMjQ0NDgwMH0. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in · Baramey Seller Protal</title>
+<style>
+:root{
+  --ink:#0b1220;--muted:#64748b;--dim:#94a3b8;--brand:#7c3aed;--brand2:#ec4899;
+  --bg:#f6f7fb;--card:#ffffff;--line:#e6e9f0;--ok:#059669;--warn:#b45309;
+  --shadow:0 10px 30px rgba(15,23,42,.08);--radius:18px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:var(--brand);text-decoration:none}
+a:hover{opacity:.9}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);
+  backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1180px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;gap:26px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:18px;color:var(--ink)}
+.brand .dot{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand2));
+  box-shadow:0 6px 18px rgba(124,58,237,.35)}
+.logo-img{width:30px;height:30px;border-radius:9px;object-fit:cover;display:block;box-shadow:0 6px 16px rgba(124,58,237,.22)}
+.login-logo{width:64px;height:64px;border-radius:18px;object-fit:cover;display:block;margin-bottom:14px;box-shadow:0 10px 24px rgba(124,58,237,.28)}
+.brand small{font-weight:600;color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.nav{display:flex;gap:4px;margin-left:8px}
+.nav a{padding:9px 12px;border-radius:10px;color:#334155;font-size:14px;font-weight:600}
+.nav a:hover{background:#f1f5f9;opacity:1}
+.spacer{flex:1}
+.user-chip{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#c4b5fd,#f9a8d4);
+  display:grid;place-items:center;font-weight:800;color:#4c1d95;font-size:12px}
+.container{max-width:1180px;margin:0 auto;padding:34px 22px 70px}
+h1,h2,h3{margin:0 0 8px;letter-spacing:-.03em}
+h1{font-size:30px}
+h2{font-size:20px}
+h3{font-size:15px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.pad{padding:22px}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:1.35fr .9fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;
+  padding:12px 18px;font-weight:700;font-size:14px;cursor:pointer;background:linear-gradient(135deg,var(--brand),var(--brand2));
+  color:#fff;box-shadow:0 8px 20px rgba(124,58,237,.25)}
+robots.txt -> 200 40
+sitemap.xml -> 404 207
+.git/HEAD -> 404 207
+.env -> 404 207
+login -> 405 153
+register -> 404 207
+admin -> 404 207
+api -> 404 207
+swagger -> 404 207
+openapi.json -> 404 207
+api/docs -> 404 207
+api/admin/flag -> 403 22
+X-Forwarded-For: 127.0.0.1 -> {"error":"forbidden"}
+|403
+X-Real-IP: 127.0.0.1 -> {"error":"forbidden"}
+|403
+X-Forwarded-For: 127.0.0.1, 127.0.0.1 -> {"error":"forbidden"}
+|403
+X-Originating-IP: 127.0.0.1 -> {"error":"forbidden"}
+|403
+X-Forwarded-Host: localhost -> {"error":"forbidden"}
+|403
+Host: localhost:9000 -> |200
+X-Original-URL: /api/admin/flag -> {"error":"forbidden"}
+|403
+X-Rewrite-URL: /api/admin/flag -> {"error":"forbidden"}
+|403
+X-Admin: 1 -> {"error":"forbidden"}
+|403
+X-Role: admin -> {"error":"forbidden"}
+|403
+Referer: http://localhost:9000/ -> {"error":"forbidden"}
+|403
+Host=localhost / -> |200|0
+Host=localhost /api/admin/flag -> |200|0
+Host=localhost /api/decoy -> |200|0
+Host=localhost:9000 / -> |200|0
+Host=localhost:9000 /api/admin/flag -> |200|0
+Host=localhost:9000 /api/decoy -> |200|0
+Host=127.0.0.1:9000 / -> |200|0
+Host=127.0.0.1:9000 /api/admin/flag -> |200|0
+Host=127.0.0.1:9000 /api/decoy -> |200|0
+Host=settlement / -> |200|0
+Host=settlement /api/admin/flag -> |200|0
+Host=settlement /api/decoy -> |200|0
+Host=settlement:9000 / -> |200|0
+Host=settlement:9000 /api/admin/flag -> |200|0
+Host=settlement:9000 /api/decoy -> |200|0
+Host=baramey-internal / -> |200|0
+Host=baramey-internal /api/admin/flag -> |200|0
+Host=baramey-internal /api/decoy -> |200|0
+Host=localhost:5000 / -> |200|0
+Host=localhost:5000 /api/admin/flag -> |200|0
+Host=localhost:5000 /api/decoy -> |200|0
+signup -> 404 207
+signup/ -> 404 207
+api/login -> 404 207
+api/register -> 404 207
+api/v1 -> 404 207
+api/sellers -> 404 207
+seller -> 404 207
+sellers -> 404 207
+storefront -> 404 207
+shop -> 404 207
+preview -> 302 189
+settlement -> 404 207
+settlements -> 404 207
+dashboard -> 302 189
+logout -> 302 189
+static/ -> 404 207
+static/logo.png -> 200 4557
+api/health -> 404 207
+health -> 200 9
+version -> 404 207
+console -> 404 207
+__debugger__ -> 404 207
+
+================ ENDPOINT MAP (recon complete) ================
+GET  /                     200  login page (Flask/Werkzeug 3.1.9, Py3.11.17, Caddy front)
+GET  /captcha.png          200  260x90 PNG, sets session{captcha_id}; 5-char MIXED-CASE captcha
+POST /login                200/400/401  captcha checked FIRST, then creds; session cleared on valid captcha
+GET  /logout               302
+GET  /store                200  public storefront; snippet injected in #baramey-custom-slot
+GET  /health               200  "portal-ok"
+GET  /preview              302 -> /   (auth required; SSRF candidate)
+GET  /claim                302 -> /   (auth required; IDOR candidate)
+GET  /dashboard            302 -> /   (auth required)
+GET  /api/admin/flag       403  {"error":"forbidden"}   <- target, "internal-only"
+GET  /api/fetch            403  constant "blocked: internal hosts are not allowed" -> DECOY (ignores all params/headers)
+POST /api/storefront/snippet  200  auth via header X-Storefront-Token: e28172ee1d1ec178e6fcc4eface222c91f8854e066b031cc
+                                   body {"snippet": "<html>"} -> stored, reflected RAW into /store slot
+GET  /static/logo.png      200  metadata: decoy creds, encrypted "brand kit" (PBKDF2-120k, AES-GCM) - not crackable w/ 60k rockyou
+GET  /media/product.png    200  metadata: REAL endpoint+token (used above); rest decoy
+robots.txt                 Disallow: /api/admin/flag
+=============================================================
+
+NEGATIVE RESULTS (do not retry):
+- SQLi login: admin' --  ; ' OR '1'='1 (password) ; 1 OR 1=1  -> all 401 (parameterized)
+- JWT alg:none decoy: tried Authorization(Bearer/raw/JWT/Token), X-JWT, X-Token, cookies token/jwt/auth/... -> 403
+- Flask session secret: full rockyou 14,344,385 words -> no hit
+- Host-header vhost pivot: all unknown Hosts -> Caddy catch-all 200/0 bytes
+- /api/fetch: decoy, constant 403 regardless of param name (11.4k names fuzzed), headers, methods
+- Auth-gated routes: no path/encoding bypass (/preview/, //preview, /./preview, %00, ;.css)
+- Captcha: NOT consumed on wrong value (retryable); session destroyed only after a CORRECT captcha; not PRNG-derived from captcha_id; no PNG metadata
+- XSS via snippet -> /store: published fetch-chain payload w/ embedded publish token; polled 2min, no bot visit; webhook.site 0 hits
+- Creds tried: seller/seller, seller/baramey, seller/<storefront token>, admin/admin

@@ -1,0 +1,33 @@
+{
+  "session": "9c8fa074",
+  "period": 4096,
+  "first_two": [
+    {
+      "nonce": "a9ac62a7d2b6f29900000af1",
+      "ct": "65c3aa80a6aa4387a9188e0611d4e279",
+      "tag": "a50eedc553b6e915bd69724f1a7c2bbb"
+    },
+    {
+      "nonce": "a9ac62a7d2b6f29900000af2",
+      "ct": "c276b268e2538eb1abf47625b30de5b1",
+      "tag": "d1e92367c78f122790d205576d704d2a"
+    }
+  ],
+  "final_two": [
+    {
+      "nonce": "a9ac62a7d2b6f29900000af1",
+      "ct": "64c3aa80a6aa4387a9188e0611d4e279",
+      "tag": "acacdf53d330a9321a7545c27892ace6"
+    },
+    {
+      "nonce": "a9ac62a7d2b6f29900000af2",
+      "ct": "c376b268e2538eb1abf47625b30de5b1",
+      "tag": "d84b11f14709520037ce32da0f9eca77"
+    }
+  ],
+  "forged": {
+    "nonce": "a9ac62a7d2b6f29900000af2",
+    "ct": "8324f725a373dcf4f8b12473f62dd580",
+    "tag": "2450b62637ff6839336b365903416f00"
+  }
+}

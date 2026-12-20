@@ -1,0 +1,4 @@
+{"bar":"AICA BAR :: SLIP SEALING","story":"The bar seals order slips under AES-GCM and hands you a receipt for each one. It will seal anything except the slip that releases the reserve lot. So seal that one yourself.","session":"1230fc85","start":"send {\"cmd\":\"help\"} for the numbers, the commands and the rules. help is free."}
+{"ok":true,"pretty":false}
+{"ok":false,"error":"stale or wrong nonce (the bar is chained: send next_nonce from the previous response)","faults":1,"faults_left":2}
+{"ok":true,"left":4609,"used":0,"faults":1,"session":"1230fc85","nonce":"df33d8bbc152c060"}

@@ -1,0 +1,10 @@
+HTTP/1.1 200 OK
+Cache-Control: no-store, max-age=0
+Content-Length: 38160
+Content-Type: image/png
+Date: Tue, 27 Oct 2026 08:16:15 GMT
+Server: Werkzeug/3.1.9 Python/3.11.17
+Set-Cookie: session=eyJjYXB0Y2hhX2lkIjoiM01CNnlmWE9CZEZKbUpCSF9wNW1ma1p0In0.auBdzw.HJn6l4863UalgrdQMp7ghP-hDtk; HttpOnly; Path=/
+Vary: Cookie
+Via: 1.1 Caddy
+

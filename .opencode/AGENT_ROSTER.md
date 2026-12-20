@@ -46,6 +46,8 @@ This file maps the repo-local subagents and skills to CNCC challenge work.
 
 | Skill | Path | Use |
 |---|---|---|
+| `ctf-fairplay-rules` | `.opencode/skills/ctf-fairplay-rules/SKILL.md` | **Mandatory** fair-play & scope rules: only designated targets, **NO PORT SCANNING**, no DoS/overload, no scoreboard tampering, no cross-team sharing, AI-tool bounds. Load first. |
+| `mekonglance-pwn` | `.opencode/skills/mekonglance-pwn/SKILL.md` | LMC Advanced CTF (Mekong Lance) PWN-only session: PWN lane only, no port scanning, checksec→reverse→exploit→remote→writeup loop via `CTF-mekonglance/pwn/_templates/`. |
 | `cncc-challenge-workflow` | `.opencode/skills/cncc-challenge-workflow/SKILL.md` | CNCC-specific path rules, proof hygiene, solver/writeup conventions. |
 | `cncc-final-round-router` | `.opencode/skills/cncc-final-round-router/SKILL.md` | FinalRound waiting/arrival workflow and category-to-skill routing. |
 | `ctf-technique-reference` | `.opencode/skills/ctf-technique-reference/SKILL.md` | Cross-category CTF technique reference and attack chains. |
@@ -67,6 +69,10 @@ category mapping above.
 
 For any challenge session:
 
+0. Load `ctf-fairplay-rules` — mandatory, before touching any target, tool, or
+   subagent. **Never scan ports.** Run the Scope Gate on every network/exploit action.
+0. For tomorrow's LMC Advanced CTF PWN work, load `mekonglance-pwn` (PWN lane only,
+   no scanning, workflow + templates).
 1. Load `cncc-challenge-workflow`.
 2. For `FinalRound/`, load `cncc-final-round-router`.
 3. Pick the category subagent from the path and files.

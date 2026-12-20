@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baramey — Modern essentials</title>
+<style>
+:root{--ink:#0b1220;--muted:#64748b;--line:#e6e9f0;--bg:#fbfbfd;--brand:#7c3aed;--brand2:#ec4899}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);z-index:10}
+.nav{display:flex;align-items:center;gap:26px;height:68px}
+.logo{font-weight:900;letter-spacing:-.05em;font-size:22px;display:flex;align-items:center;gap:10px}
+.logo .dot{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand2))}
+.nav a{font-size:14px;font-weight:600;color:#334155}
+.nav a:hover{color:var(--brand)}
+.spacer{flex:1}.cart{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:700}
+.hero{margin:28px 0;border-radius:26px;padding:48px;color:#fff;position:relative;overflow:hidden;
+  background:radial-gradient(900px 300px at 20% 10%,rgba(255,255,255,.25),transparent 60%),
+  linear-gradient(135deg,#111827,#4c1d95 55%,#be185d)}
+.hero .pill{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);
+  padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:16px}
+.hero h1{font-size:44px;line-height:1.02;letter-spacing:-.04em;max-width:620px;margin:0 0 12px}
+.hero p{color:#e9d5ff;max-width:520px;line-height:1.6}
+.hero .btn{display:inline-block;margin-top:18px;background:#fff;color:#4c1d95;padding:12px 18px;border-radius:12px;font-weight:800;font-size:14px}
+h2{font-size:24px;letter-spacing:-.03em;margin:34px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.product{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+.art{aspect-ratio:1/1.05;display:flex;align-items:flex-end;padding:16px;color:#fff;font-weight:800;
+  box-shadow:inset 0 -70px 90px rgba(0,0,0,.20)}
+.p1{background:linear-gradient(145deg,#fbcfe8,#db2777)}
+.p2{background:linear-gradient(145deg,#bfdbfe,#2563eb)}
+.p3{background:linear-gradient(145deg,#bbf7d0,#059669)}
+.p4{background:linear-gradient(145deg,#fde68a,#d97706)}
+.p5{background:linear-gradient(145deg,#ddd6fe,#7c3aed)}
+.p6{background:linear-gradient(145deg,#fecaca,#dc2626)}
+.meta{padding:13px 14px 15px}.meta b{font-size:14px}.meta span{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.meta .price{color:var(--ink);font-weight:800;font-size:14px;margin-top:8px}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:36px 0}
+.strip div{border:1px solid var(--line);border-radius:16px;background:#fff;padding:18px}
+.strip b{display:block;font-size:13px}.strip span{color:var(--muted);font-size:12px}
+.newsletter{margin:36px 0;border-radius:22px;padding:30px;background:#0b1220;color:#fff;display:flex;
+  justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.newsletter p{margin:6px 0 0;color:#cbd5e1;font-size:14px}
+.newsletter input{border:0;border-radius:10px;padding:12px 14px;min-width:260px}
+footer{border-top:1px solid var(--line);background:#fff;color:var(--muted);font-size:12px}
+.foot{max-width:1180px;margin:0 auto;padding:24px 22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){.grid,.strip{grid-template-columns:1fr 1fr}.hero{padding:30px}.hero h1{font-size:34px}}
+@media(max-width:600px){.grid,.strip{grid-template-columns:1fr}.nav a{display:none}}
+</style></head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="/store"><span class="dot"></span>baramey</a>
+  <a href="/store">New in</a><a href="/store">Women</a><a href="/store">Men</a><a href="/store">Studio</a>
+  <div class="spacer"></div><a class="cart" href="/store">Bag · 2</a>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="pill">SUMMER 2026</span>
+    <h1>Modern essentials,<br>made to last.</h1>
+    <p>Considered pieces for everyday life. Designed in Phnom Penh, shipped worldwide.</p>
+    <a class="btn" href="/store">Shop the collection</a>
+  </section>
+
+  <h2>New in</h2>
+  <section class="grid">
+    <div class="product"><div class="art p1"><img src="/media/product.png" alt="Studio tote" style="width:100%;height:100%;object-fit:cover;display:block"></div><div class="meta"><b>Studio tote</b><span>Canvas · Baramey</span><div class="price">$42</div></div></div>
+    <div class="product"><div class="art p2">Canvas tote</div><div class="meta"><b>Canvas tote</b><span>Everyday carry · Ink</span><div class="price">$42</div></div></div>
+    <div class="product"><div class="art p3">Everyday tee</div><div class="meta"><b>Everyday tee</b><span>Organic cotton · Moss</span><div class="price">$36</div></div></div>
+    <div class="product"><div class="art p4">Summer cap</div><div class="meta"><b>Summer cap</b><span>Washed twill · Clay</span><div class="price">$28</div></div></div>
+    <div class="product"><div class="art p5">Studio mug</div><div class="meta"><b>Studio mug</b><span>Stoneware · Violet</span><div class="price">$22</div></div></div>
+    <div class="product"><div class="art p6">Weekender</div><div class="meta"><b>Weekender</b><span>Travel bag · Ember</span><div class="price">$120</div></div></div>
+  </section>
+
+  <section class="strip">
+    <div><b>Free shipping</b><span>On orders over $80</span></div>
+    <div><b>Easy returns</b><span>30 days, no questions</span></div>
+    <div><b>Secure checkout</b><span>Encrypted payments</span></div>
+  </section>
+
+  <section class="newsletter">
+    <div><b>Join the Baramey list</b><p>Early access to drops and studio notes.</p></div>
+    <input placeholder="Email address" aria-label="Email address">
+  </section>
+
+  <div id="baramey-custom-slot" hidden aria-hidden="true"></div>
+</main>
+
+<footer><div class="foot"><span>© 2026 Baramey Commerce</span><span>Phnom Penh · Worldwide</span></div></footer>
+<!-- cache-key: DIQ1iPumBIiLole7B27LG/OTeXdMd1hTlswmYaDt8VTNPIfZIGaW7K4DJpXQts8K -->
+<!-- cache-key: VVOFxyLaaKxsNUYo51H9FiRHd8u/kIfW4Q2Z1hklnuajsOhZk81g6+v3GfzndYGr -->
+<!-- cache-key: RABXo9HN7zMrqRnNxrDVr57yvqJK/go5JcqSQdkBVjumZhS0YCtn8YVdhMoikc9f -->
+<!-- cache-key: ShqH7GTMp2IuaLBsGPWgztVTfPGdzAFOzZ/d0Wa53ZOQau90OZz8F639J9u42rjl -->
+<!-- cache-key: fm6JgiNtmlTIwg/Mas/EjQmvOQhlc8dYDFG+FnuQ2RcD5o0ZV5zWxgE48s66JtkS -->
+<!-- cache-key: czb+UqHrVBT257ZLPlzUDr+CWGCGr2eXwwY7Eba7gHe3RqWwfIOGFFGecWKF33/e -->
+<!-- cache-key: UYx7uCqz1CP9lCCq6Xofa2yznHn0ACHQQ1nEoPfexqWjYI89wp1xvoNAjNpNYYDC -->
+<!-- cache-key: 6jxPxjAh/i+ey+vuY649of6jcXg98BheNEvWE8bYhCU3noSkzXpxLehub4SfuPGz -->
+<!-- cache-key: otoc48SOtWeIXR/xlkQ6tcTbMPh0L/Tn6yPHAJq7PBU9ILRFQfC2gOVkCwK9tR9w -->
+<!-- cache-key: QD4+qADgIkkC4hFQeNnx1tQ+KVMD8cIuuntLqBGDP5MeF3fpa+1R+VsEk2JDbTJD -->
+<!-- FWFMMCISJUZDVXBSWBUMYAPJKMYRSYJJICBAWIWWGFZSEGTKIRVVOKPEWUCBMHUMIBZXJWTQWOFCMWIKAGKCDNWEBCVQRRVX -->
+<!-- PEHTEDJRQHXVCCHDMTNAWUPGZEZZBMUZSDRGUTICQRROJVSWSYTWQWKEIDMPAMHUQRXPTRXPLDZFYSHLMBWIAKQDOILFMXNB -->
+<!-- OCOQLUOLZQZUTTGSEPZHQSIMVMKVBCQWKVDCIIQKRNGTKMXJYHHHSSLHXCFBRORZTRUVLICSCJGEBQKAEDGGMACNXSYMLWYI -->
+<!-- ZBDIXCIWVDCYNKUZSEQIRXLTDHOZWWJQYZQZCIAAGIXUAEKFTXSRUSSIXDNTIEBONVXZLWHXVYWKLFBNAMRJSINXJIXWONHZ -->
+<!-- IUROEBCYZVABBWEIQGWXLNBVSWYEQEYMFVVOMPZJVWJQBMYTGFTUSYHYSDFHSHSKTBJNVFSQMNRRSGLNWFUPZIMGJVYGRDIK -->
+<!-- SVWSKTHLRFOUDTDHTYQKDVZLVNCPCBENWHVFZEQKDGZRNDHSSJZVBTKZYECJTHIZQBYNVXXJXBZSSKNOBPORMGIAAQZAVJPK -->
+<!-- ops: /api/admin/flag is internal-only -->
+</body></html>

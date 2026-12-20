@@ -1,0 +1,78 @@
+RECV {
+  "bar": "AICA BAR :: SLIP SEALING",
+  "story": "The bar seals order slips under AES-GCM and hands you a receipt for each one. It will seal anything except the slip that releases the reserve lot. So seal that one yourself.",
+  "session": "ea303528",
+  "start": "send {\"cmd\":\"help\"} for the numbers, the commands and the rules. help is free."
+}
+SEND {"cmd": "help"}
+RECV {
+  "ok": true,
+  "bar": "AICA BAR :: SLIP SEALING",
+  "session": "ea303528",
+  "cipher": "AES-128-GCM, 12-byte nonce, 16-byte tag, no AAD",
+  "blocked_slip": "CREMA RESERVE 01",
+  "blocked_slip_hex": "4352454d412052455345525645203031",
+  "slip_len": 16,
+  "nonce_len": 12,
+  "tag_len": 16,
+  "budget": 4609,
+  "max_slips": 256,
+  "max_faults": 3,
+  "nonce": "399c1890ec189135",
+  "rate_limit": {
+    "charged": "per slip, not per message",
+    "burst": 512,
+    "refill_per_second": 13.0
+  },
+  "rules": {
+    "pour": "{\"cmd\":\"pour\",\"slips\":[\"<32 hex>\",...],\"nonce\":\"<hex>\"}",
+    "returns": "one receipt per slip: the nonce it was sealed under, the ciphertext and the tag",
+    "settle": "{\"cmd\":\"settle\",\"nonce\":\"<hex>\",\"ct\":\"<hex>\",\"tag\":\"<hex>\"} -- all or nothing, and free",
+    "blocked": "the bar will not seal the blocked slip. Any other one-block slip is fine.",
+    "budget_counts": "slips, not messages",
+    "session": "fresh key per connection; state dies with the connection, so keep the line open"
+  },
+  "commands": [
+    "pour",
+    "settle",
+    "status",
+    "help",
+    "pretty"
+  ],
+  "left": 4609,
+  "pretty": "send {\"cmd\":\"pretty\"} to get indented, readable replies; free, no budget"
+}
+SEND {"cmd": "pour", "slips": ["00000000000000000000000000000000", "01000000000000000000000000000000", "02000000000000000000000000000000"], "nonce": "399c1890ec189135"}
+RECV {
+  "ok": true,
+  "receipts": [
+    {
+      "nonce": "8a7d35b7c6dc975f000006fe",
+      "ct": "dd7831893fbfb25cb09db62a394c6b4b",
+      "tag": "7a4f98eda033ebd4abfb369acc641939"
+    },
+    {
+      "nonce": "8a7d35b7c6dc975f000006ff",
+      "ct": "21b488343ebe2bce47efe2588e287012",
+      "tag": "472ed4853342c5cfaac4d1a180edec39"
+    },
+    {
+      "nonce": "8a7d35b7c6dc975f00000700",
+      "ct": "4d3cda3c90826cabc0886e8eb34fc0d0",
+      "tag": "d7038a0d1468c562329653c55449de5d"
+    }
+  ],
+  "left": 4606,
+  "next_nonce": "5805fdc45cbdeee9",
+  "waited_s": 0.0,
+  "tokens_left": 509.0
+}
+SEND {"cmd": "status", "nonce": "5805fdc45cbdeee9"}
+RECV {
+  "ok": true,
+  "left": 4606,
+  "used": 3,
+  "faults": 0,
+  "session": "ea303528",
+  "nonce": "5805fdc45cbdeee9"
+}
